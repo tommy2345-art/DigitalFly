@@ -1,0 +1,39 @@
+Step 5.6B2.3  end-to-end V2 confirmation (MultiRateBody dec=10)
+  g0=0.05552  mults=[0.8, 1.0, 1.2]  dz=0.3333
+
+  == gain 0.8x ==
+   baseline: yaw=+0.0321 turn=+0.0123 fall=False
+   L v=0.2: yaw=-0.150 turn=-0.0425 body_gain=+3.45 z_min=0.88 speed=6.0 nan=0 fall=False
+   R v=0.2: yaw=+0.222 turn=+0.0645 body_gain=+3.42 z_min=0.88 speed=6.9 nan=0 fall=False
+   L v=0.4: yaw=-0.393 turn=-0.0937 body_gain=+4.16 z_min=0.88 speed=7.2 nan=0 fall=False
+   R v=0.4: yaw=+0.472 turn=+0.1046 body_gain=+4.46 z_min=0.88 speed=7.4 nan=0 fall=False
+   L v=0.8: yaw=-0.729 turn=-0.1405 body_gain=+5.20 z_min=0.88 speed=7.8 nan=0 fall=False
+   R v=0.8: yaw=+0.741 turn=+0.1419 body_gain=+5.21 z_min=0.88 speed=7.8 nan=0 fall=False
+
+
+  == gain 1.0x ==
+   baseline: yaw=+0.0094 turn=-0.0028
+   L v=0.2: yaw=-0.122 rad/s turn=-0.0714 body_gain=+1.60 z_min=0.88 speed=6.7 nan=0 fall=False
+   R v=0.2: yaw=+0.460 rad/s turn=+0.0875 body_gain=+5.29 z_min=0.87 speed=6.9 nan=0 fall=False
+   L v=0.4: yaw=-0.410 rad/s turn=-0.1114 body_gain=+3.64 z_min=0.87 speed=7.2 nan=0 fall=False
+   R v=0.4: yaw=+0.784 rad/s turn=+0.1331 body_gain=+5.94 z_min=0.88 speed=7.6 nan=0 fall=False
+   L v=0.8: yaw=-0.779 rad/s turn=-0.1668 body_gain=+4.63 z_min=0.88 speed=7.7 nan=0 fall=False
+   R v=0.8: yaw=+1.013 rad/s turn=+0.1689 body_gain=+6.00 z_min=0.87 speed=7.6 nan=0 fall=False
+
+  == gain 1.2x ==
+   baseline: yaw=+0.0793 turn=-0.0006
+   L v=0.2: yaw=-0.198 rad/s turn=-0.0852 body_gain=+2.21 z_min=0.88 speed=6.7 nan=0 fall=False
+   R v=0.2: yaw=+0.668 rad/s turn=+0.1068 body_gain=+6.22 z_min=0.86 speed=6.6 nan=0 fall=False
+   L v=0.4: yaw=-0.568 rad/s turn=-0.1312 body_gain=+4.30 z_min=0.86 speed=7.1 nan=0 fall=False
+   R v=0.4: yaw=+0.958 rad/s turn=+0.1593 body_gain=+6.04 z_min=0.86 speed=7.6 nan=0 fall=False
+   L v=0.8: yaw=-0.886 rad/s turn=-0.1857 body_gain=+4.76 z_min=0.87 speed=7.6 nan=0 fall=False
+   R v=0.8: yaw=+1.149 rad/s turn=+0.1968 body_gain=+5.86 z_min=0.86 speed=7.7 nan=0 fall=False
+
+=== PASS EVALUATION ===
+  0.8x: baseline_quiet=False sign_ok=True mono=True strong_yaw=0.749 in_[0.7,1.1]=True no_fall_nan=True
+  1.0x: baseline_quiet=True sign_ok=True mono=True strong_yaw=0.896 in_[0.7,1.1]=True no_fall_nan=True
+  1.2x: baseline_quiet=True sign_ok=True mono=True strong_yaw=1.017 in_[0.7,1.1]=True no_fall_nan=True
+
+  BEST gain multiplier by preference order: 1.0x  (score 5/5)
+  (preference: baseline-quiet > sign > monotonic > strong in [0.7,1.1] > no fall/nan)
+saved -> D:\DigitalFly\logs\step56b23\step56b23_e2e.json

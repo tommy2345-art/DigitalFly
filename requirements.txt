@@ -1,0 +1,7 @@
+flybrain[gpu]==0.1.0
+flygym==2.1.0
+numpy
+scipy
+numba
+cupy-cuda12x[ctk]>=13
+psutil

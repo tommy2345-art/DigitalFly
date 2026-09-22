@@ -1,0 +1,10 @@
+{
+  "decimation": 10,
+  "control_dt_ms": 1.0,
+  "control_hz": 1000,
+  "physics_dt_ms": 0.1,
+  "physics_hz": 10000,
+  "controller_timestep_s": 0.001,
+  "source": "Step 5.5C 3-seed stable-metric validation (logs/validate55_stable.json); supersedes the single-seed 5.5B pass at dec=5",
+  "label_note": "control_hz = 1 / control_dt = 1 / 1.0ms = 1000 Hz. NOT 100 Hz."
+}

@@ -1,0 +1,948 @@
+{
+  "brain_dt": 0.02,
+  "ceiling_hz": 50.0,
+  "threshold": 1.0,
+  "official_cap": 0.8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "steps": 100,
+  "rows": [
+    {
+      "inject_v": 0.0,
+      "lc10a_mean_hz": 0.3575249853027631,
+      "pop_frac_per_tick": 0.0071504997060552605,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": 0.0,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 0.4,
+          "median_hz_per_neuron": 0.37037037037037035,
+          "p95_hz_per_neuron": 1.3333333333333313,
+          "frac_firing_per_tick_mean": 0.008,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 0.5283950617283951,
+          "median_hz_per_neuron": 0.37037037037037035,
+          "p95_hz_per_neuron": 2.333333333333332,
+          "frac_firing_per_tick_mean": 0.010567901234567901,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 0.3358024691358024,
+          "median_hz_per_neuron": 0.37037037037037035,
+          "p95_hz_per_neuron": 1.1111111111111112,
+          "frac_firing_per_tick_mean": 0.006716049382716049,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 0.3380952380952381,
+          "median_hz_per_neuron": 0.0,
+          "p95_hz_per_neuron": 1.5357142857142847,
+          "frac_firing_per_tick_mean": 0.0067619047619047615,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 0.2904761904761905,
+          "median_hz_per_neuron": 0.0,
+          "p95_hz_per_neuron": 1.1785714285714275,
+          "frac_firing_per_tick_mean": 0.005809523809523809,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 0.2523809523809524,
+          "median_hz_per_neuron": 0.0,
+          "p95_hz_per_neuron": 0.8214285714285704,
+          "frac_firing_per_tick_mean": 0.005047619047619047,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.02,
+      "lc10a_mean_hz": 1.1447089947089948,
+      "pop_frac_per_tick": 0.022894179894179894,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": 0.0,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 1.293827160493827,
+          "median_hz_per_neuron": 0.7407407407407407,
+          "p95_hz_per_neuron": 4.5555555555555545,
+          "frac_firing_per_tick_mean": 0.025876543209876545,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 1.4172839506172836,
+          "median_hz_per_neuron": 0.7407407407407407,
+          "p95_hz_per_neuron": 4.814814814814815,
+          "frac_firing_per_tick_mean": 0.028345679012345682,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 1.0666666666666669,
+          "median_hz_per_neuron": 0.37037037037037035,
+          "p95_hz_per_neuron": 4.814814814814815,
+          "frac_firing_per_tick_mean": 0.021333333333333333,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 0.7761904761904762,
+          "median_hz_per_neuron": 0.35714285714285715,
+          "p95_hz_per_neuron": 3.0714285714285694,
+          "frac_firing_per_tick_mean": 0.015523809523809521,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 1.1761904761904762,
+          "median_hz_per_neuron": 0.35714285714285715,
+          "p95_hz_per_neuron": 4.3928571428571415,
+          "frac_firing_per_tick_mean": 0.02352380952380952,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 1.138095238095238,
+          "median_hz_per_neuron": 0.7142857142857143,
+          "p95_hz_per_neuron": 3.214285714285714,
+          "frac_firing_per_tick_mean": 0.02276190476190476,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.05,
+      "lc10a_mean_hz": 2.7091710758377427,
+      "pop_frac_per_tick": 0.05418342151675485,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": 0.0,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 2.88395061728395,
+          "median_hz_per_neuron": 2.2222222222222223,
+          "p95_hz_per_neuron": 9.370370370370368,
+          "frac_firing_per_tick_mean": 0.057679012345679,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 3.0518518518518523,
+          "median_hz_per_neuron": 1.8518518518518516,
+          "p95_hz_per_neuron": 9.74074074074074,
+          "frac_firing_per_tick_mean": 0.061037037037037035,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 2.538271604938272,
+          "median_hz_per_neuron": 1.8518518518518516,
+          "p95_hz_per_neuron": 7.629629629629627,
+          "frac_firing_per_tick_mean": 0.05076543209876543,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 2.5380952380952375,
+          "median_hz_per_neuron": 1.4285714285714286,
+          "p95_hz_per_neuron": 9.642857142857142,
+          "frac_firing_per_tick_mean": 0.050761904761904765,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 2.6904761904761902,
+          "median_hz_per_neuron": 1.0714285714285714,
+          "p95_hz_per_neuron": 10.0,
+          "frac_firing_per_tick_mean": 0.05380952380952381,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 2.5523809523809526,
+          "median_hz_per_neuron": 1.4285714285714286,
+          "p95_hz_per_neuron": 8.535714285714283,
+          "frac_firing_per_tick_mean": 0.05104761904761904,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.1,
+      "lc10a_mean_hz": 5.6265432098765435,
+      "pop_frac_per_tick": 0.11253086419753087,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": 0.0,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 5.881481481481483,
+          "median_hz_per_neuron": 4.074074074074074,
+          "p95_hz_per_neuron": 15.925925925925926,
+          "frac_firing_per_tick_mean": 0.11762962962962961,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 5.97037037037037,
+          "median_hz_per_neuron": 4.074074074074074,
+          "p95_hz_per_neuron": 16.666666666666664,
+          "frac_firing_per_tick_mean": 0.11940740740740739,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 5.407407407407407,
+          "median_hz_per_neuron": 4.074074074074074,
+          "p95_hz_per_neuron": 13.481481481481472,
+          "frac_firing_per_tick_mean": 0.10814814814814815,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 5.595238095238095,
+          "median_hz_per_neuron": 4.285714285714286,
+          "p95_hz_per_neuron": 14.642857142857144,
+          "frac_firing_per_tick_mean": 0.11190476190476195,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 5.242857142857142,
+          "median_hz_per_neuron": 3.214285714285714,
+          "p95_hz_per_neuron": 16.178571428571427,
+          "frac_firing_per_tick_mean": 0.10485714285714286,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 5.661904761904762,
+          "median_hz_per_neuron": 2.857142857142857,
+          "p95_hz_per_neuron": 16.892857142857142,
+          "frac_firing_per_tick_mean": 0.11323809523809525,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.15,
+      "lc10a_mean_hz": 7.8804820693709585,
+      "pop_frac_per_tick": 0.15760964138741915,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": 0.0,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 8.08395061728395,
+          "median_hz_per_neuron": 7.4074074074074066,
+          "p95_hz_per_neuron": 19.0,
+          "frac_firing_per_tick_mean": 0.16167901234567902,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 7.812345679012345,
+          "median_hz_per_neuron": 5.925925925925926,
+          "p95_hz_per_neuron": 21.22222222222222,
+          "frac_firing_per_tick_mean": 0.15624691358024692,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 7.891358024691358,
+          "median_hz_per_neuron": 6.296296296296296,
+          "p95_hz_per_neuron": 19.74074074074074,
+          "frac_firing_per_tick_mean": 0.15782716049382714,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 7.814285714285716,
+          "median_hz_per_neuron": 7.142857142857142,
+          "p95_hz_per_neuron": 15.107142857142856,
+          "frac_firing_per_tick_mean": 0.15628571428571425,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 7.923809523809526,
+          "median_hz_per_neuron": 6.071428571428571,
+          "p95_hz_per_neuron": 22.607142857142858,
+          "frac_firing_per_tick_mean": 0.1584761904761905,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 7.757142857142856,
+          "median_hz_per_neuron": 6.071428571428571,
+          "p95_hz_per_neuron": 16.535714285714285,
+          "frac_firing_per_tick_mean": 0.15514285714285714,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.2,
+      "lc10a_mean_hz": 10.058259847148735,
+      "pop_frac_per_tick": 0.20116519694297472,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": -0.04,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 9.940740740740742,
+          "median_hz_per_neuron": 7.777777777777778,
+          "p95_hz_per_neuron": 21.81481481481481,
+          "frac_firing_per_tick_mean": 0.19881481481481478,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 10.350617283950616,
+          "median_hz_per_neuron": 9.62962962962963,
+          "p95_hz_per_neuron": 21.81481481481481,
+          "frac_firing_per_tick_mean": 0.20701234567901233,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 10.029629629629628,
+          "median_hz_per_neuron": 8.88888888888889,
+          "p95_hz_per_neuron": 23.074074074074073,
+          "frac_firing_per_tick_mean": 0.20059259259259257,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 9.795238095238094,
+          "median_hz_per_neuron": 7.857142857142857,
+          "p95_hz_per_neuron": 22.964285714285715,
+          "frac_firing_per_tick_mean": 0.1959047619047619,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 10.32380952380952,
+          "median_hz_per_neuron": 10.714285714285714,
+          "p95_hz_per_neuron": 19.035714285714285,
+          "frac_firing_per_tick_mean": 0.20647619047619045,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 9.90952380952381,
+          "median_hz_per_neuron": 7.857142857142857,
+          "p95_hz_per_neuron": 22.857142857142847,
+          "frac_firing_per_tick_mean": 0.1981904761904762,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.3,
+      "lc10a_mean_hz": 14.05517342739565,
+      "pop_frac_per_tick": 0.28110346854791296,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": -0.04,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 14.508641975308644,
+          "median_hz_per_neuron": 12.592592592592592,
+          "p95_hz_per_neuron": 28.851851851851848,
+          "frac_firing_per_tick_mean": 0.29017283950617284,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 14.207407407407405,
+          "median_hz_per_neuron": 13.703703703703704,
+          "p95_hz_per_neuron": 27.14814814814815,
+          "frac_firing_per_tick_mean": 0.28414814814814815,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 14.019753086419753,
+          "median_hz_per_neuron": 12.592592592592592,
+          "p95_hz_per_neuron": 28.62962962962963,
+          "frac_firing_per_tick_mean": 0.28039506172839507,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 13.847619047619048,
+          "median_hz_per_neuron": 12.5,
+          "p95_hz_per_neuron": 31.178571428571427,
+          "frac_firing_per_tick_mean": 0.2769523809523809,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 13.923809523809522,
+          "median_hz_per_neuron": 11.785714285714285,
+          "p95_hz_per_neuron": 29.642857142857142,
+          "frac_firing_per_tick_mean": 0.2784761904761905,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 13.823809523809523,
+          "median_hz_per_neuron": 12.142857142857142,
+          "p95_hz_per_neuron": 31.428571428571427,
+          "frac_firing_per_tick_mean": 0.27647619047619043,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.4,
+      "lc10a_mean_hz": 17.788095238095234,
+      "pop_frac_per_tick": 0.3557619047619047,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": -0.05333333333333334,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 17.679012345679013,
+          "median_hz_per_neuron": 17.40740740740741,
+          "p95_hz_per_neuron": 28.25925925925926,
+          "frac_firing_per_tick_mean": 0.35358024691358025,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 18.18765432098765,
+          "median_hz_per_neuron": 17.037037037037035,
+          "p95_hz_per_neuron": 29.259259259259256,
+          "frac_firing_per_tick_mean": 0.3637530864197531,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 17.866666666666664,
+          "median_hz_per_neuron": 17.40740740740741,
+          "p95_hz_per_neuron": 29.481481481481477,
+          "frac_firing_per_tick_mean": 0.35733333333333334,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 17.62380952380952,
+          "median_hz_per_neuron": 17.5,
+          "p95_hz_per_neuron": 27.96428571428571,
+          "frac_firing_per_tick_mean": 0.3524761904761905,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 17.55238095238095,
+          "median_hz_per_neuron": 17.857142857142858,
+          "p95_hz_per_neuron": 28.32142857142857,
+          "frac_firing_per_tick_mean": 0.351047619047619,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 17.819047619047616,
+          "median_hz_per_neuron": 17.142857142857142,
+          "p95_hz_per_neuron": 29.75,
+          "frac_firing_per_tick_mean": 0.3563809523809524,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.5,
+      "lc10a_mean_hz": 21.649029982363317,
+      "pop_frac_per_tick": 0.4329805996472664,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": -0.08,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 21.762962962962963,
+          "median_hz_per_neuron": 19.25925925925926,
+          "p95_hz_per_neuron": 35.51851851851851,
+          "frac_firing_per_tick_mean": 0.43525925925925935,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 21.59506172839506,
+          "median_hz_per_neuron": 21.48148148148148,
+          "p95_hz_per_neuron": 34.925925925925924,
+          "frac_firing_per_tick_mean": 0.43190123456790125,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 21.81234567901235,
+          "median_hz_per_neuron": 21.11111111111111,
+          "p95_hz_per_neuron": 33.07407407407407,
+          "frac_firing_per_tick_mean": 0.43624691358024686,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 21.67142857142857,
+          "median_hz_per_neuron": 21.07142857142857,
+          "p95_hz_per_neuron": 36.17857142857142,
+          "frac_firing_per_tick_mean": 0.43342857142857144,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 21.31428571428572,
+          "median_hz_per_neuron": 20.0,
+          "p95_hz_per_neuron": 35.714285714285715,
+          "frac_firing_per_tick_mean": 0.42628571428571427,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 21.738095238095237,
+          "median_hz_per_neuron": 20.0,
+          "p95_hz_per_neuron": 35.67857142857142,
+          "frac_firing_per_tick_mean": 0.4347619047619049,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.6,
+      "lc10a_mean_hz": 25.04685479129924,
+      "pop_frac_per_tick": 0.5009370958259847,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": -0.09333333333333334,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 25.471604938271607,
+          "median_hz_per_neuron": 25.925925925925924,
+          "p95_hz_per_neuron": 32.55555555555555,
+          "frac_firing_per_tick_mean": 0.509432098765432,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 25.33827160493827,
+          "median_hz_per_neuron": 25.555555555555554,
+          "p95_hz_per_neuron": 31.962962962962962,
+          "frac_firing_per_tick_mean": 0.5067654320987655,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 25.195061728395057,
+          "median_hz_per_neuron": 25.185185185185183,
+          "p95_hz_per_neuron": 32.18518518518518,
+          "frac_firing_per_tick_mean": 0.5039012345679013,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 24.576190476190472,
+          "median_hz_per_neuron": 25.0,
+          "p95_hz_per_neuron": 29.03571428571429,
+          "frac_firing_per_tick_mean": 0.49152380952380953,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 24.78095238095238,
+          "median_hz_per_neuron": 25.0,
+          "p95_hz_per_neuron": 29.642857142857142,
+          "frac_firing_per_tick_mean": 0.4956190476190476,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 24.91904761904762,
+          "median_hz_per_neuron": 25.357142857142854,
+          "p95_hz_per_neuron": 31.999999999999996,
+          "frac_firing_per_tick_mean": 0.49838095238095237,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 0.8,
+      "lc10a_mean_hz": 29.40634920634921,
+      "pop_frac_per_tick": 0.588126984126984,
+      "ceiling_fraction": 0.0,
+      "steer_dn_delta_Linj": -0.08,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 29.683950617283955,
+          "median_hz_per_neuron": 30.0,
+          "p95_hz_per_neuron": 32.7037037037037,
+          "frac_firing_per_tick_mean": 0.5936790123456789,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 30.13827160493828,
+          "median_hz_per_neuron": 29.629629629629626,
+          "p95_hz_per_neuron": 34.07407407407407,
+          "frac_firing_per_tick_mean": 0.6027654320987653,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 29.644444444444442,
+          "median_hz_per_neuron": 29.629629629629626,
+          "p95_hz_per_neuron": 33.33333333333333,
+          "frac_firing_per_tick_mean": 0.5928888888888888,
+          "ceiling_fraction": 0.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 28.790476190476184,
+          "median_hz_per_neuron": 28.92857142857143,
+          "p95_hz_per_neuron": 32.142857142857146,
+          "frac_firing_per_tick_mean": 0.5758095238095238,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 29.147619047619052,
+          "median_hz_per_neuron": 29.28571428571429,
+          "p95_hz_per_neuron": 32.5,
+          "frac_firing_per_tick_mean": 0.5829523809523809,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 29.033333333333335,
+          "median_hz_per_neuron": 28.92857142857143,
+          "p95_hz_per_neuron": 32.21428571428571,
+          "frac_firing_per_tick_mean": 0.5806666666666668,
+          "ceiling_fraction": 0.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 1.0,
+      "lc10a_mean_hz": 45.25105820105819,
+      "pop_frac_per_tick": 0.9050211640211642,
+      "ceiling_fraction": 0.12222222222222222,
+      "steer_dn_delta_Linj": -0.10666666666666667,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 44.004938271604935,
+          "median_hz_per_neuron": 48.148148148148145,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.8800987654320989,
+          "ceiling_fraction": 0.12,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 44.76543209876542,
+          "median_hz_per_neuron": 46.2962962962963,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.8953086419753085,
+          "ceiling_fraction": 0.13333333333333333,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 44.074074074074076,
+          "median_hz_per_neuron": 47.77777777777778,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.8814814814814815,
+          "ceiling_fraction": 0.22666666666666666,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 46.73809523809524,
+          "median_hz_per_neuron": 47.14285714285714,
+          "p95_hz_per_neuron": 49.75,
+          "frac_firing_per_tick_mean": 0.934761904761905,
+          "ceiling_fraction": 0.05333333333333334,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 45.62380952380952,
+          "median_hz_per_neuron": 47.5,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.9124761904761904,
+          "ceiling_fraction": 0.13333333333333333,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 46.3,
+          "median_hz_per_neuron": 47.14285714285714,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.926,
+          "ceiling_fraction": 0.06666666666666667,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 1.25,
+      "lc10a_mean_hz": 49.61469723691946,
+      "pop_frac_per_tick": 0.992293944738389,
+      "ceiling_fraction": 0.7977777777777778,
+      "steer_dn_delta_Linj": -0.13333333333333333,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 49.18024691358025,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.9836049382716048,
+          "ceiling_fraction": 0.68,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 49.358024691358025,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.9871604938271605,
+          "ceiling_fraction": 0.72,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 49.6641975308642,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.9932839506172839,
+          "ceiling_fraction": 0.8,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 49.88095238095238,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.9976190476190476,
+          "ceiling_fraction": 0.9066666666666666,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 49.852380952380955,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.997047619047619,
+          "ceiling_fraction": 0.8933333333333333,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 49.752380952380946,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 0.9950476190476191,
+          "ceiling_fraction": 0.7866666666666666,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 1.5,
+      "lc10a_mean_hz": 50.0,
+      "pop_frac_per_tick": 1.0,
+      "ceiling_fraction": 1.0,
+      "steer_dn_delta_Linj": -0.13333333333333333,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 140
+        }
+      ]
+    },
+    {
+      "inject_v": 2.0,
+      "lc10a_mean_hz": 50.0,
+      "pop_frac_per_tick": 1.0,
+      "ceiling_fraction": 1.0,
+      "steer_dn_delta_Linj": -0.13333333333333333,
+      "lc10a_L_stats": [
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 135
+        },
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 135
+        }
+      ],
+      "lc10a_R_stats": [
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 140
+        },
+        {
+          "mean_hz_per_neuron": 50.0,
+          "median_hz_per_neuron": 50.0,
+          "p95_hz_per_neuron": 50.0,
+          "frac_firing_per_tick_mean": 1.0,
+          "ceiling_fraction": 1.0,
+          "pop_size": 140
+        }
+      ]
+    }
+  ],
+  "firing_curve_landmarks": {
+    "50pct_ceiling": {
+      "target_hz": 25.0,
+      "measured_inject_v": 0.6,
+      "achieved_hz": 25.05
+    },
+    "90pct_ceiling": {
+      "target_hz": 45.0,
+      "measured_inject_v": 1.0,
+      "achieved_hz": 45.25,
+      "note": "1.00 is already 90.6% of ceiling; entering LIF-dominated non-linear zone"
+    },
+    "75pct_ceiling": {
+      "target_hz": 37.5,
+      "measured_inject_v": null,
+      "note": "NOT measured; lies in the steep 0.8-1.0 transition; must not be reported as an interpolated measured value"
+    },
+    "25pct_ceiling": {
+      "target_hz": 12.5,
+      "measured_inject_v": 0.3,
+      "achieved_hz": 14.06
+    },
+    "10pct_ceiling": {
+      "target_hz": 5.0,
+      "measured_inject_v": 0.1,
+      "achieved_hz": 5.63
+    }
+  },
+  "regime_note": "Region [0.10, 0.80] is a SUBTHRESHOLD / LOW-SATURATION operating region, NOT a strictly linear regime: the 0.60->0.80 segment already shows compression.",
+  "linear_fit_0p1_to_0p8": {
+    "points": {
+      "inject_v": [
+        0.1,
+        0.3,
+        0.6,
+        0.8
+      ],
+      "lc10a_hz": [
+        5.6,
+        14.1,
+        25.1,
+        29.4
+      ]
+    },
+    "fit": "LC10a_Hz ~= 34.4 * inject_v + 3.1",
+    "R2": 0.9866,
+    "caveat": "approximate linearity only; 0.6->0.8 compressed"
+  },
+  "frozen_conclusion": "inject_v >= 1.0 begins a non-linear zone dominated by the discrete LIF threshold/ceiling; 1.5+ is fully input-saturated. This plateau must NOT be interpreted as physiological saturation of LC10a. V1 encoder cap = 0.8 is therefore justified."
+}

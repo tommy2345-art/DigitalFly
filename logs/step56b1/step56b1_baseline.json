@@ -1,0 +1,36 @@
+{
+  "per_seed_baseline_est": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0
+  },
+  "baseline_delta_stats": {
+    "mean": -0.010783333333333334,
+    "median": 0.0,
+    "sd": 0.05983633000852317,
+    "sign_flips": 0
+  },
+  "dead_zone_per_seed_corrected": {
+    "p95": 0.2,
+    "p99": 0.2,
+    "p99.5": 0.2
+  },
+  "dead_zone_pooled_median_corrected": {
+    "p95": 0.2,
+    "p99": 0.2,
+    "p99.5": 0.2
+  },
+  "warmup_estimator_agreement_sd": {
+    "warmup_5s": 0.0,
+    "warmup_10s": 0.0,
+    "warmup_20s": 0.0
+  },
+  "false_turn_frac_at_p95": 0.0,
+  "false_turn_frac_at_p99": 0.0,
+  "false_turn_frac_at_p99.5": 0.0
+}

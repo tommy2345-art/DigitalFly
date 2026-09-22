@@ -1,0 +1,39 @@
+# --- environment / venv ---
+.venv/
+venv/
+env/
+
+# --- python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- connectome data (large, re-downloadable) ---
+data/
+!data/.gitkeep
+
+# --- raw recordings / binary dumps ---
+recordings/
+*.mp4
+*.avi
+*.mov
+*.tmp
+
+# --- raw experiment payloads (keep .json/.csv summaries, drop heavy binaries) ---
+logs/**/*.npz
+logs/**/*.npy
+
+# --- mutable runtime state (per-instance, NOT source truth) ---
+state/
+
+# --- editor / OS ---
+.idea/
+.vs/
+.vscode/
+*.suo
+Thumbs.db
+desktop.ini

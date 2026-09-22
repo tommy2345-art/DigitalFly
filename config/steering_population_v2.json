@@ -1,0 +1,109 @@
+{
+  "version": "steering-pop-v2",
+  "selection_dataset": "step56b05_discovery (independent of 5.6C hold-out)",
+  "stim_v": 1.0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "trials": 20,
+  "roc_min": 0.75,
+  "excluded_motor_types": [
+    "DNp01",
+    "MDN",
+    "DNg100",
+    "DNg11",
+    "pIP10"
+  ],
+  "excluded_motor_groups": [
+    "escape",
+    "backward",
+    "forward",
+    "punch",
+    "kick"
+  ],
+  "rules": [
+    "LC10a ROC-AUC>=0.75",
+    "L/R-matched cell types, ipsilateral response",
+    "exclude DNp01/MDN/DNg100/DNg11",
+    "LC10a-selective (>= LC4 & LPLC2 AUC)"
+  ],
+  "windows": "stim 200 ms (10 ticks); rate window = 200 ms (10 brain ticks) after onset",
+  "left_cells": [
+    608,
+    927,
+    1131,
+    1170,
+    125909,
+    131957
+  ],
+  "right_cells": [
+    332,
+    703,
+    1405,
+    1457,
+    1593,
+    131148
+  ],
+  "n_left": 6,
+  "n_right": 6,
+  "matched": true,
+  "cell_types": [
+    {
+      "cell_type": "DNb01",
+      "lc10a_auc": 0.9750000000000001,
+      "lc4_auc": 0.5,
+      "lplc2_auc": 0.5,
+      "n_L": 1,
+      "n_R": 1
+    },
+    {
+      "cell_type": "DNae002",
+      "lc10a_auc": 1.0,
+      "lc4_auc": 0.5,
+      "lplc2_auc": 0.5,
+      "n_L": 1,
+      "n_R": 1
+    },
+    {
+      "cell_type": "DNg111",
+      "lc10a_auc": 0.9914583333333333,
+      "lc4_auc": 0.48333333333333334,
+      "lplc2_auc": 0.4916666666666667,
+      "n_L": 1,
+      "n_R": 1
+    },
+    {
+      "cell_type": "DNp54",
+      "lc10a_auc": 0.9458333333333333,
+      "lc4_auc": 0.5,
+      "lplc2_auc": 0.5,
+      "n_L": 1,
+      "n_R": 1
+    },
+    {
+      "cell_type": "DNae001",
+      "lc10a_auc": 0.9170833333333333,
+      "lc4_auc": 0.4916666666666667,
+      "lplc2_auc": 0.5083333333333333,
+      "n_L": 1,
+      "n_R": 1
+    },
+    {
+      "cell_type": "DNa02",
+      "lc10a_auc": 0.9716666666666667,
+      "lc4_auc": 0.49583333333333335,
+      "lplc2_auc": 0.5083333333333333,
+      "n_L": 1,
+      "n_R": 1
+    }
+  ],
+  "anchor_steer_L": [
+    131957
+  ],
+  "anchor_steer_R": [
+    332
+  ],
+  "frozen": true
+}

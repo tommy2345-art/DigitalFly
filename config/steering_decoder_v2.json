@@ -1,0 +1,67 @@
+{
+  "version": "steering-decoder-v2",
+  "readout": "steering_population_v2 (6 cells/side, 200 ms rolling)",
+  "delta_units": "Hz/neuron",
+  "baseline_policy": {
+    "method": "per-instance median of no-stimulus warm-up delta_pop",
+    "warmup_s": "10-20",
+    "per_seed_median_Hz_per_neuron": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "dead_zone": {
+    "candidates": {
+      "p95": 0.25,
+      "p99": 0.3333333333333333,
+      "p99.5": 0.4166666666666666
+    },
+    "false_turn_frac": {
+      "p95": 0.03378604963112005,
+      "p99": 0.005197853789403085,
+      "p99.5": 0.0031857813547954395
+    },
+    "chosen": 0.3333333333333333,
+    "chosen_name": "p99",
+    "soft_threshold": "eff = 0 if |d|<=dz else sign(d)*(|d|-dz)",
+    "weak_drive_v0.1_abs": {
+      "L": 0.4166666666666665,
+      "R": 1.1416666666666666
+    },
+    "weak_drive_survives_p99": {
+      "L": true,
+      "R": true
+    }
+  },
+  "gain": {
+    "body_gain_rad_s_per_cmd": 4.95,
+    "target_yaw_rad_s": 0.9,
+    "target_turn_cmd": 0.18181818181818182,
+    "strong_raw_delta_0.8": [
+      3.075,
+      4.1416666666666675
+    ],
+    "strong_effective_delta": [
+      2.7416666666666667,
+      3.808333333333334
+    ],
+    "g0_theoretical": 0.055517002081887576,
+    "g0_range_test": [
+      0.04441,
+      0.05552,
+      0.06662
+    ],
+    "status": "theoretical - to be confirmed end-to-end in B2.3",
+    "gain_L_equals_R": true
+  },
+  "turn_max": 0.25,
+  "safety_cap": 0.4,
+  "window_ms": 200,
+  "update_ms": 20
+}
