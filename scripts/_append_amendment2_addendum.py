@@ -1,0 +1,47 @@
+"""Append 6B1 AMENDMENT #2 ADDENDUM (audit + one-shot reference semantics) to
+docs/step6b_preregistered_gates.md. Original text preserved (append only)."""
+from pathlib import Path
+p = Path(r"D:\DigitalFly\docs\step6b_preregistered_gates.md")
+txt = p.read_text(encoding="utf-8")
+add = (
+    "\n---\n\n"
+    "## 6B1 AMENDMENT #2 ADDENDUM (baseline-refresh audit + one-shot reference semantics)\n\n"
+    "**Reason.** The A/B smoke showed the appearance-change baseline captured once early "
+    "becomes stale as the walking fly's retinal scene drifts, so 'no target' reads te ~= 1.0. "
+    "An audit was required to decide whether refreshing the baseline changes the REAL neural "
+    "input or is diagnostic-only.\n\n"
+    "**Audit result.** In `src/vision/retinal_features.py`, `set_baseline()` sets "
+    "`self.baseline`, which is used directly in `evidence = clip(baseline - luminance)`. It "
+    "therefore DOES change the real neural input (`total_evidence`, `leftness`, "
+    "`injection_v_L/R`). It is NOT diagnostic-only. Refreshing the baseline is therefore a "
+    "**sensory episode initialization**, not a logging fix.\n\n"
+    "**Adopted runtime semantics (one-shot pre-stimulus reference).**\n\n"
+    "```\n"
+    "no target -> capture current retinal background/reference ONCE -> target assay -> target on\n"
+    "-> ACTIVE proceeds with NO further refresh.\n"
+    "```\n\n"
+    "- The single capture happens one tick before ACTIVE onset, with the target ABSENT.\n"
+    "- `refresh_during_active` is **FORBIDDEN**. Continuous background compensation (re-capturing "
+    "the reference to follow the body during ACTIVE) would be a new adaptive vision algorithm and "
+    "requires a future Vision/Sensory Runtime V2.\n"
+    "- Encoder **numerics unchanged**; this is a runtime initialization SEMANTIC only. The same "
+    "one-shot semantic MUST be used by Step 6C.\n"
+    "- Config of record: `config/scenarios/step6b1_targets.json` -> `runtime_semantics` block.\n\n"
+    "**A/B final accounting (not a FAIL, not a PASS).**\n\n"
+    "```\n"
+    "A/B STATIC-WORLD TRACKING:\n"
+    "  NOT SUPPORTED / OUTSIDE V1 VALIDATED CLOSED-LOOP OPERATING CONDITIONS\n\n"
+    "A/B DIRECTIONAL ONSET SANITY:\n"
+    "  available as a non-blocking diagnostic\n"
+    "```\n\n"
+    "Reason: the frozen appearance-change target channel was calibrated under stationary-pose "
+    "conditions; under natural forward locomotion a fixed world target does not remain within a "
+    "robust nominal retinal corridor. This is an **identified capability boundary**. No frozen "
+    "component was modified to compensate. A/B placement optimization STOPS here.\n\n"
+    "**C/D scope unchanged and now decisive.** Only C/D (target-only world-fixed arc; trajectory "
+    "parameters frozen at onset from the real fly/eye pose; never re-planned from real-time fly "
+    "position) may judge continuous tracking and `NO_SUSTAINED_OSCILLATION`. E keeps the active "
+    "moving target then removal. Frozen changes: NONE. No option 3.\n"
+)
+p.write_text(txt + add, encoding="utf-8")
+print("appended; bytes", len(txt), "->", len(txt+add))

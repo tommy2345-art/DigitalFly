@@ -208,38 +208,13 @@ def run_trial(scenario, seed):
 
     # ---- 3. ACTIVE baseline (target absent) ----
     onset_tick = None; disappear_tick = None
-    # trajectory definition in eye_mid frame (pre-defined world path; no fly feedback)
-    ARC_R = 0.75                      # mm; same as locked placement distance -> constant range
-    C_D_ANG0, C_D_ANG1 = 30.0, -30.0  # C: +30 (left) -> -30 (right); D mirror. crosses frontal gap
-    E_VISIBLE_S = 1.5                  # E: active moving target for 1.5 s, then removed (decay tail within the arc window)
-    def target_pos_at(tt):
-        """tt seconds since ACTIVE baseline start. Returns world pos or None (absent)."""
-        # ACTIVE_PRE window: absent
-        if tt < ACTIVE_PRE_S:
-            return None
-        u = tt - ACTIVE_PRE_S
-        if scenario == "A":
-            return P_L
-        if scenario == "B":
-            return P_R
-        if scenario in ("C", "D", "E"):
-            # large-radius lateral arc at constant range across the frontal field (no radial approach).
-            # E reuses the C arc as an ACTIVE MOVING target, then removes it.
-            a0, a1 = (C_D_ANG0, C_D_ANG1) if scenario in ("C", "E") else (C_D_ANG1, C_D_ANG0)
-            frac = min(u / SCEN_MOVE_S, 1.0)
-            ang = math.radians(a0 + (a1 - a0) * frac)
-            if scenario == "E" and u >= E_VISIBLE_S:
-                return None                     # active moving target -> disappears
-            return np.array([EYE_MID[0] + ARC_R*math.cos(ang),
-                             EYE_MID[1] + ARC_R*math.sin(ang), EYE_MID[2]])
-        return None
 
     # ---- trajectories ----
     # A/B: onset-relative FIXED world position (computed at the onset tick from the REAL eye
-    #      midpoint + heading). C/D/E: pre-set world arc (also anchored to the eye frame at onset).
-    ARC_R = 0.75
-    C_D_ANG0, C_D_ANG1 = 30.0, -30.0
-    E_VISIBLE_S = 1.5
+    #      midpoint + heading). C/D/E: pre-set world arc (anchored to the eye frame at onset).
+    ARC_R = 0.75                      # mm; constant range across the frontal field (no radial approach)
+    C_D_ANG0, C_D_ANG1 = 30.0, -30.0  # C: +30 (left) -> -30 (right); D mirror; crosses frontal gap
+    E_VISIBLE_S = 1.5                 # E: active moving target for 1.5 s, then removed
     AB_OFFSET_LEFT = np.array(SC["placements"]["left_target"]["offset_eye_frame"], dtype=np.float64)
     AB_OFFSET_RIGHT = np.array(SC["placements"]["right_target"]["offset_eye_frame"], dtype=np.float64)
     AB_ASSAY_S = float(DUR["onset_assay_A_B"])

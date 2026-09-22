@@ -15,6 +15,16 @@
     "forward_budget_provenance": "no-target ACTIVE locomotion in the 6B1 harness measured ~0.75-1.1 mm/s; bound 6.7 mm/s =~ 2.0 mm over 0.30 s (2x safety). SETUP budget only; runtime control never reads it.",
     "yaw_budget_note": "corridor sweeps relative bearing from +/-30 deg to 0 over 0.30 s (measured max |yaw_rate| ~105 deg/s -> ~31 deg in 0.30 s; physically realistic worst case)."
   },
+  "runtime_semantics": {
+    "reference_initialization": "one_shot_pre_stimulus",
+    "reference_definition": "Immediately before target onset (one tick before ACTIVE onset, target ABSENT), the Vision Encoder appearance-change baseline (set_baseline) is captured ONCE from the current retinal luminance. No target is present at capture time.",
+    "refresh_during_active": "FORBIDDEN",
+    "audit": "set_baseline feeds evidence = clip(baseline - luminance) and therefore DOES change the real neural input (total_evidence, leftness, injection_v_L/R). It is NOT diagnostic-only.",
+    "episode_semantics": "no-target -> capture current retinal background ONCE -> target assay -> no refresh while ACTIVE.",
+    "forbidden": "Continuous background compensation (re-capturing the reference to follow the body during ACTIVE) would be a new adaptive vision algorithm and requires a future Vision/Sensory Runtime V2.",
+    "frozen_numerics_changed": false,
+    "reuse_in_step6c": "the same one-shot pre-stimulus reference semantic MUST be used by Step 6C"
+  },
   "envelope": {
     "total_evidence_min": 0.7756405795613924,
     "total_evidence_max": 1.047517788492971,

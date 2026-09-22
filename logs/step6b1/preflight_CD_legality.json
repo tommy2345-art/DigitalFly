@@ -1,0 +1,28 @@
+{
+  "L2R": {
+    "te0": 0.832,
+    "lf0": 1.0,
+    "start_ok": true,
+    "not_spill_at_start": true,
+    "loom_max": 1.0,
+    "loom_ok": false,
+    "n_nominal": 74,
+    "n_rows": 200,
+    "lf_min": -1.0,
+    "lf_max": 1.0
+  },
+  "R2L": {
+    "te0": 1.0,
+    "lf0": -1.0,
+    "start_ok": true,
+    "not_spill_at_start": true,
+    "loom_max": 0.144,
+    "loom_ok": true,
+    "n_nominal": 49,
+    "n_rows": 200,
+    "lf_min": -1.0,
+    "lf_max": 1.0
+  },
+  "mirror_consistent": false,
+  "CD_LEGAL": false
+}
