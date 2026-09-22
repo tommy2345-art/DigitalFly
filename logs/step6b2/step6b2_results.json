@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "git": "58d0999",
+    "git": "dec3b34",
     "vision_sha": "0826c75e0b5d9f6c",
     "steering_sha": "ccf56fac1798fa8b",
     "runtime_sha": "60ebbecfeab23b04"
@@ -10,7 +10,9 @@
     "R"
   ],
   "seeds": [
-    1000
+    1000,
+    1001,
+    1002
   ],
   "class": "EMBODIED_LOOMING_NOT_VALIDLY_TESTABLE_IN_V1",
   "results": [
@@ -28,7 +30,39 @@
       "recovery_ticks": 10,
       "fall": false,
       "nan": false,
-      "wall_s": 37.34
+      "wall_s": 34.44
+    },
+    {
+      "side": "L",
+      "seed": 1001,
+      "PRE_CLEAN": false,
+      "STIM_DISTINCT": false,
+      "pre_loom_max": 0.278,
+      "post_loom_max": 0.504,
+      "escape": true,
+      "escape_tick": 1,
+      "latency_ticks": 1,
+      "escape_after_stim": true,
+      "recovery_ticks": 10,
+      "fall": false,
+      "nan": false,
+      "wall_s": 28.57
+    },
+    {
+      "side": "L",
+      "seed": 1002,
+      "PRE_CLEAN": true,
+      "STIM_DISTINCT": true,
+      "pre_loom_max": 0.144,
+      "post_loom_max": 1.0,
+      "escape": true,
+      "escape_tick": 9,
+      "latency_ticks": 9,
+      "escape_after_stim": true,
+      "recovery_ticks": 2,
+      "fall": false,
+      "nan": false,
+      "wall_s": 30.12
     },
     {
       "side": "R",
@@ -41,10 +75,42 @@
       "escape_tick": 9,
       "latency_ticks": 9,
       "escape_after_stim": true,
-      "recovery_ticks": 5,
+      "recovery_ticks": 2,
       "fall": false,
       "nan": false,
       "wall_s": 30.27
+    },
+    {
+      "side": "R",
+      "seed": 1001,
+      "PRE_CLEAN": true,
+      "STIM_DISTINCT": true,
+      "pre_loom_max": 0.144,
+      "post_loom_max": 1.0,
+      "escape": true,
+      "escape_tick": 5,
+      "latency_ticks": 5,
+      "escape_after_stim": true,
+      "recovery_ticks": 2,
+      "fall": false,
+      "nan": false,
+      "wall_s": 30.47
+    },
+    {
+      "side": "R",
+      "seed": 1002,
+      "PRE_CLEAN": false,
+      "STIM_DISTINCT": false,
+      "pre_loom_max": 0.613,
+      "post_loom_max": 0.104,
+      "escape": true,
+      "escape_tick": 0,
+      "latency_ticks": 0,
+      "escape_after_stim": true,
+      "recovery_ticks": 10,
+      "fall": false,
+      "nan": false,
+      "wall_s": 31.22
     }
   ]
 }
