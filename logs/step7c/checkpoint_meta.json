@@ -1,0 +1,12 @@
+{
+  "sim_time": 8.049999999994577,
+  "state_size": 146,
+  "provenance": {
+    "git": "927b9f4",
+    "vision_sha": "0826c75e0b5d9f6c",
+    "steering_sha": "ccf56fac1798fa8b",
+    "runtime_sha": "60ebbecfeab23b04",
+    "motor_cal_sha": "87623ce2a7e70132"
+  },
+  "seed": 4000
+}

@@ -1,0 +1,17 @@
+{
+  "seed": 4000,
+  "pre_s": 3.0,
+  "post_s": 5.0,
+  "checks": {
+    "load_succeeds": true,
+    "no_nan": true,
+    "no_inf": true,
+    "no_fatal_fall": true,
+    "lifecycle_correct": true,
+    "pipeline_resumes": true,
+    "body_world_operate": true
+  },
+  "pass": true,
+  "ckpt_time": 8.049999999994577,
+  "displacement_after_restore_mm": 4.3735
+}
