@@ -200,3 +200,47 @@ oscillation (the appearance-change gate was toggling the input itself). Real
 oscillation must appear under valid/nominal retinal input with sustained evidence (C/D).
 
 3000-3004 remain untouched (reserved for 6C).
+
+
+---
+
+## 6B1 AMENDMENT #2  (appended 2026-09-22; Amendments and original above preserved)
+
+Reason:
+  Natural forward locomotion (frozen MotorDecoder -> spontaneous forward drive)
+  converts a persistent WORLD-STATIC target into an approach/looming stimulus
+  after onset. Measured: fly advances ~0.75-1.1 mm/s (~0.02 mm/tick); ~0.88 mm
+  drift in the first second. A world-static target therefore cannot be a
+  sustained-input tracking stimulus.
+
+A/B scope (AMENDED):
+  300 ms (15 brain ticks at 20 ms) ONSET-RESPONSE integration assay.
+  Target initialized ONCE at onset relative to the fly's REAL eye-midpoint +
+  current heading (trial initialization, NOT runtime feedback control); world
+  position then FIXED. Target removed at +0.30 s.
+  Rationale from FROZEN time-scales, not from smoke results: vision/brain 20 ms;
+  steering rolling window 200 ms; ~100 ms for the body to produce a measurable
+  response.
+
+A/B hard gates (AMENDED; no "must reduce error by X"):
+  - initial retinal condition valid (nominal, correct side, |leftness|>=0.8)
+  - first meaningful turn_cmd sign correct
+  - integrated yaw over the first 300 ms has the correct sign
+  - no high-evidence spillover during the scoring window
+  - no rapid-loom contamination / no escape
+  - no fall / NaN
+  retinal_error is REPORTED for A/B but is NOT a hard threshold.
+
+Continuous tracking / error-reduction / reacquisition / oscillation gates:
+  C/D ONLY. (The A/B sign-flip seen in smoke may NOT be used to judge oscillation.)
+
+Frozen component changes:
+  NONE.
+
+Placement policy (final): finite preregistered grid, size fixed 0.08, translation-aware
+  300 ms corridor. If the ENTIRE finite grid has no valid point:
+    record "static-world onset target has no valid 300 ms corridor under natural
+    forward locomotion", demote A/B to a short directional-integration sanity check,
+    and do NOT block C/D. Do not add coordinates / change size / tune radius to pass.
+
+No option 3: forward drive / hold-station is NOT used (would change production behaviour stack).

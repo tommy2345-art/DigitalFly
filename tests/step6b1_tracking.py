@@ -43,7 +43,7 @@ VEC = json.loads((ROOT / "config" / "vision_encoder_v1.json").read_text(encoding
 assert VEC["status"] == "final_frozen" and VEC["final_frozen"] is True
 RT_CFG = load_runtime_config(); assert RT_CFG["final_frozen"] is True
 SC = json.loads((ROOT / "config" / "scenarios" / "step6b1_targets.json").read_text(encoding="utf-8"))
-assert SC["scenario_status"] == "locked_for_step6b1"
+assert SC["scenario_status"] == "locked_for_step6b1_amendment2"
 DUR = SC["trial_duration_s"]
 POP = json.loads((ROOT / "config" / "steering_population_v2.json").read_text(encoding="utf-8"))
 DEC = json.loads((ROOT / "config" / "steering_decoder_v2.json").read_text(encoding="utf-8").replace("\r", ""))
@@ -63,15 +63,12 @@ DECIM = int(DEC["decimation"]); PHYS_PER_TICK = int(round(BRAIN_DT / config.PHYS
 FALL_Z = 0.2
 SEEDS = [1000, 1001, 1002]
 TARGET_R = SC["environment"]["target_radius"]
-P_L = np.array(SC["placements"]["left_target"]["pos"], dtype=np.float64)
-P_R = np.array(SC["placements"]["right_target"]["pos"], dtype=np.float64)
 EYE_MID = np.array(SC["environment"]["eye_mid_after_settle"], dtype=np.float64)
 
 # timing budget (per scenario) - from locked config
 SETTLE_S = float(DUR["settle"])
 BASELINE_S = float(DUR["baseline_calibration"])
 ACTIVE_PRE_S = float(DUR["active_pre_target"])
-SCEN_STATIC_S = float(DUR["static_evaluation"])
 SCEN_MOVE_S = float(DUR["moving_evaluation"])
 
 PROV = {
@@ -237,15 +234,81 @@ def run_trial(scenario, seed):
                              EYE_MID[1] + ARC_R*math.sin(ang), EYE_MID[2]])
         return None
 
-    dur_s = SCEN_MOVE_S if scenario in ("C", "D", "E") else SCEN_STATIC_S
-    n_active = int(dur_s / BRAIN_DT) + int(ACTIVE_PRE_S / BRAIN_DT)
+    # ---- trajectories ----
+    # A/B: onset-relative FIXED world position (computed at the onset tick from the REAL eye
+    #      midpoint + heading). C/D/E: pre-set world arc (also anchored to the eye frame at onset).
+    ARC_R = 0.75
+    C_D_ANG0, C_D_ANG1 = 30.0, -30.0
+    E_VISIBLE_S = 1.5
+    AB_OFFSET_LEFT = np.array(SC["placements"]["left_target"]["offset_eye_frame"], dtype=np.float64)
+    AB_OFFSET_RIGHT = np.array(SC["placements"]["right_target"]["offset_eye_frame"], dtype=np.float64)
+    AB_ASSAY_S = float(DUR["onset_assay_A_B"])
+    frozen_target = {"pos": None}     # set once at onset for A/B
+
+    def real_eye_mid_heading():
+        """Real eye midpoint (mean of the two cam positions) and heading (rad) from the fly's
+        current body rotation. world->eye frame at the onset tick only."""
+        cams = np.asarray(sim.mj_data.cam_xpos[:2])
+        em = cams.mean(axis=0)
+        q = np.asarray(sim.get_body_rotations(FLY))[thorax_idx]
+        w, x, y, z = q
+        yaw = math.atan2(2*(w*z + x*y), 1 - 2*(y*y + z*z))
+        return em, yaw
+
+    def onset_place(offset):
+        em, yaw = real_eye_mid_heading()
+        c, s = math.cos(yaw), math.sin(yaw)
+        ox, oy, oz = offset
+        return np.array([em[0] + c*ox - s*oy, em[1] + s*ox + c*oy, em[2] + oz])
+
+    def target_pos_at(tt):
+        """tt seconds since ACTIVE baseline start. Returns world pos or None (absent)."""
+        if tt < ACTIVE_PRE_S:
+            return None
+        u = tt - ACTIVE_PRE_S
+        if scenario == "A":
+            return frozen_target["pos"]     # set at onset by the loop
+        if scenario == "B":
+            return frozen_target["pos"]
+        if scenario in ("C", "D", "E"):
+            a0, a1 = (C_D_ANG0, C_D_ANG1) if scenario in ("C", "E") else (C_D_ANG1, C_D_ANG0)
+            frac = min(u / SCEN_MOVE_S, 1.0)
+            ang = math.radians(a0 + (a1 - a0) * frac)
+            if scenario == "E" and u >= E_VISIBLE_S:
+                return None
+            em = frozen_target.get("arc_center")
+            if em is None:
+                em = real_eye_mid_heading()[0]
+            return np.array([em[0] + ARC_R*math.cos(ang), em[1] + ARC_R*math.sin(ang), em[2]])
+        return None
+
+    dur_s = SCEN_MOVE_S if scenario in ("C", "D", "E") else (ACTIVE_PRE_S + AB_ASSAY_S)
+    n_active = int(dur_s / BRAIN_DT) + 2
     prev_yaw = None
     for k in range(n_active):
         tt = k * BRAIN_DT
-        tp = target_pos_at(tt)
+        # Refresh the appearance-change baseline immediately BEFORE the target appears
+        # (per-trial initialization; the fly's mean retinal scene drifts as it walks).
+        # Done with the target ABSENT. NOT a model change.
+        if (not frozen_target.get("baseline_refreshed")) and tt >= ACTIVE_PRE_S - BRAIN_DT:
+            set_target(ABSENT)
+            fx.set_baseline(lum(sim)); fx.step(lum(sim))
+            frozen_target["baseline_refreshed"] = True
+        # A/B: on the first tick after ACTIVE_PRE, compute the FIXED onset-relative target pos.
+        if scenario in ("A", "B") and tt >= ACTIVE_PRE_S and frozen_target["pos"] is None:
+            frozen_target["pos"] = onset_place(AB_OFFSET_LEFT if scenario == "A" else AB_OFFSET_RIGHT)
+        # C/D/E: anchor the arc center to the real eye midpoint at onset (once).
+        if scenario in ("C", "D", "E") and tt >= ACTIVE_PRE_S and frozen_target.get("arc_center") is None:
+            frozen_target["arc_center"] = real_eye_mid_heading()[0]
+        # A/B: remove the target after the 0.30 s onset assay window.
+        if scenario in ("A", "B") and tt >= ACTIVE_PRE_S + AB_ASSAY_S:
+            tp = None
+        else:
+            tp = target_pos_at(tt)
         set_target(ABSENT if tp is None else tp)
+        is_onset = False
         if onset_tick is None and tp is not None:
-            onset_tick = total_ticks
+            onset_tick = total_ticks; is_onset = True
         if is_disappear and disappear_tick is None and tt >= ACTIVE_PRE_S + E_VISIBLE_S:
             disappear_tick = total_ticks
 
@@ -288,7 +351,7 @@ def run_trial(scenario, seed):
         trace.append({
             "sim_time": float(sim.time), "brain_tick": total_ticks, "phase": "active",
             "target_world": None if tp is None else [float(v) for v in tp],
-            "target_onset": bool(onset_tick is not None and total_ticks == onset_tick),
+            "target_onset": bool(is_onset),
             "fly_pos": [float(v) for v in bp[thorax_idx]],
             "yaw_deg": yaw, "yaw_rate": yaw_rate,
             "total_evidence": te, "leftness": lf, "envelope_status": envstat,
@@ -323,10 +386,8 @@ def analyze(trace, summary, scenario):
     turns = np.array([r["turn_cmd"] for r in a])
     onsets = np.array([r["target_onset"] for r in a]) if "target_onset" in a[0] else None
 
-    # ---- ONSET-RESPONSE (A/B): look only at the first ~1 s after target onset ----
-    # Convention: signed retinal error = leftness (+ = target on fly-LEFT).
-    # Corrective response = turn command of the SAME sign as the target side.
-    ON_WIN = int(1.0 / BRAIN_DT)                  # ~1 s
+    # ---- ONSET-RESPONSE (A/B): 0.30 s (15 ticks) integration window after target onset ----
+    ON_WIN = int(0.30 / BRAIN_DT)                 # 15 ticks
     k0 = 0
     if onsets is not None:
         idx = np.where(onsets)[0]
@@ -342,6 +403,16 @@ def analyze(trace, summary, scenario):
     else:
         res["onset_turn_peak"] = None
         res["onset_sign_ok"] = None
+    # integrated yaw over the 0.30 s window: sign must be corrective (toward target side)
+    yaws_w = np.array([r["yaw_deg"] for r in a])[w]
+    if len(yaws_w) >= 2 and abs(e0) > 1e-6:
+        dyaw = float(yaws_w[-1] - yaws_w[0])
+        res["onset_integrated_yaw_deg"] = round(dyaw, 3)
+        # leftness>0 (target LEFT) -> corrective yaw should be POSITIVE (turn left = +yaw)
+        res["onset_yaw_sign_ok"] = bool(np.sign(dyaw) == np.sign(e0))
+    else:
+        res["onset_integrated_yaw_deg"] = None
+        res["onset_yaw_sign_ok"] = None
     res["err_onset"] = float(e0)
     res["abs_err_onset"] = float(abs(e0))
     # early error reduction within the onset window
@@ -390,6 +461,8 @@ def analyze(trace, summary, scenario):
             if envs[k2] == "nominal" and abs(lfs[k2]) >= MIN_LEFT:
                 reacq = True; break
     res["low_evidence_seen"] = bool(low_seen)
+    # no spillover strictly within the onset scoring window (A/B)
+    res["no_spillover_in_window"] = bool(not any(envs[i] == "spillover" for i in range(k0, min(k0+ON_WIN, len(envs)))))
     res["reacquired_after_gap"] = bool(reacq)
     res["spillover_seen"] = any(e == "spillover" for e in envs)
     res["loom_max"] = round(float(max(r["loom_strength"] for r in a)), 4)
@@ -425,10 +498,10 @@ for scenario in _scen:
         all_trace[f"{scenario}_{seed}"] = trace
         all_sum[f"{scenario}_{seed}"] = summary
         print(f"  {scenario} seed={seed}: onset_sign={res.get('onset_sign_ok')} "
-              f"onset_reduce={res.get('onset_err_reduced')} track_ok={res.get('tracking_sign_ok')} "
-              f"reacq={res.get('reacquired_after_gap')} spill={res.get('spillover_seen')} "
-              f"xc={res.get('error_zero_crossings')} loom={res.get('loom_max')} "
-              f"esc={res['false_escape']} fall={res['fall']} nan={res['nan']} ({res['wall_s']}s)")
+              f"yaw_sign={res.get('onset_yaw_sign_ok')} dyaw={res.get('onset_integrated_yaw_deg')} "
+              f"track_ok={res.get('tracking_sign_ok')} reacq={res.get('reacquired_after_gap')} "
+              f"spill_win={res.get('no_spillover_in_window')} xc={res.get('error_zero_crossings')} "
+              f"loom={res.get('loom_max')} esc={res['false_escape']} fall={res['fall']} nan={res['nan']} ({res['wall_s']}s)")
 
 # ---- aggregate verdicts (robust to partial runs) ----
 def ran(scen):
@@ -436,9 +509,9 @@ def ran(scen):
 def allseed(scen, key):
     return ran(scen) and all(r.get(key) for r in verdicts[scen])
 
-# A/B: onset response -- correct initial corrective sign + early error reduction
-A = allseed("A","onset_sign_ok") and allseed("A","onset_err_reduced")
-B = allseed("B","onset_sign_ok") and allseed("B","onset_err_reduced")
+# A/B: onset response -- correct initial turn sign + correct integrated yaw sign + no spillover
+A = allseed("A","onset_sign_ok") and allseed("A","onset_yaw_sign_ok") and allseed("A","no_spillover_in_window")
+B = allseed("B","onset_sign_ok") and allseed("B","onset_yaw_sign_ok") and allseed("B","no_spillover_in_window")
 # C/D: continuous tracking -- corrective sign agreement + reacquire after gap + no spillover
 C = (allseed("C","tracking_sign_ok") and allseed("C","reacquired_after_gap")
      and ran("C") and all(not r.get("spillover_seen") for r in verdicts["C"]))

@@ -1,15 +1,19 @@
 {
   "step": "6b1",
-  "scenario_status": "locked_for_step6b1",
+  "scenario_status": "locked_for_step6b1_amendment2",
   "provenance": {
-    "description": "Target placements derived by a PREREGISTERED pose-corridor preflight (scripts/_preflight_6b1_corridor.py). No frozen parameter changed. The experiment is placed inside the validated V1 operating corridor ALONG A CORRECTIVE TRAJECTORY, not just at the initial pose.",
-    "source_commit": "df882c2",
+    "description": "Target placements derived by a PREREGISTERED TRANSLATION-AWARE 300 ms pose-corridor preflight (scripts/_preflight_6b1_corridor300.py). No frozen parameter changed. The experiment is placed inside the validated V1 operating corridor along a plausible corrective trajectory INCLUDING natural forward locomotion.",
+    "source_commit": "a3bafe5",
     "vision_encoder": "config/vision_encoder_v1.json (final_frozen)",
-    "vision_encoder_sha256_16": "a03ff5b6eae46912",
-    "preflight_log": "logs/step6b1/preflight_corridor.json",
-    "corridor_rule": "initial_nominal AND no_spillover_along_corrective_corridor AND no_direct_nominal_sign_flip AND loom<=slow_loom_max",
+    "vision_encoder_sha256_16": "0826c75e0b5d9f6c",
+    "preflight_log": "logs/step6b1/preflight_corridor_300ms.json",
+    "amendment": "docs/step6b_preregistered_gates.md -> 6B1 AMENDMENT #2",
+    "corridor_rule": "initial_nominal AND no_spillover_along_corrective_corridor(0.30s, yaw+forward) AND no_direct_nominal_sign_flip AND loom<=slow_loom_max",
     "slow_loom_max": 0.30,
-    "slow_loom_max_provenance": "6A2 slow_approach reference (logs/step6a2/step6a2b1_expansion_transfer.json): max loom_strength ~0.259; rapid_loom reaches ~1.0"
+    "slow_loom_max_provenance": "6A2 slow_approach reference (logs/step6a2/step6a2b1_expansion_transfer.json): max loom_strength ~0.259; rapid_loom reaches ~1.0",
+    "forward_budget_mm_per_0p3s": 2.0,
+    "forward_budget_provenance": "no-target ACTIVE locomotion in the 6B1 harness measured ~0.75-1.1 mm/s; bound 6.7 mm/s =~ 2.0 mm over 0.30 s (2x safety). SETUP budget only; runtime control never reads it.",
+    "yaw_budget_note": "corridor sweeps relative bearing from +/-30 deg to 0 over 0.30 s (measured max |yaw_rate| ~105 deg/s -> ~31 deg in 0.30 s; physically realistic worst case)."
   },
   "envelope": {
     "total_evidence_min": 0.7756405795613924,
@@ -22,26 +26,28 @@
     "target_radius": 0.08,
     "target_rgb": [0, 0, 0],
     "eye_mid_after_settle": [0.8148, 0.0, 1.040114],
-    "note": "target placement uses world coordinates for SETUP ONLY; runtime control chain never reads target world position"
+    "note": "A/B target is initialized ONCE at onset relative to the fly's REAL eye midpoint + current heading (trial initialization, NOT runtime feedback control); world position then FIXED."
   },
   "placements": {
     "left_target": {
-      "pos": [1.464291, 0.374966, 1.040114],
-      "preflight_total_evidence": 0.954645,
+      "relative_to_eye_mid_at_onset": true,
+      "offset_eye_frame": [0.519615, 0.3, 0.0],
+      "preflight_total_evidence": 0.867005,
       "preflight_leftness": 1.0,
       "preflight_loom_max": 0.0,
-      "margin": 0.3416,
-      "distance_mm": 0.75,
+      "margin": 0.3361,
+      "distance_mm": 0.6,
       "bearing_deg": 30,
       "side": "LEFT"
     },
     "right_target": {
-      "pos": [1.464291, -0.375034, 1.040114],
-      "preflight_total_evidence": 0.951454,
+      "relative_to_eye_mid_at_onset": true,
+      "offset_eye_frame": [0.519615, -0.3, 0.0],
+      "preflight_total_evidence": 0.961132,
       "preflight_leftness": -1.0,
       "preflight_loom_max": 0.0,
-      "margin": 0.3533,
-      "distance_mm": 0.75,
+      "margin": 0.3177,
+      "distance_mm": 0.6,
       "bearing_deg": 30,
       "side": "RIGHT"
     }
@@ -50,18 +56,18 @@
     "settle": 5.0,
     "baseline_calibration": 1.0,
     "active_pre_target": 1.0,
-    "static_evaluation": 2.0,
+    "onset_assay_A_B": 0.30,
     "moving_evaluation": 4.0,
-    "note": "6B1 is a STEERING TRACKING assay, not a target-approach assay. Static trials are short so the fly cannot walk onto the target."
+    "disappear_visible": 1.5,
+    "note": "A/B = 0.30 s (15 ticks) onset-response assay; target removed at +0.30 s. C/D/E use the pre-set world arc."
   },
   "scenarios": {
-    "A": {"name": "static_left", "initial": "left_target", "motion": null},
-    "B": {"name": "static_right", "initial": "right_target", "motion": null},
-    "C": {"name": "move_l2r", "initial": "left_target", "motion": "lateral_tangential_left_to_right",
-          "note": "large-radius lateral arc at roughly constant range; no radial approach; passes through the forward blind gap"},
-    "D": {"name": "move_r2l", "initial": "right_target", "motion": "lateral_tangential_right_to_left",
-          "note": "mirror of C"},
-    "E": {"name": "disappear", "initial": "left_target", "motion": "present_then_removed"}
+    "A": {"name": "onset_left", "initial": "left_target", "motion": null, "assay": "onset_0.30s"},
+    "B": {"name": "onset_right", "initial": "right_target", "motion": null, "assay": "onset_0.30s"},
+    "C": {"name": "move_l2r", "motion": "lateral_arc_+30_to_-30_const_range",
+          "note": "pre-set world arc; no fly feedback; passes through the forward blind gap"},
+    "D": {"name": "move_r2l", "motion": "lateral_arc_-30_to_+30_const_range", "note": "mirror of C"},
+    "E": {"name": "move_then_disappear", "motion": "lateral_arc_+30_to_-30 then removed at 1.5 s"}
   },
   "seeds": [1000, 1001, 1002],
   "reserved": {"closed_loop_holdout": [3000, 3001, 3002, 3003, 3004], "note": "untouched; reserved for Step 6C"},
