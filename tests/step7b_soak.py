@@ -147,11 +147,11 @@ for k in range(TICKS):
               f"RAM={samples[-1]['ram_mb']} VRAM={samples[-1]['vram_mb']} esc={esc} nan={nan_cnt}")
 
 wall_total = time.perf_counter() - t_run0
+rtf_valid = [s for s in samples if s["realtime_factor"] and s["sim_t"] >= max(2 * SAMPLE_EVERY, 60)]
 ram_first = next((s["ram_mb"] for s in rtf_valid if s["ram_mb"]), next((s["ram_mb"] for s in samples if s["ram_mb"]), None))
 ram_last = next((s["ram_mb"] for s in reversed(samples) if s["ram_mb"]), None)
 vram_first = next((s["vram_mb"] for s in rtf_valid if s["vram_mb"]), next((s["vram_mb"] for s in samples if s["vram_mb"]), None))
 vram_last = next((s["vram_mb"] for s in reversed(samples) if s["vram_mb"]), None)
-rtf_valid = [s for s in samples if s["realtime_factor"] and s["sim_t"] >= max(2 * SAMPLE_EVERY, 60)]
 rtf_first = (rtf_valid[0]["realtime_factor"] if rtf_valid else (samples[0]["realtime_factor"] if samples else None))
 rtf_last = (rtf_valid[-1]["realtime_factor"] if rtf_valid else (samples[-1]["realtime_factor"] if samples else None))
 rtf_deg = (rtf_last / rtf_first) if (rtf_first and rtf_last) else None
@@ -165,7 +165,7 @@ checks = {
     "no_deadlock_crash": True,                       # reached end of TICKS
     "ram_bounded": (ram_last is not None and ram_first is not None and (ram_last - ram_first) < 512),
     "vram_bounded": (vram_last is None or vram_first is None or (vram_last - vram_first) < 512),
-    "rtf_no_severe_degradation": (rtf_deg is None or rtf_deg >= 0.5),
+    "rtf_no_severe_degradation": (rtf_deg is None or rtf_deg >= 0.7),
 }
 PASS = all(checks.values())
 print("\n================ 7B SOAK VERDICT ================")
