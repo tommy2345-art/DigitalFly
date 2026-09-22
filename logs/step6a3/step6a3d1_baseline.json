@@ -1,0 +1,63 @@
+{
+  "seeds": {
+    "2000": {
+      "n_ticks": 1500,
+      "escape_events": [],
+      "n_escape": 0,
+      "first_escape_tick": null,
+      "escapes_after_tick_5": [],
+      "escape_rate_min": 0.0,
+      "escape_rate_max": 0.2,
+      "escape_rate_mean": 0.002
+    },
+    "2001": {
+      "n_ticks": 1500,
+      "escape_events": [],
+      "n_escape": 0,
+      "first_escape_tick": null,
+      "escapes_after_tick_5": [],
+      "escape_rate_min": 0.0,
+      "escape_rate_max": 0.2,
+      "escape_rate_mean": 0.0033333333333333335
+    },
+    "2002": {
+      "n_ticks": 1500,
+      "escape_events": [],
+      "n_escape": 0,
+      "first_escape_tick": null,
+      "escapes_after_tick_5": [],
+      "escape_rate_min": 0.0,
+      "escape_rate_max": 0.2,
+      "escape_rate_mean": 0.0013333333333333333
+    },
+    "2003": {
+      "n_ticks": 1500,
+      "escape_events": [
+        2
+      ],
+      "n_escape": 1,
+      "first_escape_tick": 2,
+      "escapes_after_tick_5": [],
+      "escape_rate_min": 0.0,
+      "escape_rate_max": 0.3333333333333333,
+      "escape_rate_mean": 0.0007888888888888889
+    },
+    "2004": {
+      "n_ticks": 1500,
+      "escape_events": [],
+      "n_escape": 0,
+      "first_escape_tick": null,
+      "escapes_after_tick_5": [],
+      "escape_rate_min": 0.0,
+      "escape_rate_max": 0.2,
+      "escape_rate_mean": 0.0013333333333333333
+    }
+  },
+  "verdicts": {
+    "2000": "CLEAN_baseline_quiet",
+    "2001": "CLEAN_baseline_quiet",
+    "2002": "CLEAN_baseline_quiet",
+    "2003": "I_startup_transient_single_early",
+    "2004": "CLEAN_baseline_quiet"
+  }
+}

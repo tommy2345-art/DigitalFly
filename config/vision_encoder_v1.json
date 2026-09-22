@@ -44,9 +44,26 @@
       "source": "step6a1b (calibration seeds 1000-1002 only; 2000-2004 NOT used)",
       "min_abs_leftness": 0.8,
       "total_evidence": {
-        "nominal_min": 0.7756,
-        "nominal_max": 1.0475,
-        "note": "per visible eye, core angles +-20/+-40, over all nominal conditions"
+        "nominal_min": 0.7756405795613924,
+        "nominal_max": 1.047517788492971,
+        "note": "per visible eye, core angles +-20/+-40, over all nominal conditions; full-precision values restored (was 4dp-truncated)",
+        "correction": {
+          "type": "representation_serialization_correction",
+          "reason": "precision_truncation (previously rounded to 4 dp)",
+          "discovered_during": "step6a3",
+          "holdout_data_used_to_select_new_value": false,
+          "deterministic_rederivation": {
+            "source": "step6a1b calibration logs (seeds 1000-1002 only)",
+            "method": "max/min of retinal_total_evidence over nominal conditions (sizes 0.07/0.08/0.09, contrast C0.80/C1.00, motion static/v_slow), core angles +-20/+-40, per visible eye",
+            "script": "scripts/_extract_target_envelope.py (rule), re-derived inline",
+            "nominal_max_full_precision": 1.047517788492971,
+            "nominal_min_full_precision": 0.7756405795613924,
+            "previous_serialized": {
+              "nominal_max": 1.0475,
+              "nominal_min": 0.7756
+            }
+          }
+        }
       },
       "signed_margin_quanta": {
         "nominal_min": 3.0,
@@ -55,7 +72,7 @@
       "spillover": {
         "defined_by_abs_leftness_below": 0.8
       },
-      "low_evidence_below_total_evidence": 0.7756,
+      "low_evidence_below_total_evidence": 0.7756405795613924,
       "calibration_conditions": {
         "nominal_world_sizes": [
           0.07,

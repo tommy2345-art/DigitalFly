@@ -438,41 +438,31 @@ for pathway in ("LC4", "LPLC2", "COMBINED"):
 def escapes(pathway, cond, side):
     return sum(1 for r in loom_results[pathway][cond][side] if r["escape_any"])
 
-def escapes_above_baseline(pathway, cond, side):
-    """Count seeds that escape ONLY because of the stimulus: escape in the trial but
-    NOT in that seed's inj=0 baseline. This is the honest false-escape metric."""
-    n = 0
-    for r in loom_results[pathway][cond][side]:
-        if r["escape_any"] and not baseline_escape[r["seed"]]:
-            n += 1
-    return n
-
-def rapid_triggers_given_quiet(pathway, side):
-    """rapid must trigger on seeds whose baseline is quiet (no spurious inflation)."""
-    n = 0
-    for r in loom_results[pathway][cond_rapid][side]:
-        if (not baseline_escape[r["seed"]]) and r["escape_any"]:
-            n += 1
-    return n
-
-cond_rapid = "rapid_loom"
-static_ok = all(escapes_above_baseline(p, "static", s) == 0 for p in ("LC4","LPLC2","COMBINED") for s in ("L","R"))
-reced_ok  = all(escapes_above_baseline(p, "receding", s) == 0 for p in ("LC4","LPLC2","COMBINED") for s in ("L","R"))
-abrupt_ok = all(escapes_above_baseline(p, "abrupt_appear", s) == 0 for p in ("LC4","LPLC2","COMBINED") for s in ("L","R"))
-rapid_comb_L = rapid_triggers_given_quiet("COMBINED", "L")
-rapid_comb_R = rapid_triggers_given_quiet("COMBINED", "R")
-n_quiet = sum(1 for sd in HOLDOUT_SEEDS if not baseline_escape[sd])
-rapid_ok = (rapid_comb_L == n_quiet and rapid_comb_R == n_quiet)
-slow_comb = escapes_above_baseline("COMBINED","slow_approach","L") + escapes_above_baseline("COMBINED","slow_approach","R")
+# ---------------------------------------------------------------------------
+# PREREGISTERED looming gate (locked before 6A3). Evaluated on ABSOLUTE counts,
+# exactly as locked. Baseline escape is measured and REPORTED as diagnostic
+# evidence only, and is deliberately NOT subtracted from the gate (that would be
+# a post-hoc criterion change after seeing hold-out data).
+# ---------------------------------------------------------------------------
+static_ok = all(escapes(p, "static", s) == 0 for p in ("LC4","LPLC2","COMBINED") for s in ("L","R"))
+reced_ok  = all(escapes(p, "receding", s) == 0 for p in ("LC4","LPLC2","COMBINED") for s in ("L","R"))
+abrupt_ok = all(escapes(p, "abrupt_appear", s) == 0 for p in ("LC4","LPLC2","COMBINED") for s in ("L","R"))
+rapid_comb_L = escapes("COMBINED","rapid_loom","L")
+rapid_comb_R = escapes("COMBINED","rapid_loom","R")
+rapid_ok = (rapid_comb_L == 5 and rapid_comb_R == 5)
+slow_comb = escapes("COMBINED","slow_approach","L") + escapes("COMBINED","slow_approach","R")
 slow_ok = slow_comb < (rapid_comb_L + rapid_comb_R)
 inj_ok_loom = all(r["inj_max"] <= L_CAP + 1e-9 for p in loom_results for c in loom_results[p]
                   for s in loom_results[p][c] for r in loom_results[p][c][s])
 LOOMING_PASS = static_ok and reced_ok and abrupt_ok and rapid_ok and slow_ok and inj_ok_loom
-print(f"  (baseline-subtracted false escapes)")
+print(f"  [PREREGISTERED absolute gate]")
 print(f"  static_false0={static_ok} receding_false0={reced_ok} abrupt_false0={abrupt_ok} "
-      f"rapid_on_quiet_5of5(L,R)=({rapid_comb_L},{rapid_comb_R})/n_quiet={n_quiet} "
-      f"slow<rapid={slow_ok} inj_ok={inj_ok_loom}")
-print(f"\nLOOMING_PASS={LOOMING_PASS}")
+      f"rapid_5of5(L,R)=({rapid_comb_L},{rapid_comb_R}) slow<rapid={slow_ok} inj_ok={inj_ok_loom}")
+print(f"  [DIAGNOSTIC only, NOT subtracted from gate]")
+print(f"  baseline_escape_per_seed={ {sd: baseline_escape[sd] for sd in HOLDOUT_SEEDS} }")
+print(f"  seeds with baseline escape not triggering in static: "
+      f"{[r['seed'] for r in loom_results['COMBINED']['static']['L'] if baseline_escape[r['seed']]]}")
+print(f"\nLOOMING_PASS(preregistered, absolute)={LOOMING_PASS}")
 
 # ============================================================ OVERALL
 OVERALL_PASS = TARGET_NOMINAL_PASS and TARGET_ENVELOPE_CLASSIFICATION_PASS and LOOMING_PASS

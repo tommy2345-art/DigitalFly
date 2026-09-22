@@ -1,7 +1,7 @@
 {
   "provenance": {
-    "git_head": "b4e0dbe99af74cd5f63ec0edbd3f5d08cedf5f76",
-    "vision_encoder_sha256": "2877dd3af308e13976cb0e5d448a5c0cb9192dd50d98556e468a2a96357631e3",
+    "git_head": "283561650730df0be7a7815319ce101cfff5807a",
+    "vision_encoder_sha256": "195406b3bd86282f99b1d88b399c8659e6e7403b5d6f0893e3fc39f98ceffb6b",
     "steering_decoder_v2_sha256": "ccf56fac1798fa8b9548fe8390072a3b4ca0843ca9d9303806807302c990bd21",
     "motor_calibration_sha256": "87623ce2a7e70132b638fedcd67ba08244c234f821755b8b6c33d85e950adeee",
     "seed_registry_sha256": "91be01217a2e4b7a3db4f0d74b925acd1f8575bc725fce9b428a93a6873ac362",
@@ -9,8 +9,8 @@
   },
   "frozen_config_snapshot": {
     "env_nominal": [
-      0.7756,
-      1.0475
+      0.7756405795613924,
+      1.047517788492971
     ],
     "min_abs_leftness": 0.8,
     "min_signed_margin_quanta": 3.0,
@@ -186,7 +186,7 @@
       "nominal-high": {
         "world_size": 0.09,
         "az_deg": 20,
-        "classification": "high_evidence_outside_envelope",
+        "classification": "nominal",
         "total_evidence": 1.0475,
         "leftness": 0.9093,
         "retinal_side": "L",
@@ -248,12 +248,12 @@
         "checks": {
           "retinal_side_5of5": true,
           "leftness_ok": true,
-          "envelope_ok": false,
+          "envelope_ok": true,
           "sign_5of5": true,
           "margin_5of5": true,
           "injection_ok": true
         },
-        "cond_pass": false
+        "cond_pass": true
       },
       "core-+20": {
         "world_size": 0.08,
@@ -7580,9 +7580,9 @@
     }
   },
   "verdicts": {
-    "TARGET_NOMINAL_PASS": false,
+    "TARGET_NOMINAL_PASS": true,
     "TARGET_ENVELOPE_CLASSIFICATION_PASS": true,
-    "LOOMING_PASS": true,
+    "LOOMING_PASS": false,
     "OVERALL_PASS": false
   }
 }
