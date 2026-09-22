@@ -1,0 +1,70 @@
+{
+  "seed": 4000,
+  "minutes": 0.5,
+  "ticks": 1500,
+  "checks": {
+    "no_nan": true,
+    "no_inf": true,
+    "no_fatal_fall": true,
+    "no_runtime_corruption": true,
+    "timestamps_monotonic": true,
+    "no_deadlock_crash": true,
+    "ram_bounded": true,
+    "vram_bounded": true,
+    "rtf_no_severe_degradation": false
+  },
+  "pass": false,
+  "ram_first": 1231.8,
+  "ram_last": 1231.8,
+  "vram_first": 1553.2,
+  "vram_last": 1553.2,
+  "rtf_first": 65.6147,
+  "rtf_last": 0.2863,
+  "escape_count": 681,
+  "ooe_fraction": 0.9487,
+  "wall_total_s": 125.5,
+  "samples": [
+    {
+      "sim_t": 5.07,
+      "wall_s": 0.08,
+      "ram_mb": 1231.8,
+      "vram_mb": 1553.2,
+      "realtime_factor": 65.6147
+    },
+    {
+      "sim_t": 10.09,
+      "wall_s": 21.15,
+      "ram_mb": 1231.8,
+      "vram_mb": 1553.2,
+      "realtime_factor": 0.477
+    },
+    {
+      "sim_t": 15.11,
+      "wall_s": 42.51,
+      "ram_mb": 1231.8,
+      "vram_mb": 1553.2,
+      "realtime_factor": 0.3554
+    },
+    {
+      "sim_t": 20.13,
+      "wall_s": 63.94,
+      "ram_mb": 1231.8,
+      "vram_mb": 1553.2,
+      "realtime_factor": 0.3148
+    },
+    {
+      "sim_t": 25.15,
+      "wall_s": 84.41,
+      "ram_mb": 1231.8,
+      "vram_mb": 1553.2,
+      "realtime_factor": 0.2979
+    },
+    {
+      "sim_t": 30.17,
+      "wall_s": 105.37,
+      "ram_mb": 1231.8,
+      "vram_mb": 1553.2,
+      "realtime_factor": 0.2863
+    }
+  ]
+}

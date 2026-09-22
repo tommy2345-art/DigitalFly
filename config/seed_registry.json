@@ -182,5 +182,18 @@
       "outcome": "PASS - behavior_runtime_v1.1 final_frozen (tag step6b0-runtime-v1.1-frozen)",
       "seeds_now_burned": true
     }
+  },
+  "deployment": {
+    "step7a_performance_seeds": {
+      "status": "TIMING_ONLY",
+      "candidates": [
+        4000,
+        4001,
+        4002
+      ],
+      "constraint": "deployment/timing only; NOT statistical validation; does not touch or re-open any hold-out. Seeds 3000-3004 remain sealed.",
+      "registered_at": "2026-09-22",
+      "note": "Full-system performance profile + soak tests use the final natural-locomotion stack unchanged."
+    }
   }
 }

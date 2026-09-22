@@ -1,0 +1,262 @@
+{
+  "provenance": {
+    "git": "3ebb2a6"
+  },
+  "seeds": [
+    4000,
+    4001,
+    4002
+  ],
+  "active_s": 10.0,
+  "aggregate": {
+    "mean_rtf": 0.1179,
+    "mean_tick_ms": 169.72,
+    "ram_peak_mb": 1286.7,
+    "vram_peak_mb": 1553.2
+  },
+  "results": [
+    {
+      "seed": 4000,
+      "init_wall_s": 1.597,
+      "startup_wall_s": 40.597,
+      "active_sim_s": 10.0,
+      "active_wall_s": 85.039,
+      "realtime_factor": 0.1176,
+      "mean_tick_ms": 170.0785779998987,
+      "stages_per_tick": {
+        "vision_render": {
+          "mean_ms": 9.6062,
+          "median_ms": 8.3534,
+          "p95_ms": 16.8001,
+          "p99_ms": 20.9558,
+          "sum_ms": 4803.1247
+        },
+        "vision_features": {
+          "mean_ms": 0.7114,
+          "median_ms": 0.6804,
+          "p95_ms": 0.8586,
+          "p99_ms": 1.0088,
+          "sum_ms": 355.7056
+        },
+        "malecns": {
+          "mean_ms": 26.3146,
+          "median_ms": 24.8363,
+          "p95_ms": 41.1043,
+          "p99_ms": 56.5709,
+          "sum_ms": 13157.3145
+        },
+        "decoder_runtime": {
+          "mean_ms": 45.8533,
+          "median_ms": 45.3502,
+          "p95_ms": 51.3058,
+          "p99_ms": 55.0375,
+          "sum_ms": 22926.6685
+        },
+        "controller": {
+          "mean_ms": 64.8932,
+          "median_ms": 63.902,
+          "p95_ms": 75.5157,
+          "p99_ms": 81.5283,
+          "sum_ms": 32446.6151
+        },
+        "physics": {
+          "mean_ms": 22.4694,
+          "median_ms": 22.4766,
+          "p95_ms": 26.1476,
+          "p99_ms": 28.1533,
+          "sum_ms": 11234.7055
+        },
+        "logging": {
+          "mean_ms": 0.0478,
+          "median_ms": 0.0443,
+          "p95_ms": 0.0661,
+          "p99_ms": 0.082,
+          "sum_ms": 23.9119
+        },
+        "orchestration_unaccounted": {
+          "mean_ms": 0.1825,
+          "median_ms": 0.177,
+          "p95_ms": 0.2247,
+          "p99_ms": 0.279,
+          "sum_ms": 91.2432
+        },
+        "TOTAL_tick": {
+          "mean_ms": 170.0786,
+          "median_ms": 169.7269,
+          "p95_ms": 187.435,
+          "p99_ms": 198.4147,
+          "sum_ms": 85039.289
+        }
+      },
+      "ram_peak_mb": 1286.7,
+      "vram_peak_mb": 1553.2,
+      "tracemalloc_peak_mb": 393.3,
+      "timing_inversions": 0,
+      "nan_count": 0,
+      "escape_count": 238,
+      "gpu": true
+    },
+    {
+      "seed": 4001,
+      "init_wall_s": 1.545,
+      "startup_wall_s": 30.656,
+      "active_sim_s": 10.0,
+      "active_wall_s": 85.549,
+      "realtime_factor": 0.1169,
+      "mean_tick_ms": 171.09752899990417,
+      "stages_per_tick": {
+        "vision_render": {
+          "mean_ms": 10.0665,
+          "median_ms": 8.514,
+          "p95_ms": 16.7386,
+          "p99_ms": 18.2675,
+          "sum_ms": 5033.2674
+        },
+        "vision_features": {
+          "mean_ms": 0.6834,
+          "median_ms": 0.6699,
+          "p95_ms": 0.7689,
+          "p99_ms": 0.9402,
+          "sum_ms": 341.6959
+        },
+        "malecns": {
+          "mean_ms": 29.7688,
+          "median_ms": 32.9835,
+          "p95_ms": 44.467,
+          "p99_ms": 55.6105,
+          "sum_ms": 14884.4149
+        },
+        "decoder_runtime": {
+          "mean_ms": 46.1048,
+          "median_ms": 45.9132,
+          "p95_ms": 49.8946,
+          "p99_ms": 52.5228,
+          "sum_ms": 23052.382
+        },
+        "controller": {
+          "mean_ms": 62.519,
+          "median_ms": 62.3684,
+          "p95_ms": 68.575,
+          "p99_ms": 71.1527,
+          "sum_ms": 31259.491
+        },
+        "physics": {
+          "mean_ms": 21.7382,
+          "median_ms": 21.4494,
+          "p95_ms": 25.7747,
+          "p99_ms": 28.3766,
+          "sum_ms": 10869.1115
+        },
+        "logging": {
+          "mean_ms": 0.0439,
+          "median_ms": 0.0417,
+          "p95_ms": 0.0581,
+          "p99_ms": 0.0715,
+          "sum_ms": 21.9356
+        },
+        "orchestration_unaccounted": {
+          "mean_ms": 0.1729,
+          "median_ms": 0.1704,
+          "p95_ms": 0.1968,
+          "p99_ms": 0.2257,
+          "sum_ms": 86.4662
+        },
+        "TOTAL_tick": {
+          "mean_ms": 171.0975,
+          "median_ms": 171.3853,
+          "p95_ms": 182.9057,
+          "p99_ms": 187.8099,
+          "sum_ms": 85548.7645
+        }
+      },
+      "ram_peak_mb": 1279.0,
+      "vram_peak_mb": 1553.2,
+      "tracemalloc_peak_mb": 392.0,
+      "timing_inversions": 0,
+      "nan_count": 0,
+      "escape_count": 225,
+      "gpu": true
+    },
+    {
+      "seed": 4002,
+      "init_wall_s": 1.52,
+      "startup_wall_s": 30.146,
+      "active_sim_s": 10.0,
+      "active_wall_s": 83.992,
+      "realtime_factor": 0.1191,
+      "mean_tick_ms": 167.98322639992693,
+      "stages_per_tick": {
+        "vision_render": {
+          "mean_ms": 9.0578,
+          "median_ms": 8.6605,
+          "p95_ms": 11.6975,
+          "p99_ms": 12.4633,
+          "sum_ms": 4528.9185
+        },
+        "vision_features": {
+          "mean_ms": 0.7202,
+          "median_ms": 0.68,
+          "p95_ms": 0.8259,
+          "p99_ms": 0.9857,
+          "sum_ms": 360.1104
+        },
+        "malecns": {
+          "mean_ms": 18.91,
+          "median_ms": 19.2499,
+          "p95_ms": 20.4006,
+          "p99_ms": 23.2854,
+          "sum_ms": 9454.976
+        },
+        "decoder_runtime": {
+          "mean_ms": 48.753,
+          "median_ms": 46.1979,
+          "p95_ms": 52.1492,
+          "p99_ms": 59.5408,
+          "sum_ms": 24376.5161
+        },
+        "controller": {
+          "mean_ms": 67.302,
+          "median_ms": 66.8839,
+          "p95_ms": 72.7375,
+          "p99_ms": 81.5037,
+          "sum_ms": 33650.98
+        },
+        "physics": {
+          "mean_ms": 23.0114,
+          "median_ms": 22.7723,
+          "p95_ms": 26.6569,
+          "p99_ms": 29.5158,
+          "sum_ms": 11505.6856
+        },
+        "logging": {
+          "mean_ms": 0.0461,
+          "median_ms": 0.0437,
+          "p95_ms": 0.06,
+          "p99_ms": 0.0756,
+          "sum_ms": 23.031
+        },
+        "orchestration_unaccounted": {
+          "mean_ms": 0.1828,
+          "median_ms": 0.1761,
+          "p95_ms": 0.2153,
+          "p99_ms": 0.267,
+          "sum_ms": 91.3956
+        },
+        "TOTAL_tick": {
+          "mean_ms": 167.9832,
+          "median_ms": 165.4296,
+          "p95_ms": 175.2348,
+          "p99_ms": 192.2622,
+          "sum_ms": 83991.6132
+        }
+      },
+      "ram_peak_mb": 1280.2,
+      "vram_peak_mb": 1553.2,
+      "tracemalloc_peak_mb": 392.0,
+      "timing_inversions": 0,
+      "nan_count": 0,
+      "escape_count": 228,
+      "gpu": true
+    }
+  ]
+}
