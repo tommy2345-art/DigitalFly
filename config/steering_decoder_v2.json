@@ -1,67 +1,97 @@
 {
   "version": "steering-decoder-v2",
+  "status": "frozen_for_holdout",
+  "frozen_for_holdout": true,
+  "final_frozen": false,
   "readout": "steering_population_v2 (6 cells/side, 200 ms rolling)",
   "delta_units": "Hz/neuron",
-  "baseline_policy": {
-    "method": "per-instance median of no-stimulus warm-up delta_pop",
+
+  "population": [
+    "DNb01",
+    "DNae002",
+    "DNg111",
+    "DNp54",
+    "DNae001",
+    "DNa02"
+  ],
+  "population_size_per_side": 6,
+  "population_source": "config/steering_population_v2.json (frozen, discovery-only)",
+
+  "window_ms": 200,
+  "window_ticks": 10,
+  "update_ms": 20,
+
+  "brain_dt_ms": 20,
+  "physics_dt_ms": 0.1,
+  "control_dt_ms": 1.0,
+  "decimation": 10,
+  "control_frequency_hz": 1000,
+
+  "baseline_calibration": {
+    "mode": "per_instance",
+    "estimator": "median",
     "warmup_s": "10-20",
-    "per_seed_median_Hz_per_neuron": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-    ]
+    "note": "baseline_delta is NOT a hard-coded constant: it is re-estimated at each instance start-up (state), never stored here."
   },
+
   "dead_zone": {
+    "method": "baseline_abs_delta_p99",
+    "value": 0.3333333333333333,
+    "type": "symmetric_soft_subtractive",
+    "soft_threshold": "eff = 0 if |d|<=dz else sign(d)*(|d|-dz)",
     "candidates": {
       "p95": 0.25,
       "p99": 0.3333333333333333,
       "p99.5": 0.4166666666666666
     },
-    "false_turn_frac": {
-      "p95": 0.03378604963112005,
-      "p99": 0.005197853789403085,
-      "p99.5": 0.0031857813547954395
-    },
-    "chosen": 0.3333333333333333,
     "chosen_name": "p99",
-    "soft_threshold": "eff = 0 if |d|<=dz else sign(d)*(|d|-dz)",
-    "weak_drive_v0.1_abs": {
-      "L": 0.4166666666666665,
-      "R": 1.1416666666666666
+    "weak_drive_v0.1_abs": { "L": 0.4166666666666665, "R": 1.1416666666666666 },
+    "weak_drive_survives_p99": { "L": true, "R": true }
+  },
+
+  "gain": 0.055518,
+  "gain_g0_theoretical": 0.055517002081887576,
+  "gain_note": "g0 from B0 body-transfer prior (spawn z~1.1) x B1b strong effective delta; selected 1.0x in B2.3 end-to-end (production spawn [0,0,0.8]). B0 is an initialization prior only.",
+  "turn_max": 0.25,
+  "absolute_safety_cap": 0.4,
+  "gain_L_equals_R": true,
+
+  "spawn_pos": [0, 0, 0.8],
+  "injection_v_cap": 0.8,
+
+  "known_baseline_asymmetry": {
+    "observed": true,
+    "stage": "step56b23b",
+    "description": "Median-centered baseline population delta retains a small positive-skew residual in some seeds. Soft-subtractive dead-zone leaves a small positive effective delta / turn_cmd under baseline.",
+    "calibration_seeds": 3,
+    "baseline_delta_median": 0.0,
+    "baseline_delta_fresh_median_range": [0.0, 0.0],
+    "delta_corr_mean_range": [0.14, 0.396],
+    "effective_mean_range": [0.084, 0.316],
+    "turn_cmd_mean_range_at_selected_gain": [0.0057, 0.0175],
+    "body_yaw_rate_selected_gain": [-0.038, 0.036, 0.009],
+    "persistent_body_directional_bias_demonstrated": false,
+    "compensation_applied": false,
+    "carried_forward_unchanged_into": "step56c"
+  },
+
+  "provenance": {
+    "b0_body_transfer": {
+      "spawn_z_approx": 1.1,
+      "role": "pure body characterisation, initialization prior only",
+      "fit": "yaw_rate = 4.9419*turn_cmd - 0.0038 (R2=0.9985, |turn|<=0.6)"
     },
-    "weak_drive_survives_p99": {
-      "L": true,
-      "R": true
+    "b23_production_e2e": {
+      "spawn_pos": [0, 0, 0.8],
+      "role": "authoritative neural->decoder->body condition for gain selection",
+      "note": "same turn_cmd yields different yaw at production height vs B0 height; B2.3 E2E supersedes B0 for the final gain."
     }
   },
-  "gain": {
-    "body_gain_rad_s_per_cmd": 4.95,
-    "target_yaw_rad_s": 0.9,
-    "target_turn_cmd": 0.18181818181818182,
-    "strong_raw_delta_0.8": [
-      3.075,
-      4.1416666666666675
-    ],
-    "strong_effective_delta": [
-      2.7416666666666667,
-      3.808333333333334
-    ],
-    "g0_theoretical": 0.055517002081887576,
-    "g0_range_test": [
-      0.04441,
-      0.05552,
-      0.06662
-    ],
-    "status": "theoretical - to be confirmed end-to-end in B2.3",
-    "gain_L_equals_R": true
-  },
-  "turn_max": 0.25,
-  "safety_cap": 0.4,
-  "window_ms": 200,
-  "update_ms": 20
+
+  "freeze_policy": {
+    "during_step56c": "NO steering parameter may change (population/window/dead-zone/gain/turn_max).",
+    "on_pass": "set status=final_frozen, final_frozen=true; release tag step56c-steering-v2-frozen",
+    "on_fail": "do NOT retune on the same seeds (they become diagnostic); bump to v2.1 and obtain a fresh unseen seed set",
+    "post_freeze": "if Step 6 closed-loop behaviour is unsatisfactory, first inspect the sensory encoder / environment mapping, NOT this frozen decoder"
+  }
 }
