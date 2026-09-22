@@ -37,7 +37,7 @@ from brain import Brain
 from motor import MotorDecoder
 from body import Body
 
-CAL = json.loads(config.MOTOR_CALIBRATION_FILE.read_text(encoding="utf-8"))
+CAL = config.load_motor_calibration()
 
 
 # ------------------------------------------------------------------ escape FSM

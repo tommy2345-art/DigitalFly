@@ -61,7 +61,7 @@ DECIM = 10
 POP = json.loads((CFG / "steering_population_v2.json").read_text(encoding="utf-8"))
 DEC = json.loads((CFG / "steering_decoder_v2.json").read_text(encoding="utf-8"))
 REG = json.loads((CFG / "seed_registry.json").read_text(encoding="utf-8"))
-CAL = json.loads(config.MOTOR_CALIBRATION_FILE.read_text(encoding="utf-8"))
+CAL = config.load_motor_calibration()
 
 BRAIN_DT = config.BRAIN_DT
 PHYS_PER_TICK = config.PHYSICS_STEPS_PER_BRAIN

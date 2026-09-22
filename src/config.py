@@ -63,7 +63,30 @@ MOTOR_DEFAULTS = {
     "turn_scale": 5.0,
     "escape_thresh": 5.0,
 }
-MOTOR_CALIBRATION_FILE = STATE_DIR / "motor_calibration.json"
+# Frozen calibration ASSET (versioned, git-tracked). NOT runtime state.
+# Moved out of state/ on 2026-09-22: state/ means "variable, disposable,
+# recoverable at runtime"; a frozen decoder's calibration is neither.
+CALIBRATION_DIR = PROJECT_ROOT / "config" / "calibration"
+MOTOR_CALIBRATION_FILE = CALIBRATION_DIR / "motor_calibration.json"
+
+
+def load_motor_calibration() -> dict:
+    """Load the frozen motor calibration as a FLAT dict (motor.py contract).
+
+    Accepts both the flat legacy shape and the versioned schema with a nested
+    `calibration` block. Falls back to MOTOR_DEFAULTS if missing/corrupt.
+    """
+    import json
+    p = MOTOR_CALIBRATION_FILE
+    if not p.exists():
+        return dict(MOTOR_DEFAULTS)
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return dict(MOTOR_DEFAULTS)
+    if isinstance(raw, dict) and "calibration" in raw and isinstance(raw["calibration"], dict):
+        return dict(raw["calibration"])
+    return dict(raw)
 
 # escape is an EVENT, not a continuous value (LC4 saturates at drive=1).
 # FSM primitive timing (seconds of simulated time).

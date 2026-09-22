@@ -1,0 +1,40 @@
+{
+  "schema_version": "motor-calibration-v1",
+  "frozen": true,
+  "created_by_experiment": "step3b_motor_decoder_calibration",
+  "source_commit": "c84d295",
+  "source_tag": "step56c-steering-v2-frozen",
+  "sha256_values_block": "501345205c49a68fb137627b89fab14729f36d6bb19dd0d6473654254ad1429c",
+  "provenance": {
+    "origin_path": "state/motor_calibration.json",
+    "moved_on": "2026-09-22",
+    "reason_moved": "Versioned calibration asset that a frozen algorithm depends on at runtime. It is NOT disposable runtime state. Moving it out of state/ (semantics: runtime-only, git-ignored) prevents accidental deletion as 'stale state'.",
+    "consumed_by": "src/motor.py via config.load_motor_calibration()",
+    "note": "Values themselves are UNCHANGED by this move; only schema/provenance metadata was added. sha256_values_block is the hash of the 'calibration' sub-object as written by the step3b producer (see below)."
+  },
+  "calibration": {
+    "sigma": 6.0,
+    "window_steps": 5,
+    "baseline": {
+      "forward_L_mu": 0.00043333334033377466,
+      "forward_L_std": 0.02078113965690136,
+      "backward_R_mu": 0.016893333569169045,
+      "backward_R_std": 0.12903882563114166,
+      "escape_L_mu": 0.0007733333390206098,
+      "escape_R_mu": 0.0009133333573117852,
+      "steer_L_mu": 0.015200000070035458,
+      "steer_R_mu": 0.0041999999899417165
+    },
+    "measured_responses": {
+      "escape": 0.48600000000000004,
+      "steer": 0.13400000000000004
+    },
+    "fwd_base": 0.1251035046123434,
+    "fwd_scale": 5.0,
+    "bwd_base": 0.791126287356019,
+    "bwd_scale": 5.0,
+    "turn_scale": 1.0,
+    "turn_gain": 1.0,
+    "escape_thresh": 0.272484432325419
+  }
+}

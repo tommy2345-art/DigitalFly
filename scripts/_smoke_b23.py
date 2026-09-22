@@ -9,7 +9,7 @@ from steering_v2 import V2SteeringDecoder
 CFG = Path(__file__).resolve().parent.parent / "config"
 POP = json.loads((CFG/"steering_population_v2.json").read_text(encoding="utf-8"))
 DEC = json.loads((CFG/"steering_decoder_v2.json").read_text(encoding="utf-8"))
-CAL = json.loads(config.MOTOR_CALIBRATION_FILE.read_text(encoding="utf-8"))
+CAL = config.load_motor_calibration()
 brain = Brain(seed=0); motor = MotorDecoder(brain, calibration=CAL)
 dec = V2SteeringDecoder(brain, motor, POP, DEC)
 body = Body(); body.reset(seed=0)

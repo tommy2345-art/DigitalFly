@@ -45,15 +45,8 @@ class Scheduler:
 
     @staticmethod
     def _load_calibration():
-        """Load the Step 3B motor calibration; fall back to config defaults."""
-        import json
-        p = config.MOTOR_CALIBRATION_FILE
-        if p.exists():
-            try:
-                return json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
-                pass
-        return config.MOTOR_DEFAULTS
+        """Load the frozen motor calibration (flat dict, motor.py contract)."""
+        return config.load_motor_calibration()
 
     def _open_log(self):
         self._csv = open(self.log_path, "w", newline="", encoding="utf-8")

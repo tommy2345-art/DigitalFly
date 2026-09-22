@@ -31,7 +31,7 @@ import config
 from brain import Brain
 from motor import MotorDecoder
 
-CAL = json.loads(config.MOTOR_CALIBRATION_FILE.read_text(encoding="utf-8"))
+CAL = config.load_motor_calibration()
 GROUPS = [f"{b}_{s}" for b in config.DESCENDING_GROUPS for s in ("L", "R")]
 
 
