@@ -1,0 +1,58 @@
+{
+  "provenance": {
+    "git": "df882c2",
+    "vision_sha": "a03ff5b6eae46912",
+    "steering_sha": "ccf56fac1798fa8b",
+    "runtime_sha": "60ebbecfeab23b04",
+    "scenarios_sha": "50c27764d0b9540e"
+  },
+  "seeds": [
+    1000,
+    1001,
+    1002
+  ],
+  "verdicts": {
+    "A": [
+      {
+        "scenario": "A",
+        "seed": 1000,
+        "err_onset": -1.0,
+        "err_final": 1.0,
+        "abs_err_onset": 1.0,
+        "abs_err_final": 1.0,
+        "abs_err_min": 0.0,
+        "corrective_sign_ok": false,
+        "err_reduced": false,
+        "error_zero_crossings": 27,
+        "turn_sign_reversals": 40,
+        "n_error_peaks": 49,
+        "peak_amps": [
+          1.0,
+          0.4353,
+          0.3546,
+          0.1163,
+          0.6454
+        ],
+        "peak_decay": true,
+        "false_escape": true,
+        "fall": false,
+        "nan": false,
+        "wall_s": 54.94
+      }
+    ],
+    "B": [],
+    "C": [],
+    "D": [],
+    "E": []
+  },
+  "A": false,
+  "B": true,
+  "C": true,
+  "D": true,
+  "E": true,
+  "no_false_escape": false,
+  "no_fall": true,
+  "no_nan": true,
+  "sustained_oscillation": false,
+  "STEP6B1_PASS": false
+}

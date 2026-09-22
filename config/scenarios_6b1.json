@@ -1,0 +1,47 @@
+{
+  "step": "6b1",
+  "status": "preregistered_scenarios_locked",
+  "provenance": {
+    "description": "Initial target placements chosen by retinal-envelope preflight (scripts/_preflight_6b1.py, _preflight_6b1b.py). NOT encoder tuning: no frozen parameter changed; the experiment is placed inside the validated V1 operating envelope.",
+    "vision_encoder": "config/vision_encoder_v1.json (final_frozen)",
+    "envelope": {
+      "total_evidence_min": 0.7756405795613924,
+      "total_evidence_max": 1.047517788492971,
+      "min_abs_leftness": 0.8
+    }
+  },
+  "environment": {
+    "arena": "flat ground (FlatGroundWorld)",
+    "bodies": "one fly (locomotion body + eye vision, single sim) + one target geom",
+    "target_radius": 0.08,
+    "target_rgb": [0, 0, 0],
+    "eye_mid_after_settle": [0.815, 0.0, 1.040114],
+    "note": "target placement uses world coordinates for SETUP ONLY; runtime control chain never reads target world position"
+  },
+  "placements": {
+    "left_target": {
+      "pos": [1.314772, 0.299966, 1.040114],
+      "preflight_total_evidence": 0.892763,
+      "preflight_leftness": 1.0,
+      "side": "LEFT"
+    },
+    "right_target": {
+      "pos": [1.314772, -0.300034, 1.040114],
+      "preflight_total_evidence": 0.990541,
+      "preflight_leftness": -1.0,
+      "side": "RIGHT"
+    }
+  },
+  "scenarios": {
+    "A": {"name": "static_left", "initial": "left_target", "motion": null},
+    "B": {"name": "static_right", "initial": "right_target", "motion": null},
+    "C": {"name": "move_l2r", "initial": "left_target", "motion": "lateral_tangential_left_to_right",
+          "note": "target travels in +y -> -y at constant fwd distance; passes through the forward blind gap"},
+    "D": {"name": "move_r2l", "initial": "right_target", "motion": "lateral_tangential_right_to_left",
+          "note": "mirror of C"},
+    "E": {"name": "disappear", "initial": "left_target", "motion": "present_then_removed"}
+  },
+  "seeds": [1000, 1001, 1002],
+  "reserved": {"closed_loop_holdout": [3000, 3001, 3002, 3003, 3004], "note": "untouched; reserved for Step 6C"},
+  "frozen": ["vision_encoder_v1", "steering_decoder_v2", "behavior_runtime_v1.1", "motor_calibration"]
+}
