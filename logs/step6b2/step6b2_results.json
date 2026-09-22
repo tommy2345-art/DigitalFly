@@ -1,0 +1,50 @@
+{
+  "provenance": {
+    "git": "58d0999",
+    "vision_sha": "0826c75e0b5d9f6c",
+    "steering_sha": "ccf56fac1798fa8b",
+    "runtime_sha": "60ebbecfeab23b04"
+  },
+  "sides": [
+    "L",
+    "R"
+  ],
+  "seeds": [
+    1000
+  ],
+  "class": "EMBODIED_LOOMING_NOT_VALIDLY_TESTABLE_IN_V1",
+  "results": [
+    {
+      "side": "L",
+      "seed": 1000,
+      "PRE_CLEAN": false,
+      "STIM_DISTINCT": false,
+      "pre_loom_max": 1.0,
+      "post_loom_max": 0.259,
+      "escape": true,
+      "escape_tick": 9,
+      "latency_ticks": 9,
+      "escape_after_stim": true,
+      "recovery_ticks": 10,
+      "fall": false,
+      "nan": false,
+      "wall_s": 37.34
+    },
+    {
+      "side": "R",
+      "seed": 1000,
+      "PRE_CLEAN": false,
+      "STIM_DISTINCT": false,
+      "pre_loom_max": 1.0,
+      "post_loom_max": 0.259,
+      "escape": true,
+      "escape_tick": 9,
+      "latency_ticks": 9,
+      "escape_after_stim": true,
+      "recovery_ticks": 5,
+      "fall": false,
+      "nan": false,
+      "wall_s": 30.27
+    }
+  ]
+}
