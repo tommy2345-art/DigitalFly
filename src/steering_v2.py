@@ -21,6 +21,36 @@ import config
 from cell_exclusion import is_excluded  # noqa: F401  (documents exact-match policy)
 
 
+def _cfg_dead_zone(cfg: dict) -> float:
+    """Accept both config shapes:
+      legacy: cfg['dead_zone']['chosen']
+      frozen: cfg['dead_zone']['value']  (or flat scalar)
+    """
+    dz = cfg["dead_zone"]
+    if isinstance(dz, dict):
+        if "value" in dz:
+            return dz["value"]
+        if "chosen" in dz:
+            return dz["chosen"]
+        raise KeyError("dead_zone dict must contain 'value' or 'chosen'")
+    return dz
+
+
+def _cfg_gain(cfg: dict) -> float:
+    """Accept both config shapes:
+      legacy: cfg['gain']['g0_theoretical']
+      frozen: cfg['gain'] as a scalar (or cfg['gain']['g0_theoretical'])
+    """
+    g = cfg["gain"]
+    if isinstance(g, dict):
+        if "g0_theoretical" in g:
+            return g["g0_theoretical"]
+        if "value" in g:
+            return g["value"]
+        raise KeyError("gain dict must contain 'g0_theoretical' or 'value'")
+    return g
+
+
 class SteeringPopulation:
     """Rolling-window firing-rate readout of a matched L/R cell population."""
 
@@ -87,8 +117,8 @@ class V2SteeringDecoder:
             anchor_L=pop_cfg.get("anchor_steer_L"), anchor_R=pop_cfg.get("anchor_steer_R"),
         )
         self.warmup_ticks = int(decoder_cfg.get("warmup_ticks", int(10 / config.BRAIN_DT)))
-        self.dz = float(decoder_cfg["dead_zone"]["chosen"])
-        self.gain = float(decoder_cfg["gain"]["g0_theoretical"])
+        self.dz = float(_cfg_dead_zone(decoder_cfg))
+        self.gain = float(_cfg_gain(decoder_cfg))
         self.turn_max = float(decoder_cfg["turn_max"])
         self._warm = deque()
         self.baseline_delta = None
