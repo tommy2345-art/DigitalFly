@@ -24,13 +24,15 @@
 
   "holdout": {
     "step56c_steering_holdout": {
-      "status": "RESERVED_NOT_YET_DRAWN",
+      "status": "CONSUMED_PASS",
       "required_count": 5,
       "minimum_count": 3,
       "constraint": "must not intersect discovery or calibration seed sets above",
-      "candidate_pool_note": "B1a observed 0-7; any holdout set must avoid 0-7 unless a larger pool is justified. Proposal: use 1000-1004 (fresh, disjoint from every prior run).",
+      "candidate_pool_note": "B1a observed 0-7; holdout set used 1000-1004 (fresh, disjoint from every prior run).",
       "candidates": [1000, 1001, 1002, 1003, 1004],
-      "consumed": false
+      "consumed": true,
+      "outcome": "PASS - steering decoder v2 final_frozen (tag step56c-steering-v2-frozen)",
+      "seeds_now_burned": true
     }
   },
 

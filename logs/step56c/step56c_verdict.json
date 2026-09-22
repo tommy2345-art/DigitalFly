@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "baseline_each_seed_quiet": true,
+    "baseline_no_fall_nan": true,
+    "bias_diagnostic_excess": {
+      "neural_yaw_mean": 0.0040455153150350046,
+      "bodyonly_yaw_mean": -0.0002036543607972229
+    },
+    "sign_ok": true,
+    "monotone_ends": true,
+    "strong_yaw": 0.876848985783705,
+    "strong_in_band": true,
+    "lc4_trigger_ok": true,
+    "bilateral_near_baseline": true
+  },
+  "verdict": "PASS"
+}

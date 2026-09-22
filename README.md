@@ -86,26 +86,92 @@ python tests\bench_brain.py    # steady-state brain speed (expect ~1.5 ms/step)
 python tests\test_body.py      # compose + step the NeuroMechFly body
 ```
 
+## Steering decoder V2 (Step 5.6B / 5.6C)
+
+The single-cell DNa02 steering path has been replaced by an equal-weight
+population readout (`src/steering_v2.py`):
+
+```
+dnb01, DNae002, DNg111, DNp54, DNae001, DNa02   (6 cells/side, L/R matched)
+delta_pop   = rate_R - rate_L                    [Hz/neuron]
+delta_corr  = delta_pop - baseline_delta         (per-instance median)
+effective   = 0 if |delta_corr|<=dz else sign(delta_corr)*(|delta_corr|-dz)
+turn        = clip(gain * effective, -turn_max, +turn_max)
+```
+
+Forward / backward / escape channels are UNCHANGED. DNa02 is retained as a
+biological anchor (logged, never used for the turn command).
+
+**Frozen parameters** (`config/steering_decoder_v2.json`):
+
+| param | value |
+|---|---|
+| window / update | 200 ms / 20 ms |
+| baseline estimator | per-instance median (state, not a constant) |
+| dead-zone | symmetric soft-subtractive, 0.3333 (baseline p99) |
+| gain | 0.05552 (1.0 × g0) |
+| turn_max / safety cap | 0.25 / 0.40 |
+| spawn_pos | [0, 0, 0.8] |
+| injection_v cap | 0.8 |
+
+Status: **final_frozen** (Step 5.6C hold-out PASSED on 5 fresh seeds
+1000-1004; tag `step56c-steering-v2-frozen`). `known_baseline_asymmetry` is
+recorded in the config; the hold-out confirmed it is decoder-side but
+behaviourally negligible (no persistent body directional bias over 30 s), so
+no compensation was applied.
+
+**Hold-out results (5.6C, seeds 1000-1004):**
+
+| check | result |
+|---|---|
+| baseline each seed quiet (\|yaw\|<0.1) | ✅ (0.0006-0.007 rad/s) |
+| baseline no fall / NaN | ✅ |
+| bias diagnostic (neural vs body-only) | neural +0.0040 / body-only -0.0002 rad/s |
+| L/R sign 100% correct | ✅ |
+| dose monotone (ends) | ✅ |
+| strong v=0.8 yaw in [0.7,1.1] | ✅ (0.877 rad/s) |
+| bilateral ≈ baseline | ✅ |
+| escape LC4 trigger ≥95% | ✅ (100%; LPLC2 100%) |
+
+```
+LC10a-L yaw (rad/s): -0.179 -0.282 -0.490 -0.758 -0.893   (v = 0.1..0.8)
+LC10a-R yaw (rad/s): +0.146 +0.292 +0.644 +0.912 +0.860   (v = 0.1..0.8)
+```
+
+**Freeze policy (strict):**
+- During 5.6C, NO steering parameter may change. The hold-out seeds
+  (`config/seed_registry.json`, currently 1000-1004) were drawn once and must
+  never be used for tuning.
+- If 5.6C PASSES → `status=final_frozen`, tag `step56c-steering-v2-frozen`.
+- If 5.6C FAILS → those seeds become diagnostic; bump to v2.1 and draw a fresh
+  unseen seed set. Never retune and re-label the same seeds as hold-out.
+- After final freeze, a Step 6 closed-loop problem must be traced to the sensory
+  encoder / environment mapping FIRST, not back into this decoder.
+
 ## Roadmap (implementation order)
 
 Revised after review (Step 2.5 inserted; Step 3 split into 3A/3B).
 
-1. **Brain-only** — done (166,700 neurons, ~1.5 ms/step warm).
-2. **Body-only** — done (stands, ~0.92x realtime physics).
-2.5 **Baseline & repeatability** — done. 5 seeds x 10 sim-min.
+1. **Brain-only** - done (166,700 neurons, ~1.5 ms/step warm).
+2. **Body-only** - done (stands, ~0.92x realtime physics).
+2.5 **Baseline & repeatability** - done. 5 seeds x 10 sim-min.
    - brain not silent: ~13,000 spikes/step total
    - forward / escape groups essentially silent (0.0004 / 0.0008 per step)
    - punch / backward / steer have real baseline activity -> the "false positive" trap
    - strong baseline L/R asymmetry (steer +0.57, backward -0.57)
    - tick timing: mean 1.35 ms, p99 1.66 ms, max 3.9 ms
-3A. **Sensory -> DN calibration** — done. 8 conditions x 20 trials.
+3A. **Sensory -> DN calibration** - done. 8 conditions x 20 trials.
    - LC4 / LPLC2 (looming) -> **escape** (d>19, latency 20-34 ms), lateralised
    - LC10a (moving target) -> **steering** (d>7, latency 59-88 ms), lateralised
-3B. **Motor decoder calibration** — done. Thresholds from 2.5 + 3A.
+3B. **Motor decoder calibration** - done. Thresholds from 2.5 + 3A.
    - validated: baseline silent, LC4-L -> escape 98.5%, LC10a-R -> turn +0.11,
      repeatability std 0.000
-4. Locomotion controller — next (gait: forward / backward / turn via FlyGym).
-5. Brain -> body open loop.
+4. Locomotion controller - done (gait: forward / backward / turn via FlyGym).
+5. Brain -> body open loop - done.
+5.5 Multi-rate runtime (decimation=10, 1000 Hz) - done.
+5.6A/B Sensory->DN audit, body transfer (B0), V2 population discovery (B0.5/B1a/B1b).
+5.6B2 V2 decoder calibration (baseline / dead-zone / gain / turn_max) - PASS for holdout.
+5.6C Steering V2 final hold-out (fresh seeds) — PASS (seeds 1000-1004).
 6. Vision/touch -> brain -> body closed loop.
 7. Looming assay (control / LC4 silence / LPLC2 silence / DNp01 silence).
 8. 10-min / 1-hour stability.
@@ -116,9 +182,9 @@ decoder turns into a reproducible command.
 
 ## Step 2.5 / 3 data files (state/)
 
-- `baseline.json` — per-seed firing stats + tick timing
-- `sensory_calibration.json` — stimulus -> DN effect sizes, latencies
-- `motor_calibration.json` — decoder thresholds/gains (consumed by src/motor.py)
+- `baseline.json` - per-seed firing stats + tick timing
+- `sensory_calibration.json` - stimulus -> DN effect sizes, latencies
+- `motor_calibration.json` - decoder thresholds/gains (consumed by src/motor.py)
 
 ## Scientific note
 

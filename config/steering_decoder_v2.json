@@ -1,8 +1,8 @@
 {
   "version": "steering-decoder-v2",
-  "status": "frozen_for_holdout",
+  "status": "final_frozen",
   "frozen_for_holdout": true,
-  "final_frozen": false,
+  "final_frozen": true,
   "readout": "steering_population_v2 (6 cells/side, 200 ms rolling)",
   "delta_units": "Hz/neuron",
 
@@ -72,7 +72,14 @@
     "body_yaw_rate_selected_gain": [-0.038, 0.036, 0.009],
     "persistent_body_directional_bias_demonstrated": false,
     "compensation_applied": false,
-    "carried_forward_unchanged_into": "step56c"
+    "carried_forward_unchanged_into": "step56c",
+    "step56c_holdout_outcome": {
+      "seeds": [1000, 1001, 1002, 1003, 1004],
+      "neural_baseline_yaw_mean_range": [0.0006, 0.007],
+      "bodyonly_baseline_yaw_mean_range": [-0.0006, 0.0001],
+      "persistent_body_directional_bias_demonstrated": false,
+      "note": "5/5 holdout seeds quiet; body-only zero-command reference shows no mechanical yaw bias, so the residual is decoder-side but behaviourally negligible over 30 s. Verdict PASS. No compensation applied."
+    }
   },
 
   "provenance": {
@@ -90,7 +97,7 @@
 
   "freeze_policy": {
     "during_step56c": "NO steering parameter may change (population/window/dead-zone/gain/turn_max).",
-    "on_pass": "set status=final_frozen, final_frozen=true; release tag step56c-steering-v2-frozen",
+    "on_pass": "DONE (step56c PASS): status=final_frozen, final_frozen=true; release tag step56c-steering-v2-frozen",
     "on_fail": "do NOT retune on the same seeds (they become diagnostic); bump to v2.1 and obtain a fresh unseen seed set",
     "post_freeze": "if Step 6 closed-loop behaviour is unsatisfactory, first inspect the sensory encoder / environment mapping, NOT this frozen decoder"
   }
