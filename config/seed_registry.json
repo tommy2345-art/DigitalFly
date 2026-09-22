@@ -1,0 +1,41 @@
+{
+  "version": "seed-registry-v1",
+  "purpose": "Track which simulation seeds were used for what, so hold-out sets are never contaminated by parameter selection.",
+  "policy": {
+    "discovery": "seeds used to select population cells / windows / any decoder structure",
+    "calibration": "seeds used to fit baseline estimator, dead-zone, gain",
+    "holdout": "seeds NEVER used for any selection; used once for final acceptance",
+    "rule": "A seed that touched parameter selection can never be re-labelled holdout. If v2 fails holdout, the failed holdout seeds become diagnostic, and a NEW unseen set is drawn for v2.1."
+  },
+
+  "discovery": {
+    "step56b05_population_discovery": [0, 1, 2],
+    "step56b1a_baseline_characterisation": [0, 1, 2, 3, 4, 5, 6, 7],
+    "step56b1b_dose_response": [0, 1, 2],
+    "note": "Seeds 0-7 have been observed during discovery/characterisation. They are NOT valid holdout seeds."
+  },
+
+  "calibration": {
+    "step56b0_body_transfer": [0, 1, 2],
+    "step56b1_v2_baseline": [0],
+    "step56b23b_strict_baseline": [0, 1, 2],
+    "note": "gain/dead-zone selected on seeds 0-2."
+  },
+
+  "holdout": {
+    "step56c_steering_holdout": {
+      "status": "RESERVED_NOT_YET_DRAWN",
+      "required_count": 5,
+      "minimum_count": 3,
+      "constraint": "must not intersect discovery or calibration seed sets above",
+      "candidate_pool_note": "B1a observed 0-7; any holdout set must avoid 0-7 unless a larger pool is justified. Proposal: use 1000-1004 (fresh, disjoint from every prior run).",
+      "candidates": [1000, 1001, 1002, 1003, 1004],
+      "consumed": false
+    }
+  },
+
+  "notes": [
+    "Step 2.5 baseline used meta-seeds 1000+ internally (5 seeds x 30000 steps) but did NOT fit any steering parameter; still, prefer disjoint high ids for safety.",
+    "Record the drawn holdout seeds here BEFORE running step56c."
+  ]
+}
