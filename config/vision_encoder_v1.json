@@ -22,7 +22,12 @@
     "contrast_norm": 6.0,
     "motion_floor": 0.005,
     "motion_norm": 0.05,
-    "note": "motion_floor from step6a1_noise_floor: fixed-scene jitter ~1e-4, physics-advance p99 ~1.7e-3"
+    "note": "motion_floor from step6a1_noise_floor: fixed-scene jitter ~1e-4, physics-advance p99 ~1.7e-3",
+    "semantics": {
+      "motion_term_semantics": "appearance/onset-driven; not a true motion estimator",
+      "detail": "the historical 'motion' term saturates at 1 for a static target (its first appearance is a one-shot increase over the empty baseline). V1 target encoder is therefore APPEARANCE-DRIVEN. Sustained-motion/looming is handled by the separate LC4/LPLC2 encoder (6A2).",
+      "renamed_field": "RetinalFeatureExtractor/EyeFeatures.motion_score -> appearance_change_score (value unchanged)"
+    }
   },
   "target_encoder": {
     "injection_cap": 0.8,
@@ -33,7 +38,18 @@
       "too_large": 200,
       "shape": "piecewise_linear"
     },
-    "lateral_sharpness": 1.0
+    "lateral_sharpness": 1.0,
+    "operating_envelope": {
+      "status": "characterized_6a1b_NOT_YET_FROZEN",
+      "source": "docs/step6a1b_operating_envelope.md",
+      "note": "envelope MUST be expressed in retinal terms, not world target size (distance invariance for 6B). Numeric thresholds to be derived from the 6A1b tables at freeze time (6A3); not guessed here.",
+      "conceptual_terms": [
+        "min_total_evidence (per visible eye)",
+        "spillover condition / max evidence before contralateral response",
+        "min_abs_leftness = 0.8",
+        "min_core_signed_margin_quanta (binding metric: MIN over core angles, NOT median)"
+      ]
+    }
   },
   "looming_encoder": {
     "status": "not_implemented_in_v1",

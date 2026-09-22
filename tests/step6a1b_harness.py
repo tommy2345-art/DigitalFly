@@ -80,8 +80,8 @@ def encode_target(ex, enc, head, az_deg, size=0.05, rgb=(0.0, 0.0, 0.0),
     out["area_R"] = feats["eyes"][1].object_area
     out["contrast_L"] = feats["eyes"][0].contrast_score
     out["contrast_R"] = feats["eyes"][1].contrast_score
-    out["motion_L"] = feats["eyes"][0].motion_score
-    out["motion_R"] = feats["eyes"][1].motion_score
+    out["motion_L"] = feats["eyes"][0].appearance_change_score
+    out["motion_R"] = feats["eyes"][1].appearance_change_score
     return out
 
 

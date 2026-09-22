@@ -65,8 +65,8 @@ def encode_motion(az, disp):
         sim, _, _ = build_vision_sim(target_pos=list(pos), target_size=SIZE, target_rgb=RGB)
         feats = ex.step(np.asarray(sim.get_ommatidia_readouts("my_fly"), dtype=float).sum(-1))
         out = enc.step(feats)
-    out["motion_L"] = feats["eyes"][0].motion_score
-    out["motion_R"] = feats["eyes"][1].motion_score
+    out["motion_L"] = feats["eyes"][0].appearance_change_score
+    out["motion_R"] = feats["eyes"][1].appearance_change_score
     out["world_disp_per_frame"] = disp
     out["mean_arc_per_frame"] = float(np.mean(arc)) if arc else 0.0
     return out

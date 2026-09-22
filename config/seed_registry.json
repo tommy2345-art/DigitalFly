@@ -1,89 +1,132 @@
-{
-  "version": "seed-registry-v1",
-  "purpose": "Track which simulation seeds were used for what, so hold-out sets are never contaminated by parameter selection.",
-  "policy": {
-    "discovery": "seeds used to select population cells / windows / any decoder structure",
-    "calibration": "seeds used to fit baseline estimator, dead-zone, gain",
-    "holdout": "seeds NEVER used for any selection; used once for final acceptance",
-    "rule": "A seed that touched parameter selection can never be re-labelled holdout. If v2 fails holdout, the failed holdout seeds become diagnostic, and a NEW unseen set is drawn for v2.1."
-  },
-  "discovery": {
-    "step56b05_population_discovery": [
-      0,
-      1,
-      2
-    ],
-    "step56b1a_baseline_characterisation": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
-    "step56b1b_dose_response": [
-      0,
-      1,
-      2
-    ],
-    "note": "Seeds 0-7 have been observed during discovery/characterisation. They are NOT valid holdout seeds."
-  },
-  "calibration": {
-    "step56b0_body_transfer": [
-      0,
-      1,
-      2
-    ],
-    "step56b1_v2_baseline": [
-      0
-    ],
-    "step56b23b_strict_baseline": [
-      0,
-      1,
-      2
-    ],
-    "note": "gain/dead-zone selected on seeds 0-2."
-  },
-  "holdout": {
-    "step56c_steering_holdout": {
-      "status": "CONSUMED_PASS",
-      "required_count": 5,
-      "minimum_count": 3,
-      "constraint": "must not intersect discovery or calibration seed sets above",
-      "candidate_pool_note": "B1a observed 0-7; holdout set used 1000-1004 (fresh, disjoint from every prior run).",
-      "candidates": [
-        1000,
-        1001,
-        1002,
-        1003,
-        1004
-      ],
-      "consumed": true,
-      "outcome": "PASS - steering decoder v2 final_frozen (tag step56c-steering-v2-frozen)",
-      "seeds_now_burned": true
-    }
-  },
-  "notes": [
-    "Step 2.5 baseline used meta-seeds 1000+ internally (5 seeds x 30000 steps) but did NOT fit any steering parameter; still, prefer disjoint high ids for safety.",
-    "Record the drawn holdout seeds here BEFORE running step56c."
-  ],
-  "vision": {
-    "step6a1a_laterality": [
-      1000
-    ],
-    "step6a1a1_replication": [
-      1000,
-      1001,
-      1002
-    ],
-    "step6a1a2_evidence_diagnostic": [
-      1000,
-      1001,
-      1002
-    ],
-    "role": "diagnostic/calibration",
-    "note": "Seeds 1000-1002 were the consumed steering V2 holdout. They have now been used for VISION encoder parameter judgement (6A1a laterality, replication, evidence diagnostic). Therefore they are labelled diagnostic/calibration for the VISION encoder and MUST NOT be used as the Step 6A3 vision-encoder hold-out. Step 6A3 must draw a fresh, disjoint vision hold-out set."
-  }
+{
+  "version": "seed-registry-v1",
+  "purpose": "Track which simulation seeds were used for what, so hold-out sets are never contaminated by parameter selection.",
+  "policy": {
+    "discovery": "seeds used to select population cells / windows / any decoder structure",
+    "calibration": "seeds used to fit baseline estimator, dead-zone, gain",
+    "holdout": "seeds NEVER used for any selection; used once for final acceptance",
+    "rule": "A seed that touched parameter selection can never be re-labelled holdout. If v2 fails holdout, the failed holdout seeds become diagnostic, and a NEW unseen set is drawn for v2.1."
+  },
+  "discovery": {
+    "step56b05_population_discovery": [
+      0,
+      1,
+      2
+    ],
+    "step56b1a_baseline_characterisation": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "step56b1b_dose_response": [
+      0,
+      1,
+      2
+    ],
+    "note": "Seeds 0-7 have been observed during discovery/characterisation. They are NOT valid holdout seeds."
+  },
+  "calibration": {
+    "step56b0_body_transfer": [
+      0,
+      1,
+      2
+    ],
+    "step56b1_v2_baseline": [
+      0
+    ],
+    "step56b23b_strict_baseline": [
+      0,
+      1,
+      2
+    ],
+    "note": "gain/dead-zone selected on seeds 0-2."
+  },
+  "holdout": {
+    "step56c_steering_holdout": {
+      "status": "CONSUMED_PASS",
+      "required_count": 5,
+      "minimum_count": 3,
+      "constraint": "must not intersect discovery or calibration seed sets above",
+      "candidate_pool_note": "B1a observed 0-7; holdout set used 1000-1004 (fresh, disjoint from every prior run).",
+      "candidates": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "consumed": true,
+      "outcome": "PASS - steering decoder v2 final_frozen (tag step56c-steering-v2-frozen)",
+      "seeds_now_burned": true
+    }
+  },
+  "notes": [
+    "Step 2.5 baseline used meta-seeds 1000+ internally (5 seeds x 30000 steps) but did NOT fit any steering parameter; still, prefer disjoint high ids for safety.",
+    "Record the drawn holdout seeds here BEFORE running step56c.",
+    "Vision hold-out 2000-2004 registered 2026-09-22 (not run). Closed-loop hold-out 3000-3004 reserved 2026-09-22 (not run)."
+  ],
+  "vision": {
+    "vision_target_discovery/calibration": [
+      1000,
+      1001,
+      1002
+    ],
+    "step6a1a_laterality": [
+      1000
+    ],
+    "step6a1a1_replication": [
+      1000,
+      1001,
+      1002
+    ],
+    "step6a1a2_evidence_diagnostic": [
+      1000,
+      1001,
+      1002
+    ],
+    "step6a1b_operating_envelope": [
+      1000,
+      1001,
+      1002
+    ],
+    "role": "diagnostic/calibration",
+    "note": "Seeds 1000-1002 were the consumed steering V2 holdout. Used for VISION encoder parameter judgement (6A1a/a1/a2 and 6A1b envelope). Labelled diagnostic/calibration for the VISION encoder; MUST NOT be used as the 6A3 vision-encoder hold-out."
+  },
+  "vision_holdout": {
+    "step6a3_encoder_holdout": {
+      "status": "REGISTERED_NOT_YET_RUN",
+      "required_count": 5,
+      "candidates": [
+        2000,
+        2001,
+        2002,
+        2003,
+        2004
+      ],
+      "constraint": "must not intersect any discovery/calibration set; must NOT be used for ANY 6A1/6A2 parameter, threshold, criterion or formula selection",
+      "registered_at": "2026-09-22",
+      "note": "Registered now and HELD. Do NOT run until 6A1 (target) AND 6A2 (looming) are both characterised and vision params are locked into config/vision_encoder_v1.json (status=frozen_for_holdout)."
+    }
+  },
+  "closed_loop_holdout": {
+    "step6c_full_system_holdout": {
+      "status": "RESERVED_NOT_YET_RUN",
+      "required_count": 5,
+      "candidates": [
+        3000,
+        3001,
+        3002,
+        3003,
+        3004
+      ],
+      "constraint": "reserved for the FULL closed loop (retina -> encoder -> MaleCNS -> frozen decoder -> body -> world). MUST remain completely unseen by every prior and upcoming sub-step, including 6A3.",
+      "registered_at": "2026-09-22",
+      "note": "Reserved now so that whichever vision seeds 6A3 consumes are NOT reused here. Otherwise a later 6C 'unseen' claim would be contaminated."
+    }
+  }
 }

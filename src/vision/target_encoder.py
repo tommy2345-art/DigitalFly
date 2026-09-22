@@ -1,7 +1,12 @@
 """Target (LC10a) encoder - retina -> stimulus_strength -> injection_v.
 
+This is an APPEARANCE-DRIVEN SMALL-TARGET ENCODER (V1). Its core information is:
+    contrast evidence  x  small-object gate  x  appearance/change gate
+It is NOT a generic motion detector; sustained-motion / looming expansion is
+handled by the separate LC4/LPLC2 encoder (Step 6A2).
+
 THREE-LEVEL VARIABLE SEPARATION (do not collapse):
-    retinal measurement  (dark evidence, area, eccentricity, motion)
+    retinal measurement  (dark evidence, area, eccentricity, appearance change)
         -> stimulus_strength in [0,1]      (per eye)
         -> explicit transfer
         -> injection_v in [0,0.8]          (per LC10a channel)
@@ -10,13 +15,16 @@ v1 transfer is deliberately trivial:  injection_v = 0.8 * stimulus_strength
 (0.8 is the top of the validated non-ceiling working range from 5.6A.1).
 
 SALIENCE:
-    salience_eye = contrast_score * small_object_gate(area) * motion_score
+    salience_eye = contrast_score * small_object_gate(area) * appearance_change_score
 Position (eccentricity) does NOT enter salience. It only shifts how the total
 salience is DISTRIBUTED between the left and right steering channels, so a
 target crossing the centreline changes allocation smoothly (no step).
 
 small_object_gate is piecewise-linear (NOT a hard threshold) so injection does
 not jump when area crosses a boundary.
+
+PROVENANCE (6A1b-3, semantic only; numerics unchanged):
+    motion_term_semantics = "appearance/onset-driven; not a true motion estimator"
 """
 from __future__ import annotations
 
@@ -55,7 +63,7 @@ class TargetEncoder:
         ecc = []
         for e in eyes:
             g = self.small_object_gate(e.object_area)
-            s = float(np.clip(e.contrast_score * g * e.motion_score, 0.0, 1.0))
+            s = float(np.clip(e.contrast_score * g * e.appearance_change_score, 0.0, 1.0))
             salience.append(s)
             ecc.append(e.local_eccentricity)
 

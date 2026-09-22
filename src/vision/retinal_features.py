@@ -9,7 +9,12 @@ Per eye, from the raw ommatidia luminance we compute:
     contrast_score        = aggregated dark evidence (normalised [0,1])
     object_area           = count of ommatidia above a dark threshold
     local_eccentricity    = (dark-blob column centroid) - fovea_col_eye
-    motion_score          = temporal increase of dark evidence
+    appearance_change_score = temporal increase of dark evidence
+
+SEMANTICS (6A1b): `appearance_change_score` is an APPEARANCE/ONSET-change gate —
+it responds to a dark object appearing/changing, and saturates at 1 for a static
+target. It is NOT a generic motion/optic-flow estimator; sustained-motion /
+looming sensitivity belongs to the separate LC4/LPLC2 encoder (Step 6A2).
 
 Position (local_eccentricity) is used ONLY to DISTRIBUTE salience into L/R
 channels. It never multiplies into the salience magnitude, so a small target at
@@ -28,11 +33,15 @@ class EyeFeatures:
     contrast_score: float              # [0,1] summed dark evidence, normalised
     object_area: int                   # # ommatidia with dark evidence > thresh
     local_eccentricity: float          # centroid col - fovea col (px, signed)
-    motion_score: float                # [0,1] from temporal dark-evidence increase
+    appearance_change_score: float     # [0,1] from temporal dark-evidence increase
+    # SEMANTICS (6A1b): this is an APPEARANCE/ONSET-change quantity, not a true
+    # motion estimator. It saturates at 1 for a static target, because the first
+    # frame in which the target appears is itself a large one-shot increase over
+    # the empty-scene baseline. Named accordingly; the value is unchanged.
 
 
 class RetinalFeatureExtractor:
-    """Stateful: holds baseline + previous dark evidence for motion."""
+    """Stateful: holds baseline + previous dark evidence for appearance change."""
 
     def __init__(self, centroids: np.ndarray, fovea_col_L: float, fovea_col_R: float,
                  dark_thresh: float = 0.15, contrast_norm: float = 6.0,
@@ -42,6 +51,8 @@ class RetinalFeatureExtractor:
         self.fovea_col = [float(fovea_col_L), float(fovea_col_R)]
         self.dark_thresh = float(dark_thresh)
         self.contrast_norm = float(contrast_norm)
+        # NOTE: motion_floor / motion_norm are the historical parameter names for
+        # the appearance/onset change detector; kept as-is (numerics frozen).
         self.motion_floor = float(motion_floor)
         self.motion_norm = float(motion_norm)
         self.baseline = None               # (2, n_ommatidia)
@@ -73,10 +84,12 @@ class RetinalFeatureExtractor:
                 ecc = float((ev[m] * self.cols[m]).sum() / ev[m].sum() - self.fovea_col[e])
             else:
                 ecc = 0.0
-            # motion: positive temporal increase, above noise floor
+            # appearance/onset change: positive temporal increase, above noise floor.
+            # (historical name: motion; semantics = appearance/onset change, NOT a
+            #  true sustained-motion estimator)
             inc = np.clip(ev - self.prev_evidence[e] - self.motion_floor, 0.0, None)
-            motion = float(np.clip(inc.sum() / self.motion_norm, 0.0, 1.0))
-            feats.append(EyeFeatures(ev, contrast, area, ecc, motion))
+            appearance = float(np.clip(inc.sum() / self.motion_norm, 0.0, 1.0))
+            feats.append(EyeFeatures(ev, contrast, area, ecc, appearance))
 
         self.prev_evidence = evidence
         return {"eyes": feats}
