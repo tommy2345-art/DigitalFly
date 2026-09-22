@@ -1,0 +1,29 @@
+{
+  "provenance": {
+    "git": "f206118",
+    "vision_sha": "a03ff5b6eae46912",
+    "steering_sha": "ccf56fac1798fa8b",
+    "runtime_sha": "60ebbecfeab23b04",
+    "motor_cal_sha": "87623ce2a7e70132"
+  },
+  "n_ticks": 300,
+  "timing_inversions": 0,
+  "duplicated_vision_frame": 0,
+  "nan_count": 0,
+  "armed_transition_tick": 250,
+  "sim_time_end": 11.049999999987586,
+  "thorax_z_min": 0.9055498442045719,
+  "thorax_z_max": 1.1199956190084723,
+  "encoder_first_frame": {
+    "total_evidence": 1.7250398819645247,
+    "leftness": 0.1593934847015496,
+    "injection_v_L": 0.8,
+    "injection_v_R": 0.5800319055716198
+  },
+  "envelope": {
+    "nominal_min": 0.7756405795613924,
+    "nominal_max": 1.047517788492971,
+    "min_abs_leftness": 0.8
+  },
+  "pass": true
+}
