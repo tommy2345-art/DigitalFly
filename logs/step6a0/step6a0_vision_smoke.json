@@ -1,0 +1,71 @@
+{
+  "n_cameras": 2,
+  "n_ommatidia_per_eye": 721,
+  "empty_scene_finite": true,
+  "empty_scene_repeat_max_abs_diff": 0.0,
+  "looming_smoke": [
+    {
+      "dist": 1.5,
+      "target_world": [
+        1.5124536678640421,
+        1.336349008189588,
+        1.0586873390890523
+      ],
+      "dark_area_ommatidia": 0,
+      "dark_sum": 0.04951408505439758
+    },
+    {
+      "dist": 1.0,
+      "target_world": [
+        1.286714011345711,
+        0.89065894661541,
+        1.078736690424977
+      ],
+      "dark_area_ommatidia": 1,
+      "dark_sum": 0.18911544978618622
+    },
+    {
+      "dist": 0.7,
+      "target_world": [
+        1.1512702174347123,
+        0.6232449096709032,
+        1.0907663012265318
+      ],
+      "dark_area_ommatidia": 1,
+      "dark_sum": 0.4697643592953682
+    },
+    {
+      "dist": 0.5,
+      "target_world": [
+        1.0609743548273798,
+        0.444968885041232,
+        1.0987860417609017
+      ],
+      "dark_area_ommatidia": 3,
+      "dark_sum": 1.0773709751665592
+    },
+    {
+      "dist": 0.35,
+      "target_world": [
+        0.9932524578718804,
+        0.3112618665689786,
+        1.1048008471616793
+      ],
+      "dark_area_ommatidia": 5,
+      "dark_sum": 2.4768671449273825
+    },
+    {
+      "dist": 0.25,
+      "target_world": [
+        0.9481045265682142,
+        0.22212385425414302,
+        1.1088107174288642
+      ],
+      "dark_area_ommatidia": 11,
+      "dark_sum": 5.402805771038402
+    }
+  ],
+  "looming_monotone": true,
+  "looming_increasing": true,
+  "verdict": "PASS"
+}

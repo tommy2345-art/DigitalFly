@@ -1,0 +1,97 @@
+{
+  "camera_geometry": [
+    {
+      "cam_id": 0,
+      "xpos": [
+        0.8352346983090486,
+        -0.0007211765329459528,
+        1.1188353930968264
+      ],
+      "view_dir": [
+        0.45147931303666233,
+        0.8913801231483559,
+        -0.04009870267184938
+      ]
+    },
+    {
+      "cam_id": 1,
+      "xpos": [
+        0.8352346983093503,
+        -0.0007211746709460832,
+        1.1188353930961985
+      ],
+      "view_dir": [
+        0.4513198350407071,
+        -0.8915684687367664,
+        -0.03763073282844881
+      ]
+    }
+  ],
+  "derived_left_eye_cam": 0,
+  "derived_right_eye_cam": 1,
+  "baseline_per_eye_mean": [
+    0.5940253369603177,
+    0.5837238083972018
+  ],
+  "target_dist": 0.4,
+  "results": {
+    "left_eye_front": {
+      "cam_placed": 0,
+      "target_world": [
+        1.0158264235237136,
+        0.3558308727263964,
+        1.1027959120280868
+      ],
+      "per_eye_dark_sum": [
+        2.72041461057961,
+        0.00010141730308532715
+      ],
+      "per_eye_dark_peak": [
+        0.7374989688396454,
+        0.00010141730308532715
+      ],
+      "responder": 0,
+      "repeat_max_abs_diff": 0.0,
+      "repeat_ok": true,
+      "finite": true
+    },
+    "right_eye_front": {
+      "cam_placed": 1,
+      "target_world": [
+        1.0157626323256332,
+        -0.35734856216565264,
+        1.103783099964819
+      ],
+      "per_eye_dark_sum": [
+        0.0,
+        2.810934292152524
+      ],
+      "per_eye_dark_peak": [
+        0.0,
+        0.7437474429607391
+      ],
+      "responder": 1,
+      "repeat_max_abs_diff": 0.0,
+      "repeat_ok": true,
+      "finite": true
+    },
+    "front": {
+      "target_world": [
+        1.234543885497469,
+        -0.0007870478235244819,
+        1.0953371232052804
+      ],
+      "per_eye_dark_sum": [
+        5.697982974321349,
+        5.68324129001121
+      ],
+      "responder": 0
+    }
+  },
+  "checks": {
+    "left_eye_responds_to_left_target": true,
+    "right_eye_responds_to_right_target": true,
+    "repeat_ok": true,
+    "finite_ok": true
+  }
+}
