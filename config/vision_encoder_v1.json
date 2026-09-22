@@ -1,0 +1,43 @@
+{
+  "version": "vision-encoder-v1",
+  "status": "calibration",
+  "final_frozen": false,
+  "scope": "retina -> LC10a (target) and LC4/LPLC2 (looming). NOT steering gains.",
+  "timing": {
+    "vision_dt_s": 0.020,
+    "note": "aligned to brain tick (50 Hz) for v1; multi-rate deferred to Step 6.5"
+  },
+  "retina": {
+    "n_ommatidia_per_eye": 721,
+    "left_eye_index": 0,
+    "right_eye_index": 1,
+    "fovea_col_L": 217.8,
+    "fovea_col_R": 232.4,
+    "col_sign_L": -1,
+    "col_sign_R": -1,
+    "note": "fovea cols + signs measured in step6a1_optical_calibration; eyes are NOT sign-mirrored in image space, do not assume s_R=-s_L"
+  },
+  "features": {
+    "dark_thresh": 0.15,
+    "contrast_norm": 6.0,
+    "motion_floor": 0.005,
+    "motion_norm": 0.05,
+    "note": "motion_floor from step6a1_noise_floor: fixed-scene jitter ~1e-4, physics-advance p99 ~1.7e-3"
+  },
+  "target_encoder": {
+    "injection_cap": 0.8,
+    "small_object_gate": {
+      "too_small": 1,
+      "full_lo": 4,
+      "full_hi": 40,
+      "too_large": 200,
+      "shape": "piecewise_linear"
+    },
+    "lateral_sharpness": 1.0
+  },
+  "looming_encoder": {
+    "status": "not_implemented_in_v1",
+    "planned_expansion_metric": "max(0, size(t) - size(t-dt))",
+    "planned_controls": ["static_large", "receding", "slow_approach", "rapid_looming"]
+  }
+}

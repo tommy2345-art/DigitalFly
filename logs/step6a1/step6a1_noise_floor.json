@@ -1,0 +1,15 @@
+{
+  "fixed_scene": {
+    "max_abs_dev_from_first": 0.00010141730308532715,
+    "per_ommat_std_max": 5.0708651542663574e-05,
+    "per_ommat_std_mean": 4.9112863249653085e-08,
+    "delta_max": 0.00010141730308532715
+  },
+  "physics_advance": {
+    "delta_max": 0.010111808776855469,
+    "delta_mean": 7.028572328032648e-05,
+    "delta_p99": 0.0016993284225463867,
+    "delta_p999": 0.005076885223388672
+  },
+  "recommended_motion_noise_floor": 0.005076885223388672
+}
