@@ -1,59 +1,120 @@
-{
-  "version": "vision-encoder-v1",
-  "status": "calibration",
-  "final_frozen": false,
-  "scope": "retina -> LC10a (target) and LC4/LPLC2 (looming). NOT steering gains.",
-  "timing": {
-    "vision_dt_s": 0.020,
-    "note": "aligned to brain tick (50 Hz) for v1; multi-rate deferred to Step 6.5"
-  },
-  "retina": {
-    "n_ommatidia_per_eye": 721,
-    "left_eye_index": 0,
-    "right_eye_index": 1,
-    "fovea_col_L": 217.8,
-    "fovea_col_R": 232.4,
-    "col_sign_L": -1,
-    "col_sign_R": -1,
-    "note": "fovea cols + signs measured in step6a1_optical_calibration; eyes are NOT sign-mirrored in image space, do not assume s_R=-s_L"
-  },
-  "features": {
-    "dark_thresh": 0.15,
-    "contrast_norm": 6.0,
-    "motion_floor": 0.005,
-    "motion_norm": 0.05,
-    "note": "motion_floor from step6a1_noise_floor: fixed-scene jitter ~1e-4, physics-advance p99 ~1.7e-3",
-    "semantics": {
-      "motion_term_semantics": "appearance/onset-driven; not a true motion estimator",
-      "detail": "the historical 'motion' term saturates at 1 for a static target (its first appearance is a one-shot increase over the empty baseline). V1 target encoder is therefore APPEARANCE-DRIVEN. Sustained-motion/looming is handled by the separate LC4/LPLC2 encoder (6A2).",
-      "renamed_field": "RetinalFeatureExtractor/EyeFeatures.motion_score -> appearance_change_score (value unchanged)"
-    }
-  },
-  "target_encoder": {
-    "injection_cap": 0.8,
-    "small_object_gate": {
-      "too_small": 1,
-      "full_lo": 4,
-      "full_hi": 40,
-      "too_large": 200,
-      "shape": "piecewise_linear"
-    },
-    "lateral_sharpness": 1.0,
-    "operating_envelope": {
-      "status": "characterized_6a1b_NOT_YET_FROZEN",
-      "source": "docs/step6a1b_operating_envelope.md",
-      "note": "envelope MUST be expressed in retinal terms, not world target size (distance invariance for 6B). Numeric thresholds to be derived from the 6A1b tables at freeze time (6A3); not guessed here.",
-      "conceptual_terms": [
-        "min_total_evidence (per visible eye)",
-        "spillover condition / max evidence before contralateral response",
-        "min_abs_leftness = 0.8",
-        "min_core_signed_margin_quanta (binding metric: MIN over core angles, NOT median)"
-      ]
-    }
-  },
-  "looming_encoder": {
-    "status": "not_implemented_in_v1",
-    "planned_expansion_metric": "max(0, size(t) - size(t-dt))",
-    "planned_controls": ["static_large", "receding", "slow_approach", "rapid_looming"]
-  }
+{
+  "version": "vision-encoder-v1",
+  "status": "calibration",
+  "final_frozen": false,
+  "scope": "retina -> LC10a (target) and LC4/LPLC2 (looming). NOT steering gains.",
+  "timing": {
+    "vision_dt_s": 0.02,
+    "note": "aligned to brain tick (50 Hz) for v1; multi-rate deferred to Step 6.5"
+  },
+  "retina": {
+    "n_ommatidia_per_eye": 721,
+    "left_eye_index": 0,
+    "right_eye_index": 1,
+    "fovea_col_L": 217.8,
+    "fovea_col_R": 232.4,
+    "col_sign_L": -1,
+    "col_sign_R": -1,
+    "note": "fovea cols + signs measured in step6a1_optical_calibration; eyes are NOT sign-mirrored in image space, do not assume s_R=-s_L"
+  },
+  "features": {
+    "dark_thresh": 0.15,
+    "contrast_norm": 6.0,
+    "motion_floor": 0.005,
+    "motion_norm": 0.05,
+    "note": "motion_floor from step6a1_noise_floor: fixed-scene jitter ~1e-4, physics-advance p99 ~1.7e-3",
+    "semantics": {
+      "motion_term_semantics": "appearance/onset-driven; not a true motion estimator",
+      "detail": "the historical 'motion' term saturates at 1 for a static target (its first appearance is a one-shot increase over the empty baseline). V1 target encoder is therefore APPEARANCE-DRIVEN. Sustained-motion/looming is handled by the separate LC4/LPLC2 encoder (6A2).",
+      "renamed_field": "RetinalFeatureExtractor/EyeFeatures.motion_score -> appearance_change_score (value unchanged)"
+    }
+  },
+  "target_encoder": {
+    "injection_cap": 0.8,
+    "small_object_gate": {
+      "too_small": 1,
+      "full_lo": 4,
+      "full_hi": 40,
+      "too_large": 200,
+      "shape": "piecewise_linear"
+    },
+    "lateral_sharpness": 1.0,
+    "operating_envelope": {
+      "status": "calibration_candidate_pre_holdout",
+      "source": "step6a1b (calibration seeds 1000-1002 only; 2000-2004 NOT used)",
+      "min_abs_leftness": 0.8,
+      "total_evidence": {
+        "nominal_min": 0.7756,
+        "nominal_max": 1.0475,
+        "note": "per visible eye, core angles +-20/+-40, over all nominal conditions"
+      },
+      "signed_margin_quanta": {
+        "nominal_min": 3.0,
+        "metric": "MIN over core angles (binding; median is NOT used)"
+      },
+      "spillover": {
+        "defined_by_abs_leftness_below": 0.8
+      },
+      "low_evidence_below_total_evidence": 0.7756,
+      "calibration_conditions": {
+        "nominal_world_sizes": [
+          0.07,
+          0.08,
+          0.09
+        ],
+        "nominal_contrast_levels": [
+          "C0.80",
+          "C1.00"
+        ],
+        "nominal_motion_labels": [
+          "static",
+          "v_slow"
+        ],
+        "world_size_anchor": 0.08
+      },
+      "provenance": {
+        "world_size_anchor": 0.08,
+        "world_size_nominal_calibration": [
+          0.06,
+          0.09
+        ],
+        "world_size_not_used_at_runtime": true,
+        "per_condition_verdicts": {
+          "size": {
+            "0.05": "below_low_evidence_boundary",
+            "0.06": "below_low_evidence_boundary",
+            "0.07": "nominal",
+            "0.08": "nominal",
+            "0.09": "nominal",
+            "0.1": "below_low_evidence_boundary",
+            "0.11": "below_low_evidence_boundary"
+          },
+          "contrast": {
+            "C1.00": "nominal",
+            "C0.80": "nominal",
+            "C0.60": "below_low_evidence_boundary",
+            "C0.40": "below_low_evidence_boundary",
+            "C0.20": "below_low_evidence_boundary"
+          },
+          "motion": {
+            "static": "nominal",
+            "v_slow": "nominal",
+            "v_med": "below_low_evidence_boundary",
+            "v_fast": "below_low_evidence_boundary"
+          }
+        }
+      },
+      "note": "CALIBRATION CANDIDATE ONLY. 6A3 hold-out (2000-2004) may only VALIDATE these boundaries, never re-select them."
+    }
+  },
+  "looming_encoder": {
+    "status": "not_implemented_in_v1",
+    "planned_expansion_metric": "max(0, size(t) - size(t-dt))",
+    "planned_controls": [
+      "static_large",
+      "receding",
+      "slow_approach",
+      "rapid_looming"
+    ]
+  }
 }
