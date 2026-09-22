@@ -1,0 +1,89 @@
+{
+  "version": "behavior-runtime-v1.1",
+  "status": "final_frozen",
+  "final_frozen": true,
+  "scope": "SYSTEM-LEVEL startup lifecycle for the whole behavior stack. Applies uniformly to ALL motor outputs (escape, steering, forward, reverse). NOT a neural-model change and NOT an encoder change.",
+  "motivation": {
+    "observed": "6A3 hold-out seed 2003 produced exactly one deterministic escape at post-settle tick 2 under ZERO injection (no vision, no LC4/LPLC2).",
+    "root_cause": "fresh MaleCNS / frozen escape population initial-condition transient: a 2-spike burst inside a fresh RATE_WINDOW_STEPS=5 window gives rate 0.3333 >= escape_thresh 0.2725, crossing the escape event threshold before the network settles.",
+    "character": "one-shot deterministic startup transient; decays within ~7 brain ticks; followed by 1498/1500 ticks of silence.",
+    "not_caused_by": [
+      "vision/looming encoder",
+      "body mechanics",
+      "looming false positive",
+      "persistent instability"
+    ],
+    "why_not_harness_only": "the escape path / MotorDecoder previously had NO formally defined startup exclusion, so retro-fitting one to the 6A3 harness and reusing 2000-2004 as pristine hold-out would be a post-hoc protocol change. The pre-holdout 6A3 gate result (absolute false-escape FAIL) is PRESERVED in history."
+  },
+  "lifecycle": {
+    "phases": [
+      {
+        "name": "NEURAL_SETTLE",
+        "duration_s": 5.0,
+        "armed": false,
+        "rule": "MaleCNS runs normally; external sensory injection = 0 / neutral; all decoders compute; all events logged; behavioral outputs NOT applied."
+      },
+      {
+        "name": "BASELINE_CALIBRATION",
+        "duration_s": "existing steering V2 warm-up (unchanged, 10-20 s)",
+        "armed": false,
+        "rule": "steering baseline_delta estimated as today; no change to steering V2."
+      },
+      {
+        "name": "ACTIVE",
+        "armed": true,
+        "rule": "vision enabled, motor behavior enabled."
+      }
+    ],
+    "startup_settle_s": 5.0,
+    "startup_settle_ticks": 250,
+    "brain_dt_s": 0.02,
+    "settle_choice_rationale": "5 s is NOT fitted to seed 2003 (its transient clears by ~140 ms). 5 s chosen because (1) the existing experiment stack already uses 5 s brain warm-up, (2) no need to search a per-seed 'minimum best' value, (3) negligible vs long-run cost, (4) headroom for unobserved startup transients. Conservative engineering default, NOT an overfit number.",
+    "arming_semantics": "single boolean behavior_armed = (brain_tick >= startup_settle_ticks). Applied at the output stage: if behavior_armed: apply_decoder_output(). No reset of MaleCNS or any decoder at the settle boundary: the network settles naturally.",
+    "during_settle_events": "startup events (e.g. seed-2003 tick-2 escape) MAY occur and MUST be logged as diagnostics, but are not counted as behavior false positives."
+  },
+  "explicitly_out_of_scope": {
+    "do_not_add": [
+      "LC4-specific warm-up",
+      "LPLC2-specific warm-up",
+      "DNp01-specific threshold reset",
+      "seed-specific exception",
+      "special onset filter",
+      "per-decoder warm-ups"
+    ],
+    "reason": "collapse all startup handling into ONE system-level NEURAL_SETTLE -> ACTIVE transition to avoid combinatorial special-case patches."
+  },
+  "frozen_dependencies_unchanged": [
+    "MaleCNS",
+    "escape_thresh",
+    "RATE_WINDOW_STEPS",
+    "DNp01",
+    "LC4",
+    "LPLC2",
+    "vision_encoder_v1 (final_frozen)",
+    "steering_decoder_v2 (final_frozen)"
+  ],
+  "holdout": {
+    "behavior_runtime_holdout_seeds": [
+      2100,
+      2101,
+      2102,
+      2103,
+      2104
+    ],
+    "preregistered_gates": {
+      "post_arm_zero_injection_baseline_false_escape": "0/5 seeds",
+      "static_false_escape_post_arm": "0/5",
+      "receding_false_escape_post_arm": "0/5",
+      "abrupt_appearance_false_escape_post_arm": "0/5",
+      "rapid_combined_trigger_post_arm": "5/5",
+      "slow_trigger_rate_lt_rapid": true,
+      "injection_v_max": 0.8,
+      "nan_count": 0,
+      "latency_reference": "stimulus onset (NOT settled tick), settle time excluded from looming latency"
+    },
+    "note": "Minimal: only the startup-arming lifecycle + combined looming production path are validated. Target encoder / size / contrast / laterality / LC4-only / LPLC2-only are NOT re-run (unchanged components)."
+  },
+  "registered_at": "2026-09-22",
+  "freeze_note": "BEHAVIOR RUNTIME V1.1 FINAL FROZEN 2026-09-22. Validated on fresh hold-out seeds 2100-2104 (unseen): post-arm zero-injection baseline 0 false escapes 5/5; combined looming production path static/receding/abrupt 0/5, rapid 5/5 (latency 2 ticks from stimulus onset), slow<rapid, inj<=0.8, NaN=0. Single system-level NEURAL_SETTLE=5s -> ACTIVE lifecycle for ALL motor outputs; no per-pathway special cases. Retained regression fixture: seed 2003 startup transient (tests/test_startup_settle_seed2003.py)."
+}

@@ -1,0 +1,481 @@
+{
+  "provenance": {
+    "git": "55adecb",
+    "behavior_runtime_sha256": "d7da4077ff475fa5",
+    "vision_config_sha256": "a03ff5b6eae46912",
+    "steering_decoder_v2_sha256": "ccf56fac1798fa8b",
+    "motor_calibration_sha256": "87623ce2a7e70132",
+    "seed_registry_sha256": "a37a2beca69e35cf"
+  },
+  "runtime_config": {
+    "startup_settle_s": 5.0,
+    "startup_settle_ticks": 250,
+    "brain_dt_s": 0.02
+  },
+  "holdout_seeds": [
+    2100,
+    2101,
+    2102,
+    2103,
+    2104
+  ],
+  "baseline": {
+    "2100": {
+      "settle_escapes": 0,
+      "post_arm_escapes": 0
+    },
+    "2101": {
+      "settle_escapes": 0,
+      "post_arm_escapes": 0
+    },
+    "2102": {
+      "settle_escapes": 0,
+      "post_arm_escapes": 0
+    },
+    "2103": {
+      "settle_escapes": 0,
+      "post_arm_escapes": 0
+    },
+    "2104": {
+      "settle_escapes": 0,
+      "post_arm_escapes": 0
+    }
+  },
+  "looming": {
+    "static": {
+      "L": [
+        {
+          "seed": 2100,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        }
+      ],
+      "R": [
+        {
+          "seed": 2100,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        }
+      ]
+    },
+    "receding": {
+      "L": [
+        {
+          "seed": 2100,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        }
+      ],
+      "R": [
+        {
+          "seed": 2100,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.0,
+          "nan": false
+        }
+      ]
+    },
+    "slow_approach": {
+      "L": [
+        {
+          "seed": 2100,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.2075,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.2075,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.2075,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.2075,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.2075,
+          "nan": false
+        }
+      ],
+      "R": [
+        {
+          "seed": 2100,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.1596,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.1596,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.1596,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.1596,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.1596,
+          "nan": false
+        }
+      ]
+    },
+    "rapid_loom": {
+      "L": [
+        {
+          "seed": 2100,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.8,
+          "nan": false
+        }
+      ],
+      "R": [
+        {
+          "seed": 2100,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.7932,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.7932,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.7932,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.7932,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": 252,
+          "latency_ticks_from_onset": 2,
+          "escape_any": true,
+          "inj_max": 0.7932,
+          "nan": false
+        }
+      ]
+    },
+    "abrupt_appear": {
+      "L": [
+        {
+          "seed": 2100,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        }
+      ],
+      "R": [
+        {
+          "seed": 2100,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2101,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2102,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2103,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        },
+        {
+          "seed": 2104,
+          "trigger_tick": null,
+          "latency_ticks_from_onset": null,
+          "escape_any": false,
+          "inj_max": 0.8,
+          "nan": false
+        }
+      ]
+    }
+  },
+  "verdicts": {
+    "STARTUP_ARMING_PASS": true,
+    "LOOMING_PRODUCTION_PATH_PASS": true,
+    "OVERALL_PASS": true
+  }
+}

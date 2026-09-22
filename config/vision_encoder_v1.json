@@ -1,7 +1,7 @@
 {
   "version": "vision-encoder-v1",
-  "status": "frozen_for_holdout",
-  "final_frozen": false,
+  "status": "final_frozen",
+  "final_frozen": true,
   "scope": "retina -> LC10a (target) and LC4/LPLC2 (looming). NOT steering gains.",
   "timing": {
     "vision_dt_s": 0.02,
@@ -144,5 +144,5 @@
     "combined_definition": "LC4 receives injection_v AND LPLC2 receives injection_v (equal per-pathway encoder output, NOT fixed-total 0.4+0.4 sharing)",
     "validated_chain": "6A2b-2 LC4-only, 6A2b-3 LPLC2-only, 6A2b-4 combined (calibration seeds 1000-1002; no body)"
   },
-  "freeze_note": "6A1 (target) + 6A2 (looming) both characterised. Parameters locked; 6A3 hold-out (seeds 2000-2004) may only VALIDATE, never re-select. Any change after seeing hold-out => vision_encoder_v1.1 + a fresh unseen set."
+  "freeze_note": "VISION ENCODER V1 FINAL FROZEN 2026-09-22. Component-scoped freeze: the VISION encoder (target appearance encoder + looming expansion encoder) is frozen on its own evidence. 6A3 hold-out (seeds 2000-2004, run once) => target nominal/envelope/centre/boundary PASS, looming retinal transfer + neural causality PASS; the single apparent nominal-boundary failure was proven to be a pre-holdout 4-dp serialization truncation of nominal_min/max, restored to full precision (holdout_data_used_to_select_new_value=false). The one looming absolute false-escape (seed 2003 startup transient) was proven at inj=0 to originate in frozen neural startup dynamics, NOT the vision encoder. The unresolved item is therefore a SYSTEM-LEVEL behavior-runtime startup lifecycle, addressed separately by behavior_runtime_v1.1. Downstream motor runtime is NOT covered by this freeze."
 }
