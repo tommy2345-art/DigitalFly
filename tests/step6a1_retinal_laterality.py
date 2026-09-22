@@ -136,10 +136,11 @@ def main():
 
     # ---- pre-registered (differential) checks
     #
-    # RESOLUTION NOTE: with 6 cells/side over a 20 ms window, delta_pop is
-    # quantised in steps of 1/6 count = 0.833 (population rate). The bilateral
-    # network offset is per-seed. Therefore a sign expectation is only
-    # meaningful when the retinal laterality is unambiguous. We pre-register:
+    # RESOLUTION NOTE: with 6 cells/side over the 200 ms rolling window, delta_pop
+    # is quantised in steps of 1 spike / (6 neurons x 0.2 s) = 0.833 Hz/neuron.
+    # (200 ms is the rolling WINDOW; 20 ms is the decoder UPDATE interval - do not
+    # conflate.) The bilateral network offset is per-seed. Therefore a sign
+    # expectation is only meaningful when the retinal laterality is unambiguous. We pre-register:
     #   - STRONG lateralised targets (|leftness| >= 0.5): sign MUST be correct
     #   - BALANCED targets (|leftness| < 0.5): lateral component must be
     #     within one quantisation step of 0
