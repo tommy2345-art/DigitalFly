@@ -144,5 +144,15 @@
     "combined_definition": "LC4 receives injection_v AND LPLC2 receives injection_v (equal per-pathway encoder output, NOT fixed-total 0.4+0.4 sharing)",
     "validated_chain": "6A2b-2 LC4-only, 6A2b-3 LPLC2-only, 6A2b-4 combined (calibration seeds 1000-1002; no body)"
   },
-  "freeze_note": "VISION ENCODER V1 FINAL FROZEN 2026-09-22. Component-scoped freeze: the VISION encoder (target appearance encoder + looming expansion encoder) is frozen on its own evidence. 6A3 hold-out (seeds 2000-2004, run once) => target nominal/envelope/centre/boundary PASS, looming retinal transfer + neural causality PASS; the single apparent nominal-boundary failure was proven to be a pre-holdout 4-dp serialization truncation of nominal_min/max, restored to full precision (holdout_data_used_to_select_new_value=false). The one looming absolute false-escape (seed 2003 startup transient) was proven at inj=0 to originate in frozen neural startup dynamics, NOT the vision encoder. The unresolved item is therefore a SYSTEM-LEVEL behavior-runtime startup lifecycle, addressed separately by behavior_runtime_v1.1. Downstream motor runtime is NOT covered by this freeze."
+  "freeze_note": "VISION ENCODER V1 FINAL FROZEN 2026-09-22. Component-scoped freeze: the VISION encoder (target appearance encoder + looming expansion encoder) is frozen on its own evidence. 6A3 hold-out (seeds 2000-2004, run once) => target nominal/envelope/centre/boundary PASS, looming retinal transfer + neural causality PASS; the single apparent nominal-boundary failure was proven to be a pre-holdout 4-dp serialization truncation of nominal_min/max, restored to full precision (holdout_data_used_to_select_new_value=false). The one looming absolute false-escape (seed 2003 startup transient) was proven at inj=0 to originate in frozen neural startup dynamics, NOT the vision encoder. The unresolved item is therefore a SYSTEM-LEVEL behavior-runtime startup lifecycle, addressed separately by behavior_runtime_v1.1. Downstream motor runtime is NOT covered by this freeze.",
+  "semantic_correction_6b1": {
+    "step": "6B1 integration",
+    "date": "2026-09-22",
+    "component": "retina.appearance_change_score (LC10a target channel input)",
+    "numerical_change": "NONE",
+    "was": "appearance_change_score saturates at 1 for a static target (6A1b wording; true only for the FIRST onset frame)",
+    "now": "appearance_change_score responds to POSITIVE retinal-evidence increments. A newly appearing static target produces an onset response; a persistently unchanged retinal image does NOT produce sustained drive.",
+    "evidence": "6B1 closed loop: held static target -> te=0.956 (frame 1), te=0.000 (frames 2-4); scripts/_diag_6b1_baseline.py",
+    "note": "semantic interpretation corrected during Step 6B1 integration; numerical implementation unchanged (clip(ev - prev_evidence - motion_floor, 0))."
+  }
 }

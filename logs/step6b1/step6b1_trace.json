@@ -1,7 +1,7 @@
 {
   "provenance": {
-    "git": "d977936",
-    "vision_sha": "a03ff5b6eae46912",
+    "git": "01e77c3",
+    "vision_sha": "0826c75e0b5d9f6c",
     "steering_sha": "ccf56fac1798fa8b",
     "runtime_sha": "60ebbecfeab23b04",
     "scenarios_sha": "50c27764d0b9540e"
@@ -20,10 +20,14 @@
       {
         "scenario": "A",
         "seed": 1000,
+        "onset_turn_peak": 0.25,
+        "onset_sign_ok": false,
         "err_onset": -1.0,
-        "err_final": 0.6163218517357909,
         "abs_err_onset": 1.0,
-        "abs_err_final": 0.6163218517357909,
+        "err_min_in_window": 0.0,
+        "onset_err_reduced": true,
+        "err_final": 0.6163239018784693,
+        "abs_err_final": 0.6163239018784693,
         "abs_err_min": 0.0,
         "corrective_sign_ok": false,
         "err_reduced": true,
@@ -38,19 +42,31 @@
           0.7581
         ],
         "peak_decay": true,
+        "tracking_sign_agreement": 0.282,
+        "tracking_sign_ok": false,
+        "low_evidence_seen": false,
+        "reacquired_after_gap": false,
+        "spillover_seen": true,
+        "loom_max": 1.0,
         "false_escape": true,
+        "escape_case1_coupling": true,
+        "escape_case2_neural": false,
         "fall": false,
         "nan": false,
-        "wall_s": 33.42
+        "wall_s": 31.48
       }
     ],
     "B": [
       {
         "scenario": "B",
         "seed": 1000,
+        "onset_turn_peak": 0.25,
+        "onset_sign_ok": false,
         "err_onset": -1.0,
-        "err_final": 0.6163218517357909,
         "abs_err_onset": 1.0,
+        "err_min_in_window": 0.0,
+        "onset_err_reduced": true,
+        "err_final": 0.6163218517357909,
         "abs_err_final": 0.6163218517357909,
         "abs_err_min": 0.0,
         "corrective_sign_ok": false,
@@ -66,10 +82,18 @@
           0.7581
         ],
         "peak_decay": true,
+        "tracking_sign_agreement": 0.282,
+        "tracking_sign_ok": false,
+        "low_evidence_seen": false,
+        "reacquired_after_gap": false,
+        "spillover_seen": true,
+        "loom_max": 1.0,
         "false_escape": true,
+        "escape_case1_coupling": true,
+        "escape_case2_neural": false,
         "fall": false,
         "nan": false,
-        "wall_s": 28.45
+        "wall_s": 26.3
       }
     ],
     "C": [],
@@ -84,6 +108,7 @@
   "no_false_escape": false,
   "no_fall": true,
   "no_nan": true,
+  "no_sustained_oscillation": true,
   "sustained_oscillation": false,
   "STEP6B1_PASS": false
 }

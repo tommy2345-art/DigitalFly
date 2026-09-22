@@ -214,7 +214,7 @@ def run_trial(scenario, seed):
     # trajectory definition in eye_mid frame (pre-defined world path; no fly feedback)
     ARC_R = 0.75                      # mm; same as locked placement distance -> constant range
     C_D_ANG0, C_D_ANG1 = 30.0, -30.0  # C: +30 (left) -> -30 (right); D mirror. crosses frontal gap
-    E_VISIBLE_S = 1.2                  # E: visible for 1.2 s of the 2.0 s window, then removed (decay tail)
+    E_VISIBLE_S = 1.5                  # E: active moving target for 1.5 s, then removed (decay tail within the arc window)
     def target_pos_at(tt):
         """tt seconds since ACTIVE baseline start. Returns world pos or None (absent)."""
         # ACTIVE_PRE window: absent
@@ -225,18 +225,19 @@ def run_trial(scenario, seed):
             return P_L
         if scenario == "B":
             return P_R
-        if scenario in ("C", "D"):
-            # large-radius lateral arc at constant range across the frontal field (no radial approach)
-            a0, a1 = (C_D_ANG0, C_D_ANG1) if scenario == "C" else (C_D_ANG1, C_D_ANG0)
+        if scenario in ("C", "D", "E"):
+            # large-radius lateral arc at constant range across the frontal field (no radial approach).
+            # E reuses the C arc as an ACTIVE MOVING target, then removes it.
+            a0, a1 = (C_D_ANG0, C_D_ANG1) if scenario in ("C", "E") else (C_D_ANG1, C_D_ANG0)
             frac = min(u / SCEN_MOVE_S, 1.0)
             ang = math.radians(a0 + (a1 - a0) * frac)
+            if scenario == "E" and u >= E_VISIBLE_S:
+                return None                     # active moving target -> disappears
             return np.array([EYE_MID[0] + ARC_R*math.cos(ang),
                              EYE_MID[1] + ARC_R*math.sin(ang), EYE_MID[2]])
-        if scenario == "E":
-            return P_L if u < E_VISIBLE_S else None    # visible then disappear
         return None
 
-    dur_s = SCEN_STATIC_S if scenario in ("A", "B", "E") else SCEN_MOVE_S
+    dur_s = SCEN_MOVE_S if scenario in ("C", "D", "E") else SCEN_STATIC_S
     n_active = int(dur_s / BRAIN_DT) + int(ACTIVE_PRE_S / BRAIN_DT)
     prev_yaw = None
     for k in range(n_active):
@@ -287,6 +288,7 @@ def run_trial(scenario, seed):
         trace.append({
             "sim_time": float(sim.time), "brain_tick": total_ticks, "phase": "active",
             "target_world": None if tp is None else [float(v) for v in tp],
+            "target_onset": bool(onset_tick is not None and total_ticks == onset_tick),
             "fly_pos": [float(v) for v in bp[thorax_idx]],
             "yaw_deg": yaw, "yaw_rate": yaw_rate,
             "total_evidence": te, "leftness": lf, "envelope_status": envstat,
@@ -319,26 +321,46 @@ def analyze(trace, summary, scenario):
         res.update({"present": False}); return res
     errs = np.array([r["retinal_error"] for r in a])
     turns = np.array([r["turn_cmd"] for r in a])
-    e0 = errs[:3].mean()                          # signed lateral error near onset
+    onsets = np.array([r["target_onset"] for r in a]) if "target_onset" in a[0] else None
+
+    # ---- ONSET-RESPONSE (A/B): look only at the first ~1 s after target onset ----
+    # Convention: signed retinal error = leftness (+ = target on fly-LEFT).
+    # Corrective response = turn command of the SAME sign as the target side.
+    ON_WIN = int(1.0 / BRAIN_DT)                  # ~1 s
+    k0 = 0
+    if onsets is not None:
+        idx = np.where(onsets)[0]
+        k0 = int(idx[0]) if len(idx) else 0
+    w = slice(k0, min(k0 + ON_WIN, len(errs)))
+    e0 = float(errs[w][:3].mean()) if len(errs[w]) >= 1 else float(errs[0])
+    turn_on = turns[w]
+    # first meaningful turn (largest |turn| in the onset window) must match target side
+    if len(turn_on) and abs(e0) > 1e-6:
+        j = int(np.argmax(np.abs(turn_on)))
+        res["onset_turn_peak"] = float(turn_on[j])
+        res["onset_sign_ok"] = bool(np.sign(turn_on[j]) == np.sign(e0))
+    else:
+        res["onset_turn_peak"] = None
+        res["onset_sign_ok"] = None
     res["err_onset"] = float(e0)
-    res["err_final"] = float(errs[-3:].mean())
     res["abs_err_onset"] = float(abs(e0))
+    # early error reduction within the onset window
+    ew = np.abs(errs[w])
+    res["err_min_in_window"] = float(ew.min()) if len(ew) else None
+    res["onset_err_reduced"] = bool(len(ew) >= 2 and ew.min() < abs(e0) - 1e-6)
+
+    # ---- full-window summary ----
+    res["err_final"] = float(errs[-3:].mean())
     res["abs_err_final"] = float(abs(errs[-3:].mean()))
     res["abs_err_min"] = float(np.abs(errs).min())
-    # corrective sign: target left (leftness>0) -> need turn toward left.
-    # CONVENTION: signed retinal error = leftness (left>0). A corrective response turns
-    # toward the side of positive leftness; check correlation of turn_cmd with leftness.
-    if abs(e0) > 1e-6:
-        res["corrective_sign_ok"] = bool(np.sign(turns[np.argmax(np.abs(errs))]) == np.sign(e0))
-    else:
-        res["corrective_sign_ok"] = None
-    res["err_reduced"] = bool(res["abs_err_final"] < res["abs_err_onset"] - 1e-6)
-    # oscillation diagnostics: zero crossings & sign reversals
+    res["corrective_sign_ok"] = res["onset_sign_ok"]      # retained alias for A/B
+    res["err_reduced"] = res["onset_err_reduced"]
+
+    # ---- oscillation diagnostics (meaningful for C/D tracking under sustained input) ----
     s = np.sign(errs); s = s[s != 0]
     res["error_zero_crossings"] = int(np.sum(np.abs(np.diff(s)) > 0))
     ts = np.sign(turns); ts = ts[ts != 0]
     res["turn_sign_reversals"] = int(np.sum(np.abs(np.diff(ts)) > 0))
-    # peak envelope (amplitude decay check)
     from scipy.signal import find_peaks
     pk, _ = find_peaks(np.abs(errs))
     res["n_error_peaks"] = int(len(pk))
@@ -346,6 +368,31 @@ def analyze(trace, summary, scenario):
         amps = np.abs(errs)[pk]
         res["peak_amps"] = [round(float(x), 4) for x in amps[-5:]]
         res["peak_decay"] = bool(amps[-1] < amps[0] + 1e-6)
+
+    # ---- tracking sign check (C/D): sign of turn vs sign of error over the whole window ----
+    mask = np.abs(errs) > 1e-6
+    if mask.sum() >= 3:
+        agree = float(np.mean(np.sign(turns[mask]) == np.sign(errs[mask])))
+        res["tracking_sign_agreement"] = round(agree, 3)
+        res["tracking_sign_ok"] = bool(agree >= 0.6)     # majority same-sign (corrective)
+    else:
+        res["tracking_sign_agreement"] = None
+        res["tracking_sign_ok"] = None
+
+    # ---- reacquire after frontal gap (C/D): evidence returns nominal-side after a low segment ----
+    envs = [r["envelope_status"] for r in a]
+    lfs = [r["leftness"] for r in a]
+    low_seen = any(e == "low" for e in envs)
+    reacq = False
+    if low_seen:
+        li = envs.index("low")
+        for k2 in range(li, len(envs)):
+            if envs[k2] == "nominal" and abs(lfs[k2]) >= MIN_LEFT:
+                reacq = True; break
+    res["low_evidence_seen"] = bool(low_seen)
+    res["reacquired_after_gap"] = bool(reacq)
+    res["spillover_seen"] = any(e == "spillover" for e in envs)
+    res["loom_max"] = round(float(max(r["loom_strength"] for r in a)), 4)
     return res
 
 
@@ -367,15 +414,20 @@ for scenario in _scen:
         trace, summary = run_trial(scenario, seed)
         res = analyze(trace, summary, scenario)
         res["false_escape"] = len(summary["false_escape_ticks"]) > 0
+        # Case 1 (loom>0 at escape -> cross-channel coupling) vs Case 2 (loom~0 -> neural/runtime)
+        esc_rows = [r for r in trace if r.get("escape")]
+        res["escape_case1_coupling"] = bool(esc_rows and any(r["loom_strength"] > 0.05 for r in esc_rows))
+        res["escape_case2_neural"] = bool(esc_rows and all(r["loom_strength"] <= 0.05 for r in esc_rows))
         res["fall"] = summary["fall_count"] > 0
         res["nan"] = summary["nan_count"] > 0
         res["wall_s"] = round(time.perf_counter() - t0, 2)
         verdicts[scenario].append(res)
         all_trace[f"{scenario}_{seed}"] = trace
         all_sum[f"{scenario}_{seed}"] = summary
-        print(f"  {scenario} seed={seed}: err {res.get('abs_err_onset')} -> {res.get('abs_err_final')} "
-              f"sign={res.get('corrective_sign_ok')} reduced={res.get('err_reduced')} "
-              f"xc={res.get('error_zero_crossings')} rev={res.get('turn_sign_reversals')} "
+        print(f"  {scenario} seed={seed}: onset_sign={res.get('onset_sign_ok')} "
+              f"onset_reduce={res.get('onset_err_reduced')} track_ok={res.get('tracking_sign_ok')} "
+              f"reacq={res.get('reacquired_after_gap')} spill={res.get('spillover_seen')} "
+              f"xc={res.get('error_zero_crossings')} loom={res.get('loom_max')} "
               f"esc={res['false_escape']} fall={res['fall']} nan={res['nan']} ({res['wall_s']}s)")
 
 # ---- aggregate verdicts (robust to partial runs) ----
@@ -383,39 +435,51 @@ def ran(scen):
     return len(verdicts.get(scen, [])) > 0
 def allseed(scen, key):
     return ran(scen) and all(r.get(key) for r in verdicts[scen])
-A = allseed("A","corrective_sign_ok") and allseed("A","err_reduced")
-B = allseed("B","corrective_sign_ok") and allseed("B","err_reduced")
-C = allseed("C","corrective_sign_ok") and allseed("C","err_reduced")
-D = allseed("D","corrective_sign_ok") and allseed("D","err_reduced")
-E = ran("E") and all(not r.get("false_escape") for r in verdicts["E"])
+
+# A/B: onset response -- correct initial corrective sign + early error reduction
+A = allseed("A","onset_sign_ok") and allseed("A","onset_err_reduced")
+B = allseed("B","onset_sign_ok") and allseed("B","onset_err_reduced")
+# C/D: continuous tracking -- corrective sign agreement + reacquire after gap + no spillover
+C = (allseed("C","tracking_sign_ok") and allseed("C","reacquired_after_gap")
+     and ran("C") and all(not r.get("spillover_seen") for r in verdicts["C"]))
+D = (allseed("D","tracking_sign_ok") and allseed("D","reacquired_after_gap")
+     and ran("D") and all(not r.get("spillover_seen") for r in verdicts["D"]))
+# E: active moving target -> disappearance -> command decays (no false escape)
+E = ran("E") and all((not r.get("false_escape")) for r in verdicts["E"])
 no_false_escape = all(not r.get("false_escape") for scen in verdicts for r in verdicts[scen])
 no_fall = all(not r.get("fall") for scen in verdicts for r in verdicts[scen])
 no_nan = all(not r.get("nan") for scen in verdicts for r in verdicts[scen])
+
+# SUSTAINED_OSCILLATION judged ONLY in C/D (continuous tracking under sustained input)
 sustained = False
-for scen in ("A","B","C","D"):
+for scen in ("C","D"):
     for r in verdicts[scen]:
-        if r.get("n_error_peaks",0) >= 3 and r.get("peak_decay") is False:
+        if r.get("n_error_peaks",0) >= 3 and r.get("peak_decay") is False \
+           and not r.get("spillover_seen"):
             sustained = True
+no_sustained = not sustained
+no_spillover_safety = all(not r.get("spillover_seen") for scen in ("C","D") for r in verdicts[scen])
 
 print("\n================ 6B1 VERDICTS ================")
 print(f"  (ran scenarios: {sorted(s for s in verdicts if ran(s))})")
-print(f"  A_LEFT_STATIC_PASS  = {A}")
-print(f"  B_RIGHT_STATIC_PASS = {B}")
+print(f"  A_ONSET_LEFT_PASS   = {A}")
+print(f"  B_ONSET_RIGHT_PASS  = {B}")
 print(f"  C_L2R_TRACK_PASS    = {C}")
 print(f"  D_R2L_TRACK_PASS    = {D}")
-print(f"  E_DISAPPEAR_PASS    = {E}")
+print(f"  E_DISAPPEAR_DECAY_PASS = {E}")
 print(f"  NO_FALSE_ESCAPE     = {no_false_escape}")
 print(f"  NO_FALL             = {no_fall}")
 print(f"  NO_NAN              = {no_nan}")
-print(f"  SUSTAINED_OSCILLATION = {sustained}")
-OVERALL = bool(A and B and C and D and E and no_false_escape and no_fall and no_nan and not sustained)
+print(f"  NO_SUSTAINED_OSCILLATION = {no_sustained}")
+OVERALL = bool(A and B and C and D and E and no_false_escape and no_fall and no_nan and no_sustained)
 print(f"\n  STEP6B1_PASS = {OVERALL}")
 
 (OUT / "step6b1_trace.json").write_text(json.dumps({
     "provenance": PROV, "seeds": SEEDS, "scenarios_run": sorted(s for s in verdicts if ran(s)),
     "verdicts": verdicts, "A": A, "B": B, "C": C, "D": D, "E": E,
     "no_false_escape": no_false_escape, "no_fall": no_fall, "no_nan": no_nan,
-    "sustained_oscillation": sustained, "STEP6B1_PASS": OVERALL}, indent=2), encoding="utf-8")
+    "no_sustained_oscillation": no_sustained, "sustained_oscillation": sustained,
+    "STEP6B1_PASS": OVERALL}, indent=2), encoding="utf-8")
 (OUT / "step6b1_summary.json").write_text(json.dumps(all_sum, indent=2), encoding="utf-8")
 # full per-tick trace (one file per run, tagged with scenarios/seeds)
 tag = f"{''.join(_scen)}_{len(_seeds)}seeds"

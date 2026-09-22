@@ -132,3 +132,71 @@ This is the first test that the state machine and the continuous controller coex
 Freeze closed-loop orchestration -> "DigitalFly V1 closed-loop prototype exists".
 Then 6C on unseen seeds 3000-3004 (moving target / looming interruption / no-stim
 baseline). 3000-3004 must remain untouched until then.
+
+
+---
+
+## 6B1 AMENDMENT #1  (appended 2026-09-22; original preregistration above is preserved, NOT overwritten)
+
+Reason:
+  Persistent static targets do not provide sustained input under the frozen
+  appearance-change encoder. `appearance_change_score` responds to POSITIVE
+  retinal-evidence increments (onset/appearance change); a held, unchanging
+  retinal image does not produce sustained drive. This was falsified in the 6B1
+  closed loop (held static target -> te=0.956 frame 1, te=0.000 frames 2-4).
+
+Frozen model parameters changed:
+  NONE.  (vision_encoder_v1, steering_decoder_v2, behavior_runtime_v1.1,
+         motor_calibration all unchanged; config/vision_encoder_v1.json only
+         gained a provenance note `semantic_correction_6b1`, numerical_change=NONE.)
+
+Stage:
+  6B1 is integration/development, NOT the 6C hold-out. Correcting WHAT the test
+  measures, after the first smoke and BEFORE any formal A-E data, is allowed.
+  It is written down here before the formal A-E run.
+
+A/B interpretation (AMENDED):
+  A / B are SHORT TARGET-ONSET CORRECTIVE-RESPONSE assays, not continuous tracking.
+  Observe ~the first 0.5-1 s after target onset:
+    target left  -> first meaningful turn command / yaw correction is LEFT
+    target right -> first meaningful correction is RIGHT
+    early retinal error decreases
+    no spillover, no rapid-loom contamination, no false escape, no fall / NaN
+  A/B do NOT require a static target to sustain steering for seconds.
+
+C/D interpretation (unchanged in intent, CONFIRMED as the core closed-loop tracking):
+  C/D (moving target, large-radius lateral arc at ~constant range; pre-set world
+  trajectory; runtime still fully retina-driven) are the ONLY scenarios that test
+  continuous closed-loop target tracking. SUSTAINED_OSCILLATION is judged ONLY here,
+  and only when input is nominal AND sustained target evidence exists.
+
+E interpretation (AMENDED):
+  E = ACTIVE MOVING target (reuse the C/D arc) that then disappears.
+  active steering -> target removed -> retinal evidence disappears -> turn command decays.
+  (Do NOT use "static onset -> wait -> disappearance"; a static target's drive has
+   already decayed, so there is little command left to test.)
+
+Scenario placement:
+  P1/P2 complete. Use the locked A/B placement (d=0.75 mm, bearing 30 deg,
+  config/scenarios/step6b1_targets.json). Use the built C/D arc trajectory.
+  Do ONE frozen-encoder preflight on the C/D arc (main tracking segment inside the
+  nominal corridor, no high-evidence spillover, no rapid-loam) then LOCK it.
+  No further placement optimization; no adjustment from behaviour results.
+
+Formal PASS structure (boolean AND, no composite score):
+  A_ONSET_LEFT_PASS
+  B_ONSET_RIGHT_PASS
+  C_L2R_TRACK_PASS
+  D_R2L_TRACK_PASS
+  E_DISAPPEAR_DECAY_PASS
+  NO_FALSE_ESCAPE
+  NO_FALL
+  NO_NAN
+  NO_SUSTAINED_OSCILLATION
+  STEP6B1_PASS = A AND B AND C AND D AND E AND safety gates.
+
+Note: the earlier static-smoke +/-1 leftness flip is NOT a 200 ms steering-loop
+oscillation (the appearance-change gate was toggling the input itself). Real
+oscillation must appear under valid/nominal retinal input with sustained evidence (C/D).
+
+3000-3004 remain untouched (reserved for 6C).

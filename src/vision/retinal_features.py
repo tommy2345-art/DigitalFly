@@ -11,10 +11,20 @@ Per eye, from the raw ommatidia luminance we compute:
     local_eccentricity    = (dark-blob column centroid) - fovea_col_eye
     appearance_change_score = temporal increase of dark evidence
 
-SEMANTICS (6A1b): `appearance_change_score` is an APPEARANCE/ONSET-change gate —
-it responds to a dark object appearing/changing, and saturates at 1 for a static
-target. It is NOT a generic motion/optic-flow estimator; sustained-motion /
-looming sensitivity belongs to the separate LC4/LPLC2 encoder (Step 6A2).
+SEMANTICS (corrected during Step 6B1 integration; NUMERICAL IMPLEMENTATION UNCHANGED):
+`appearance_change_score` responds to POSITIVE retinal-evidence increments
+(onset / appearance change). A newly appearing static target produces an onset
+response; a persistently UNCHANGED retinal image does NOT produce sustained
+drive (the value decays to 0 once the increment stops). It is NOT a
+"target-is-visible" or sustained-presence signal, and NOT a generic
+motion/optic-flow estimator; sustained-motion / looming sensitivity belongs to
+the separate LC4/LPLC2 encoder (Step 6A2).
+
+    Prior (superseded) wording (6A1b): "saturates at 1 for a static target".
+    This was empirically falsified in the 6B1 closed loop: a held static target
+    fires for a single frame, then goes silent. The old wording described only
+    the FIRST frame after onset. Kept here for provenance; the code value is
+    identical (clip(ev - prev_evidence - motion_floor, 0)) and was never changed.
 
 Position (local_eccentricity) is used ONLY to DISTRIBUTE salience into L/R
 channels. It never multiplies into the salience magnitude, so a small target at
@@ -34,10 +44,13 @@ class EyeFeatures:
     object_area: int                   # # ommatidia with dark evidence > thresh
     local_eccentricity: float          # centroid col - fovea col (px, signed)
     appearance_change_score: float     # [0,1] from temporal dark-evidence increase
-    # SEMANTICS (6A1b): this is an APPEARANCE/ONSET-change quantity, not a true
-    # motion estimator. It saturates at 1 for a static target, because the first
-    # frame in which the target appears is itself a large one-shot increase over
-    # the empty-scene baseline. Named accordingly; the value is unchanged.
+    # SEMANTICS (corrected during Step 6B1 integration; value UNCHANGED): this is
+    # a POSITIVE-INTENSITY-INCREMENT (onset/appearance-change) quantity, not a true
+    # motion estimator and not a sustained-presence signal. It reaches ~1 on the
+    # first frame a target appears (large one-shot increase over the empty-scene
+    # baseline) and decays toward 0 once the retinal image stops changing. A
+    # persistently unchanged retinal image therefore does NOT produce sustained
+    # drive. Named accordingly; the numerical value is unchanged.
 
 
 class RetinalFeatureExtractor:
