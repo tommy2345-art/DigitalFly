@@ -1,0 +1,7588 @@
+{
+  "provenance": {
+    "git_head": "b4e0dbe99af74cd5f63ec0edbd3f5d08cedf5f76",
+    "vision_encoder_sha256": "2877dd3af308e13976cb0e5d448a5c0cb9192dd50d98556e468a2a96357631e3",
+    "steering_decoder_v2_sha256": "ccf56fac1798fa8b9548fe8390072a3b4ca0843ca9d9303806807302c990bd21",
+    "motor_calibration_sha256": "87623ce2a7e70132b638fedcd67ba08244c234f821755b8b6c33d85e950adeee",
+    "seed_registry_sha256": "91be01217a2e4b7a3db4f0d74b925acd1f8575bc725fce9b428a93a6873ac362",
+    "seed_registry_version": "seed-registry-v1"
+  },
+  "frozen_config_snapshot": {
+    "env_nominal": [
+      0.7756,
+      1.0475
+    ],
+    "min_abs_leftness": 0.8,
+    "min_signed_margin_quanta": 3.0,
+    "quantum": 0.833,
+    "target_injection_cap": 0.8,
+    "loom": {
+      "A_floor": 2.115,
+      "R0": 0.0,
+      "R_hi": 38.5621,
+      "cap": 0.8
+    }
+  },
+  "holdout_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "loom_baseline_escape_per_seed": {
+    "2000": false,
+    "2001": false,
+    "2002": false,
+    "2003": true,
+    "2004": false
+  },
+  "target": {
+    "nominal": {
+      "nominal-low": {
+        "world_size": 0.07,
+        "az_deg": 20,
+        "classification": "nominal",
+        "total_evidence": 1.0,
+        "leftness": 1.0,
+        "retinal_side": "L",
+        "expected_side": "L",
+        "injection_v_L": 0.8,
+        "injection_v_R": 0.0,
+        "per_seed": [
+          {
+            "seed": 2000,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -5.0,
+            "margin_q": 6.002,
+            "delta_corr": -5.0,
+            "turn_cmd": -0.25,
+            "escape": false
+          },
+          {
+            "seed": 2001,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2002,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -3.3333,
+            "margin_q": 4.002,
+            "delta_corr": -3.3333,
+            "turn_cmd": -0.1666,
+            "escape": false
+          },
+          {
+            "seed": 2003,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2004,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -6.6667,
+            "margin_q": 8.003,
+            "delta_corr": -6.6667,
+            "turn_cmd": -0.25,
+            "escape": false
+          }
+        ],
+        "checks": {
+          "retinal_side_5of5": true,
+          "leftness_ok": true,
+          "envelope_ok": true,
+          "sign_5of5": true,
+          "margin_5of5": true,
+          "injection_ok": true
+        },
+        "cond_pass": true
+      },
+      "nominal-mid": {
+        "world_size": 0.08,
+        "az_deg": 20,
+        "classification": "nominal",
+        "total_evidence": 1.0,
+        "leftness": 1.0,
+        "retinal_side": "L",
+        "expected_side": "L",
+        "injection_v_L": 0.8,
+        "injection_v_R": 0.0,
+        "per_seed": [
+          {
+            "seed": 2000,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -5.0,
+            "margin_q": 6.002,
+            "delta_corr": -5.0,
+            "turn_cmd": -0.25,
+            "escape": false
+          },
+          {
+            "seed": 2001,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2002,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -3.3333,
+            "margin_q": 4.002,
+            "delta_corr": -3.3333,
+            "turn_cmd": -0.1666,
+            "escape": false
+          },
+          {
+            "seed": 2003,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2004,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -6.6667,
+            "margin_q": 8.003,
+            "delta_corr": -6.6667,
+            "turn_cmd": -0.25,
+            "escape": false
+          }
+        ],
+        "checks": {
+          "retinal_side_5of5": true,
+          "leftness_ok": true,
+          "envelope_ok": true,
+          "sign_5of5": true,
+          "margin_5of5": true,
+          "injection_ok": true
+        },
+        "cond_pass": true
+      },
+      "nominal-high": {
+        "world_size": 0.09,
+        "az_deg": 20,
+        "classification": "high_evidence_outside_envelope",
+        "total_evidence": 1.0475,
+        "leftness": 0.9093,
+        "retinal_side": "L",
+        "expected_side": "L",
+        "injection_v_L": 0.8,
+        "injection_v_R": 0.038,
+        "per_seed": [
+          {
+            "seed": 2000,
+            "inj_L": 0.8,
+            "inj_R": 0.038,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2001,
+            "inj_L": 0.8,
+            "inj_R": 0.038,
+            "delta_pop": -5.0,
+            "margin_q": 6.002,
+            "delta_corr": -5.0,
+            "turn_cmd": -0.25,
+            "escape": false
+          },
+          {
+            "seed": 2002,
+            "inj_L": 0.8,
+            "inj_R": 0.038,
+            "delta_pop": -2.5,
+            "margin_q": 3.001,
+            "delta_corr": -2.5,
+            "turn_cmd": -0.1203,
+            "escape": false
+          },
+          {
+            "seed": 2003,
+            "inj_L": 0.8,
+            "inj_R": 0.038,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2004,
+            "inj_L": 0.8,
+            "inj_R": 0.038,
+            "delta_pop": -7.5,
+            "margin_q": 9.004,
+            "delta_corr": -7.5,
+            "turn_cmd": -0.25,
+            "escape": false
+          }
+        ],
+        "checks": {
+          "retinal_side_5of5": true,
+          "leftness_ok": true,
+          "envelope_ok": false,
+          "sign_5of5": true,
+          "margin_5of5": true,
+          "injection_ok": true
+        },
+        "cond_pass": false
+      },
+      "core-+20": {
+        "world_size": 0.08,
+        "az_deg": 20,
+        "classification": "nominal",
+        "total_evidence": 1.0,
+        "leftness": 1.0,
+        "retinal_side": "L",
+        "expected_side": "L",
+        "injection_v_L": 0.8,
+        "injection_v_R": 0.0,
+        "per_seed": [
+          {
+            "seed": 2000,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -5.0,
+            "margin_q": 6.002,
+            "delta_corr": -5.0,
+            "turn_cmd": -0.25,
+            "escape": false
+          },
+          {
+            "seed": 2001,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2002,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -3.3333,
+            "margin_q": 4.002,
+            "delta_corr": -3.3333,
+            "turn_cmd": -0.1666,
+            "escape": false
+          },
+          {
+            "seed": 2003,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2004,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -6.6667,
+            "margin_q": 8.003,
+            "delta_corr": -6.6667,
+            "turn_cmd": -0.25,
+            "escape": false
+          }
+        ],
+        "checks": {
+          "retinal_side_5of5": true,
+          "leftness_ok": true,
+          "envelope_ok": true,
+          "sign_5of5": true,
+          "margin_5of5": true,
+          "injection_ok": true
+        },
+        "cond_pass": true
+      },
+      "core--20": {
+        "world_size": 0.08,
+        "az_deg": -20,
+        "classification": "nominal",
+        "total_evidence": 1.0,
+        "leftness": -1.0,
+        "retinal_side": "R",
+        "expected_side": "R",
+        "injection_v_L": 0.0,
+        "injection_v_R": 0.8,
+        "per_seed": [
+          {
+            "seed": 2000,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 4.1667,
+            "margin_q": 5.002,
+            "delta_corr": 4.1667,
+            "turn_cmd": 0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2001,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 4.1667,
+            "margin_q": 5.002,
+            "delta_corr": 4.1667,
+            "turn_cmd": 0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2002,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 5.8333,
+            "margin_q": 7.003,
+            "delta_corr": 5.8333,
+            "turn_cmd": 0.25,
+            "escape": false
+          },
+          {
+            "seed": 2003,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 5.8333,
+            "margin_q": 7.003,
+            "delta_corr": 5.8333,
+            "turn_cmd": 0.25,
+            "escape": false
+          },
+          {
+            "seed": 2004,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 3.3333,
+            "margin_q": 4.002,
+            "delta_corr": 3.3333,
+            "turn_cmd": 0.1666,
+            "escape": false
+          }
+        ],
+        "checks": {
+          "retinal_side_5of5": true,
+          "leftness_ok": true,
+          "envelope_ok": true,
+          "sign_5of5": true,
+          "margin_5of5": true,
+          "injection_ok": true
+        },
+        "cond_pass": true
+      },
+      "core-+40": {
+        "world_size": 0.08,
+        "az_deg": 40,
+        "classification": "nominal",
+        "total_evidence": 1.0,
+        "leftness": 1.0,
+        "retinal_side": "L",
+        "expected_side": "L",
+        "injection_v_L": 0.8,
+        "injection_v_R": 0.0,
+        "per_seed": [
+          {
+            "seed": 2000,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -5.0,
+            "margin_q": 6.002,
+            "delta_corr": -5.0,
+            "turn_cmd": -0.25,
+            "escape": false
+          },
+          {
+            "seed": 2001,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2002,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -3.3333,
+            "margin_q": 4.002,
+            "delta_corr": -3.3333,
+            "turn_cmd": -0.1666,
+            "escape": false
+          },
+          {
+            "seed": 2003,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -4.1667,
+            "margin_q": 5.002,
+            "delta_corr": -4.1667,
+            "turn_cmd": -0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2004,
+            "inj_L": 0.8,
+            "inj_R": 0.0,
+            "delta_pop": -6.6667,
+            "margin_q": 8.003,
+            "delta_corr": -6.6667,
+            "turn_cmd": -0.25,
+            "escape": false
+          }
+        ],
+        "checks": {
+          "retinal_side_5of5": true,
+          "leftness_ok": true,
+          "envelope_ok": true,
+          "sign_5of5": true,
+          "margin_5of5": true,
+          "injection_ok": true
+        },
+        "cond_pass": true
+      },
+      "core--40": {
+        "world_size": 0.08,
+        "az_deg": -40,
+        "classification": "nominal",
+        "total_evidence": 1.0,
+        "leftness": -1.0,
+        "retinal_side": "R",
+        "expected_side": "R",
+        "injection_v_L": 0.0,
+        "injection_v_R": 0.8,
+        "per_seed": [
+          {
+            "seed": 2000,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 4.1667,
+            "margin_q": 5.002,
+            "delta_corr": 4.1667,
+            "turn_cmd": 0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2001,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 4.1667,
+            "margin_q": 5.002,
+            "delta_corr": 4.1667,
+            "turn_cmd": 0.2128,
+            "escape": false
+          },
+          {
+            "seed": 2002,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 5.8333,
+            "margin_q": 7.003,
+            "delta_corr": 5.8333,
+            "turn_cmd": 0.25,
+            "escape": false
+          },
+          {
+            "seed": 2003,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 5.8333,
+            "margin_q": 7.003,
+            "delta_corr": 5.8333,
+            "turn_cmd": 0.25,
+            "escape": false
+          },
+          {
+            "seed": 2004,
+            "inj_L": 0.0,
+            "inj_R": 0.8,
+            "delta_pop": 3.3333,
+            "margin_q": 4.002,
+            "delta_corr": 3.3333,
+            "turn_cmd": 0.1666,
+            "escape": false
+          }
+        ],
+        "checks": {
+          "retinal_side_5of5": true,
+          "leftness_ok": true,
+          "envelope_ok": true,
+          "sign_5of5": true,
+          "margin_5of5": true,
+          "injection_ok": true
+        },
+        "cond_pass": true
+      }
+    },
+    "boundary": {
+      "near-low-evidence": {
+        "world_size": 0.05,
+        "az_deg": 20,
+        "classification": "low_evidence_outside_envelope",
+        "total_evidence": 0.584,
+        "leftness": 1.0,
+        "correctly_outside": true
+      },
+      "near-spillover": {
+        "world_size": 0.11,
+        "az_deg": 20,
+        "classification": "high_evidence_outside_envelope",
+        "total_evidence": 1.5818,
+        "leftness": 0.2644,
+        "correctly_outside": true
+      }
+    },
+    "center": {
+      "center-balanced": {
+        "world_size": 0.08,
+        "az_deg": 0,
+        "total_evidence": 2.0,
+        "leftness": 0.0,
+        "turns": [
+          -0.0278,
+          0.0,
+          0.1666,
+          0.0278,
+          -0.0278
+        ],
+        "mean_turn": 0.0278,
+        "stable_onesided": false,
+        "no_stable_onesided": true
+      }
+    }
+  },
+  "looming": {
+    "LC4": {
+      "static": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "receding": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "slow_approach": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "rapid_loom": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": true
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "abrupt_appear": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "LPLC2": {
+      "static": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "receding": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "slow_approach": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "rapid_loom": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": true
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "abrupt_appear": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "COMBINED": {
+      "static": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              14,
+              14,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              15,
+              15,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "receding": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              25,
+              14,
+              9,
+              5,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              24,
+              15,
+              10,
+              6,
+              4,
+              4
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.0,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "slow_approach": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              9,
+              9,
+              10,
+              12,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.2075,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1153,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.2075,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.1729,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              10,
+              10,
+              11,
+              12,
+              13,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.1596,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.1037,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0943,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0864,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.1596,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      },
+      "rapid_loom": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": true
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              4,
+              5,
+              8,
+              14,
+              18,
+              32
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.2593,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.6224,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.778,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.2964,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.8,
+                "escape": true
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              4,
+              6,
+              8,
+              12,
+              17,
+              30
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.7932,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.3458,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.5186,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.4322,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.7932,
+                "escape": true
+              }
+            ]
+          }
+        ]
+      },
+      "abrupt_appear": {
+        "L": [
+          {
+            "seed": 2000,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": true
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": true
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              0,
+              0,
+              14,
+              14,
+              14,
+              14
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ],
+        "R": [
+          {
+            "seed": 2000,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2001,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2002,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2003,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": 2,
+            "escape_any": true,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": true
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          },
+          {
+            "seed": 2004,
+            "areas": [
+              0,
+              0,
+              15,
+              15,
+              15,
+              15
+            ],
+            "trigger_tick": null,
+            "escape_any": false,
+            "inj_max": 0.8,
+            "trace": [
+              {
+                "tick": 0,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 1,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 2,
+                "inj_v": 0.8,
+                "escape": false
+              },
+              {
+                "tick": 3,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 4,
+                "inj_v": 0.0,
+                "escape": false
+              },
+              {
+                "tick": 5,
+                "inj_v": 0.0,
+                "escape": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "verdicts": {
+    "TARGET_NOMINAL_PASS": false,
+    "TARGET_ENVELOPE_CLASSIFICATION_PASS": true,
+    "LOOMING_PASS": true,
+    "OVERALL_PASS": false
+  }
+}
