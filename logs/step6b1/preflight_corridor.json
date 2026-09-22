@@ -1,0 +1,2368 @@
+{
+  "protocol": {
+    "size": 0.08,
+    "rgb": [
+      0,
+      0,
+      0
+    ],
+    "distances": [
+      0.6,
+      0.7,
+      0.75,
+      0.8,
+      0.9
+    ],
+    "bearings": [
+      20,
+      25,
+      30
+    ],
+    "slow_loom_max": 0.3,
+    "envelope": [
+      0.7756405795613924,
+      1.047517788492971
+    ],
+    "min_abs_leftness": 0.8
+  },
+  "results": [
+    {
+      "distance": 0.6,
+      "bearing_deg": 20,
+      "side": "L",
+      "target_pos": [
+        1.378588,
+        0.205178,
+        1.040114
+      ],
+      "te0": 0.0,
+      "lf0": 0.0,
+      "area0": [
+        0.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 20,
+          "te": 0.0,
+          "lf": 0.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 0.1019,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 2.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 10.0,
+          "te": 0.867,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 16.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 18.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 20.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.6,
+      "bearing_deg": 20,
+      "side": "R",
+      "target_pos": [
+        1.378588,
+        -0.205246,
+        1.040114
+      ],
+      "te0": 0.0,
+      "lf0": 0.0,
+      "area0": [
+        0.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -20,
+          "te": 0.0,
+          "lf": 0.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 0.3838,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 5.0
+        },
+        {
+          "rel_bearing": -10.0,
+          "te": 0.9611,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 9.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 16.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 19.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 19.0
+        }
+      ]
+    },
+    {
+      "distance": 0.6,
+      "bearing_deg": 25,
+      "side": "L",
+      "target_pos": [
+        1.358557,
+        0.253537,
+        1.040114
+      ],
+      "te0": 0.101873,
+      "lf0": 1.0,
+      "area0": [
+        2.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 25,
+          "te": 0.1019,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 2.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 18.75,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 12.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 18.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 20.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 21.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 22.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.6,
+      "bearing_deg": 25,
+      "side": "R",
+      "target_pos": [
+        1.358557,
+        -0.253605,
+        1.040114
+      ],
+      "te0": 0.383762,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        5.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -25,
+          "te": 0.3838,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 5.0
+        },
+        {
+          "rel_bearing": -18.75,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -12.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 17.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 20.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 20.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 22.0
+        }
+      ]
+    },
+    {
+      "distance": 0.6,
+      "bearing_deg": 30,
+      "side": "L",
+      "target_pos": [
+        1.334387,
+        0.299966,
+        1.040114
+      ],
+      "te0": 0.867005,
+      "lf0": 1.0,
+      "area0": [
+        9.0,
+        0.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": 0.3361,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 30,
+          "te": 0.867,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 22.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 18.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 20.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 21.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 21.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 26.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.6,
+      "bearing_deg": 30,
+      "side": "R",
+      "target_pos": [
+        1.334387,
+        -0.300034,
+        1.040114
+      ],
+      "te0": 0.961132,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        9.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": 0.3177,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -30,
+          "te": 0.9611,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 9.0
+        },
+        {
+          "rel_bearing": -22.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 17.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 19.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 20.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 22.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 24.0
+        }
+      ]
+    },
+    {
+      "distance": 0.7,
+      "bearing_deg": 20,
+      "side": "L",
+      "target_pos": [
+        1.472557,
+        0.23938,
+        1.040114
+      ],
+      "te0": 0.07988,
+      "lf0": 1.0,
+      "area0": [
+        2.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 20,
+          "te": 0.0799,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 2.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 0.7003,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 10.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 11.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.7,
+      "bearing_deg": 20,
+      "side": "R",
+      "target_pos": [
+        1.472557,
+        -0.239448,
+        1.040114
+      ],
+      "te0": 0.201643,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        3.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -20,
+          "te": 0.2016,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 3.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 0.7749,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 9.0
+        },
+        {
+          "rel_bearing": -10.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 13.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        }
+      ]
+    },
+    {
+      "distance": 0.7,
+      "bearing_deg": 25,
+      "side": "L",
+      "target_pos": [
+        1.449187,
+        0.295799,
+        1.040114
+      ],
+      "te0": 0.700259,
+      "lf0": 1.0,
+      "area0": [
+        9.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.4322,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 25,
+          "te": 0.7003,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 18.75,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 12.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 11.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 11.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.7,
+      "bearing_deg": 25,
+      "side": "R",
+      "target_pos": [
+        1.449187,
+        -0.295867,
+        1.040114
+      ],
+      "te0": 0.774922,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        9.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.5763,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -25,
+          "te": 0.7749,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 9.0
+        },
+        {
+          "rel_bearing": -18.75,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 13.0
+        },
+        {
+          "rel_bearing": -12.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 12.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 13.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        }
+      ]
+    },
+    {
+      "distance": 0.7,
+      "bearing_deg": 30,
+      "side": "L",
+      "target_pos": [
+        1.42099,
+        0.349966,
+        1.040114
+      ],
+      "te0": 1.0,
+      "lf0": 1.0,
+      "area0": [
+        9.0,
+        0.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.2881,
+      "loom_ok": true,
+      "margin": 0.1748,
+      "passed": true,
+      "corridor": [
+        {
+          "rel_bearing": 30,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 22.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 11.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 13.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.7,
+      "bearing_deg": 30,
+      "side": "R",
+      "target_pos": [
+        1.42099,
+        -0.350034,
+        1.040114
+      ],
+      "te0": 1.0,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        11.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.389,
+      "loom_ok": false,
+      "margin": 0.1748,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -30,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -22.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 13.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 13.0
+        }
+      ]
+    },
+    {
+      "distance": 0.75,
+      "bearing_deg": 20,
+      "side": "L",
+      "target_pos": [
+        1.519541,
+        0.256481,
+        1.040114
+      ],
+      "te0": 0.251571,
+      "lf0": 1.0,
+      "area0": [
+        3.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 20,
+          "te": 0.2516,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 3.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 0.7956,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 10.0,
+          "te": 0.9546,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 0.9371,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.9202,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 0.9103,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.75,
+      "bearing_deg": 20,
+      "side": "R",
+      "target_pos": [
+        1.519541,
+        -0.256549,
+        1.040114
+      ],
+      "te0": 0.442062,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        4.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -20,
+          "te": 0.4421,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 4.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 0.8501,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -10.0,
+          "te": 0.9515,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 0.9343,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.9195,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 9.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 0.9082,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        }
+      ]
+    },
+    {
+      "distance": 0.75,
+      "bearing_deg": 25,
+      "side": "L",
+      "target_pos": [
+        1.494503,
+        0.31693,
+        1.040114
+      ],
+      "te0": 0.795629,
+      "lf0": 1.0,
+      "area0": [
+        8.0,
+        0.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.4862,
+      "loom_ok": false,
+      "margin": 0.0735,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 25,
+          "te": 0.7956,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 18.75,
+          "te": 0.9472,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 11.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 12.5,
+          "te": 0.9197,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 11.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 0.9171,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.9225,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 0.9304,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 9.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.75,
+      "bearing_deg": 25,
+      "side": "R",
+      "target_pos": [
+        1.494503,
+        -0.316998,
+        1.040114
+      ],
+      "te0": 0.850144,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        8.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.3242,
+      "loom_ok": false,
+      "margin": 0.274,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -25,
+          "te": 0.8501,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -18.75,
+          "te": 0.9452,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -12.5,
+          "te": 0.917,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 0.9101,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.9189,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 0.9314,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        }
+      ]
+    },
+    {
+      "distance": 0.75,
+      "bearing_deg": 30,
+      "side": "L",
+      "target_pos": [
+        1.464291,
+        0.374966,
+        1.040114
+      ],
+      "te0": 0.954645,
+      "lf0": 1.0,
+      "area0": [
+        12.0,
+        0.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.0,
+      "loom_ok": true,
+      "margin": 0.3416,
+      "passed": true,
+      "corridor": [
+        {
+          "rel_bearing": 30,
+          "te": 0.9546,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 22.5,
+          "te": 0.9197,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 11.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 0.9103,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 0.9149,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.9387,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.75,
+      "bearing_deg": 30,
+      "side": "R",
+      "target_pos": [
+        1.464291,
+        -0.375034,
+        1.040114
+      ],
+      "te0": 0.951454,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        11.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.0,
+      "loom_ok": true,
+      "margin": 0.3533,
+      "passed": true,
+      "corridor": [
+        {
+          "rel_bearing": -30,
+          "te": 0.9515,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -22.5,
+          "te": 0.917,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 0.9082,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 0.9166,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.9457,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        }
+      ]
+    },
+    {
+      "distance": 0.8,
+      "bearing_deg": 20,
+      "side": "L",
+      "target_pos": [
+        1.566526,
+        0.273582,
+        1.040114
+      ],
+      "te0": 0.485828,
+      "lf0": 1.0,
+      "area0": [
+        4.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 1.0,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 20,
+          "te": 0.4858,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 4.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 0.8028,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 10.0,
+          "te": 0.7942,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 0.7646,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.7578,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 0.7537,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 9.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.8,
+      "bearing_deg": 20,
+      "side": "R",
+      "target_pos": [
+        1.566526,
+        -0.27365,
+        1.040114
+      ],
+      "te0": 0.545225,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        6.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.4322,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -20,
+          "te": 0.5452,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 0.8235,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -10.0,
+          "te": 0.7923,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 0.7655,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 7.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.7541,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 0.7464,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 8.0
+        }
+      ]
+    },
+    {
+      "distance": 0.8,
+      "bearing_deg": 25,
+      "side": "L",
+      "target_pos": [
+        1.539818,
+        0.338061,
+        1.040114
+      ],
+      "te0": 0.802815,
+      "lf0": 1.0,
+      "area0": [
+        8.0,
+        0.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.3242,
+      "loom_ok": false,
+      "margin": 0.1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 25,
+          "te": 0.8028,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 18.75,
+          "te": 0.7867,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 12.5,
+          "te": 0.7658,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 0.7458,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.7514,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 0.7489,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 10.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.8,
+      "bearing_deg": 25,
+      "side": "R",
+      "target_pos": [
+        1.539818,
+        -0.338129,
+        1.040114
+      ],
+      "te0": 0.823548,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        8.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.1852,
+      "loom_ok": true,
+      "margin": 0.1762,
+      "passed": true,
+      "corridor": [
+        {
+          "rel_bearing": -25,
+          "te": 0.8235,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -18.75,
+          "te": 0.7875,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -12.5,
+          "te": 0.7687,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 0.7415,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.7465,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 7.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 0.7545,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 8.0
+        }
+      ]
+    },
+    {
+      "distance": 0.8,
+      "bearing_deg": 30,
+      "side": "L",
+      "target_pos": [
+        1.507592,
+        0.399966,
+        1.040114
+      ],
+      "te0": 0.794179,
+      "lf0": 1.0,
+      "area0": [
+        9.0,
+        0.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.0,
+      "loom_ok": true,
+      "margin": 0.0682,
+      "passed": true,
+      "corridor": [
+        {
+          "rel_bearing": 30,
+          "te": 0.7942,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 22.5,
+          "te": 0.7658,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 0.7537,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 9.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 0.7431,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.7541,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 8.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 0.8166,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 8.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.8,
+      "bearing_deg": 30,
+      "side": "R",
+      "target_pos": [
+        1.507592,
+        -0.400034,
+        1.040114
+      ],
+      "te0": 0.792257,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        8.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.1621,
+      "loom_ok": true,
+      "margin": 0.0611,
+      "passed": true,
+      "corridor": [
+        {
+          "rel_bearing": -30,
+          "te": 0.7923,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -22.5,
+          "te": 0.7687,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 0.7464,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 8.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 0.7443,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 9.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.7508,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 9.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 0.8055,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 9.0
+        }
+      ]
+    },
+    {
+      "distance": 0.9,
+      "bearing_deg": 20,
+      "side": "L",
+      "target_pos": [
+        1.660495,
+        0.307784,
+        1.040114
+      ],
+      "te0": 0.581482,
+      "lf0": 1.0,
+      "area0": [
+        7.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.2593,
+      "loom_ok": true,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 20,
+          "te": 0.5815,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 7.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 0.605,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 5.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 10.0,
+          "te": 0.568,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 6.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 0.5514,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 5.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.5457,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 6.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 0.535,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 5.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.9,
+      "bearing_deg": 20,
+      "side": "R",
+      "target_pos": [
+        1.660495,
+        -0.307852,
+        1.040114
+      ],
+      "te0": 0.608036,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        7.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.0,
+      "loom_ok": true,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -20,
+          "te": 0.608,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 7.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 0.6034,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -10.0,
+          "te": 0.5703,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -5.0,
+          "te": 0.5506,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.5385,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": 5.0,
+          "te": 0.5341,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        }
+      ]
+    },
+    {
+      "distance": 0.9,
+      "bearing_deg": 25,
+      "side": "L",
+      "target_pos": [
+        1.630449,
+        0.380322,
+        1.040114
+      ],
+      "te0": 0.60499,
+      "lf0": 1.0,
+      "area0": [
+        5.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.2593,
+      "loom_ok": true,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 25,
+          "te": 0.605,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 5.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 18.75,
+          "te": 0.5728,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 6.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 12.5,
+          "te": 0.5368,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 5.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 0.5292,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 6.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.5067,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 6.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 0.5116,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 6.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.9,
+      "bearing_deg": 25,
+      "side": "R",
+      "target_pos": [
+        1.630449,
+        -0.38039,
+        1.040114
+      ],
+      "te0": 0.6034,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        6.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.778,
+      "loom_ok": false,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -25,
+          "te": 0.6034,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -18.75,
+          "te": 0.5725,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -12.5,
+          "te": 0.5396,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -6.25,
+          "te": 0.5287,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 5.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.5121,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 5.0
+        },
+        {
+          "rel_bearing": 6.25,
+          "te": 0.513,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 8.0
+        }
+      ]
+    },
+    {
+      "distance": 0.9,
+      "bearing_deg": 30,
+      "side": "L",
+      "target_pos": [
+        1.594195,
+        0.449966,
+        1.040114
+      ],
+      "te0": 0.568021,
+      "lf0": 1.0,
+      "area0": [
+        6.0,
+        0.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.0,
+      "loom_ok": true,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": 30,
+          "te": 0.568,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 6.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 22.5,
+          "te": 0.5368,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 5.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 0.535,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 5.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 0.5165,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 5.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.5295,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 4.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 0.55,
+          "lf": 1.0,
+          "env": "low",
+          "areaL": 4.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    {
+      "distance": 0.9,
+      "bearing_deg": 30,
+      "side": "R",
+      "target_pos": [
+        1.594195,
+        -0.450034,
+        1.040114
+      ],
+      "te0": 0.570338,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        6.0
+      ],
+      "initial_nominal": false,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.0,
+      "loom_ok": true,
+      "margin": -1,
+      "passed": false,
+      "corridor": [
+        {
+          "rel_bearing": -30,
+          "te": 0.5703,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -22.5,
+          "te": 0.5396,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 0.5341,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 6.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 0.5226,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 5.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.5254,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 5.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 0.5578,
+          "lf": -1.0,
+          "env": "low",
+          "areaL": 0.0,
+          "areaR": 5.0
+        }
+      ]
+    }
+  ],
+  "best_per_side": {
+    "L": {
+      "distance": 0.75,
+      "bearing_deg": 30,
+      "side": "L",
+      "target_pos": [
+        1.464291,
+        0.374966,
+        1.040114
+      ],
+      "te0": 0.954645,
+      "lf0": 1.0,
+      "area0": [
+        12.0,
+        0.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.0,
+      "loom_ok": true,
+      "margin": 0.3416,
+      "passed": true,
+      "corridor": [
+        {
+          "rel_bearing": 30,
+          "te": 0.9546,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 12.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 22.5,
+          "te": 0.9197,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 11.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 15.0,
+          "te": 0.9103,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 0.9149,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": 0.0,
+          "te": 0.9387,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 1.0,
+          "lf": 1.0,
+          "env": "nominal",
+          "areaL": 10.0,
+          "areaR": 0.0
+        }
+      ]
+    },
+    "R": {
+      "distance": 0.75,
+      "bearing_deg": 30,
+      "side": "R",
+      "target_pos": [
+        1.464291,
+        -0.375034,
+        1.040114
+      ],
+      "te0": 0.951454,
+      "lf0": -1.0,
+      "area0": [
+        0.0,
+        11.0
+      ],
+      "initial_nominal": true,
+      "spillover_seen": false,
+      "direct_nominal_flip": false,
+      "loom_max": 0.0,
+      "loom_ok": true,
+      "margin": 0.3533,
+      "passed": true,
+      "corridor": [
+        {
+          "rel_bearing": -30,
+          "te": 0.9515,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -22.5,
+          "te": 0.917,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -15.0,
+          "te": 0.9082,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 11.0
+        },
+        {
+          "rel_bearing": -7.5,
+          "te": 0.9166,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": -0.0,
+          "te": 0.9457,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        },
+        {
+          "rel_bearing": 7.5,
+          "te": 1.0,
+          "lf": -1.0,
+          "env": "nominal",
+          "areaL": 0.0,
+          "areaR": 10.0
+        }
+      ]
+    }
+  }
+}

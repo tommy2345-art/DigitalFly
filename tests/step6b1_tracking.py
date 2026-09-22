@@ -11,7 +11,7 @@ NO MaleCNS reset at any boundary. Frozen components only.
 World position = ground-truth/eval ONLY; never read by the control chain.
 """
 from __future__ import annotations
-import sys, json, time, subprocess, hashlib
+import sys, json, time, subprocess, hashlib, math
 from pathlib import Path
 import numpy as np
 
@@ -42,7 +42,9 @@ OUT = ROOT / "logs" / "step6b1"; OUT.mkdir(parents=True, exist_ok=True)
 VEC = json.loads((ROOT / "config" / "vision_encoder_v1.json").read_text(encoding="utf-8"))
 assert VEC["status"] == "final_frozen" and VEC["final_frozen"] is True
 RT_CFG = load_runtime_config(); assert RT_CFG["final_frozen"] is True
-SC = json.loads((ROOT / "config" / "scenarios_6b1.json").read_text(encoding="utf-8"))
+SC = json.loads((ROOT / "config" / "scenarios" / "step6b1_targets.json").read_text(encoding="utf-8"))
+assert SC["scenario_status"] == "locked_for_step6b1"
+DUR = SC["trial_duration_s"]
 POP = json.loads((ROOT / "config" / "steering_population_v2.json").read_text(encoding="utf-8"))
 DEC = json.loads((ROOT / "config" / "steering_decoder_v2.json").read_text(encoding="utf-8").replace("\r", ""))
 CAL = config.load_motor_calibration()
@@ -65,11 +67,12 @@ P_L = np.array(SC["placements"]["left_target"]["pos"], dtype=np.float64)
 P_R = np.array(SC["placements"]["right_target"]["pos"], dtype=np.float64)
 EYE_MID = np.array(SC["environment"]["eye_mid_after_settle"], dtype=np.float64)
 
-# timing budget (per scenario)
-SETTLE_S = 5.0
-BASELINE_S = 1.0                # target absent, calibrate steering baseline
-ACTIVE_PRE_S = 1.0              # target absent, ACTIVE baseline
-SCEN_S = 8.0                    # target present / moving
+# timing budget (per scenario) - from locked config
+SETTLE_S = float(DUR["settle"])
+BASELINE_S = float(DUR["baseline_calibration"])
+ACTIVE_PRE_S = float(DUR["active_pre_target"])
+SCEN_STATIC_S = float(DUR["static_evaluation"])
+SCEN_MOVE_S = float(DUR["moving_evaluation"])
 
 PROV = {
     "git": subprocess.run(["git","rev-parse","--short","HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
@@ -208,7 +211,10 @@ def run_trial(scenario, seed):
 
     # ---- 3. ACTIVE baseline (target absent) ----
     onset_tick = None; disappear_tick = None
-    # trajectory definition in eye_mid frame
+    # trajectory definition in eye_mid frame (pre-defined world path; no fly feedback)
+    ARC_R = 0.75                      # mm; same as locked placement distance -> constant range
+    C_D_ANG0, C_D_ANG1 = 30.0, -30.0  # C: +30 (left) -> -30 (right); D mirror. crosses frontal gap
+    E_VISIBLE_S = 1.2                  # E: visible for 1.2 s of the 2.0 s window, then removed (decay tail)
     def target_pos_at(tt):
         """tt seconds since ACTIVE baseline start. Returns world pos or None (absent)."""
         # ACTIVE_PRE window: absent
@@ -220,20 +226,18 @@ def run_trial(scenario, seed):
         if scenario == "B":
             return P_R
         if scenario in ("C", "D"):
-            # lateral tangential sweep across the front at constant fwd distance
-            fwd_d = 0.50
-            if scenario == "C":
-                lat0, lat1 = +0.30, -0.30
-            else:
-                lat0, lat1 = -0.30, +0.30
-            frac = min(u / SCEN_S, 1.0)
-            lat = lat0 + (lat1 - lat0) * frac
-            return np.array([EYE_MID[0] + fwd_d, EYE_MID[1] + lat, EYE_MID[2]])
+            # large-radius lateral arc at constant range across the frontal field (no radial approach)
+            a0, a1 = (C_D_ANG0, C_D_ANG1) if scenario == "C" else (C_D_ANG1, C_D_ANG0)
+            frac = min(u / SCEN_MOVE_S, 1.0)
+            ang = math.radians(a0 + (a1 - a0) * frac)
+            return np.array([EYE_MID[0] + ARC_R*math.cos(ang),
+                             EYE_MID[1] + ARC_R*math.sin(ang), EYE_MID[2]])
         if scenario == "E":
-            return P_L if u < 3.0 else None    # visible 3s then disappear
+            return P_L if u < E_VISIBLE_S else None    # visible then disappear
         return None
 
-    n_active = int(SCEN_S / BRAIN_DT) + int(ACTIVE_PRE_S / BRAIN_DT)
+    dur_s = SCEN_STATIC_S if scenario in ("A", "B", "E") else SCEN_MOVE_S
+    n_active = int(dur_s / BRAIN_DT) + int(ACTIVE_PRE_S / BRAIN_DT)
     prev_yaw = None
     for k in range(n_active):
         tt = k * BRAIN_DT
@@ -241,7 +245,7 @@ def run_trial(scenario, seed):
         set_target(ABSENT if tp is None else tp)
         if onset_tick is None and tp is not None:
             onset_tick = total_ticks
-        if is_disappear and disappear_tick is None and tt >= ACTIVE_PRE_S + 3.0:
+        if is_disappear and disappear_tick is None and tt >= ACTIVE_PRE_S + E_VISIBLE_S:
             disappear_tick = total_ticks
 
         l = lum(sim)
@@ -347,7 +351,13 @@ def analyze(trace, summary, scenario):
 
 # ============================================================ RUN
 SMOKE = bool(int(__import__("os").environ.get("STEP6B1_SMOKE", "0")))
-_scen = ("A",) if SMOKE else ("A", "B", "C", "D", "E")
+ONLY = __import__("os").environ.get("STEP6B1_ONLY", "")   # e.g. "AB" or "CDE"
+if ONLY:
+    _scen = tuple(ONLY)
+elif SMOKE:
+    _scen = ("A",)
+else:
+    _scen = ("A", "B", "C", "D", "E")
 _seeds = SEEDS[:1] if SMOKE else SEEDS
 print(f"seeds={_seeds} scenarios={_scen} | target r={TARGET_R} | env=[{ENV_MIN:.4f},{ENV_MAX:.4f}]")
 all_trace = {}; all_sum = {}; verdicts = {"A": [], "B": [], "C": [], "D": [], "E": []}
@@ -368,14 +378,16 @@ for scenario in _scen:
               f"xc={res.get('error_zero_crossings')} rev={res.get('turn_sign_reversals')} "
               f"esc={res['false_escape']} fall={res['fall']} nan={res['nan']} ({res['wall_s']}s)")
 
-# ---- aggregate verdicts ----
+# ---- aggregate verdicts (robust to partial runs) ----
+def ran(scen):
+    return len(verdicts.get(scen, [])) > 0
 def allseed(scen, key):
-    return all(r.get(key) for r in verdicts[scen])
+    return ran(scen) and all(r.get(key) for r in verdicts[scen])
 A = allseed("A","corrective_sign_ok") and allseed("A","err_reduced")
 B = allseed("B","corrective_sign_ok") and allseed("B","err_reduced")
 C = allseed("C","corrective_sign_ok") and allseed("C","err_reduced")
 D = allseed("D","corrective_sign_ok") and allseed("D","err_reduced")
-E = all(not r.get("false_escape") for r in verdicts["E"])   # steering decays; no false escape; see trace
+E = ran("E") and all(not r.get("false_escape") for r in verdicts["E"])
 no_false_escape = all(not r.get("false_escape") for scen in verdicts for r in verdicts[scen])
 no_fall = all(not r.get("fall") for scen in verdicts for r in verdicts[scen])
 no_nan = all(not r.get("nan") for scen in verdicts for r in verdicts[scen])
@@ -386,6 +398,7 @@ for scen in ("A","B","C","D"):
             sustained = True
 
 print("\n================ 6B1 VERDICTS ================")
+print(f"  (ran scenarios: {sorted(s for s in verdicts if ran(s))})")
 print(f"  A_LEFT_STATIC_PASS  = {A}")
 print(f"  B_RIGHT_STATIC_PASS = {B}")
 print(f"  C_L2R_TRACK_PASS    = {C}")
@@ -399,14 +412,14 @@ OVERALL = bool(A and B and C and D and E and no_false_escape and no_fall and no_
 print(f"\n  STEP6B1_PASS = {OVERALL}")
 
 (OUT / "step6b1_trace.json").write_text(json.dumps({
-    "provenance": PROV, "seeds": SEEDS, "verdicts": verdicts,
-    "A": A, "B": B, "C": C, "D": D, "E": E,
+    "provenance": PROV, "seeds": SEEDS, "scenarios_run": sorted(s for s in verdicts if ran(s)),
+    "verdicts": verdicts, "A": A, "B": B, "C": C, "D": D, "E": E,
     "no_false_escape": no_false_escape, "no_fall": no_fall, "no_nan": no_nan,
     "sustained_oscillation": sustained, "STEP6B1_PASS": OVERALL}, indent=2), encoding="utf-8")
 (OUT / "step6b1_summary.json").write_text(json.dumps(all_sum, indent=2), encoding="utf-8")
-# per-trial trace CSV (one representative per scenario, seed 1000) + full jsonl
-with (OUT / "step6b1_full_trace.jsonl").open("w", encoding="utf-8") as f:
-    for key, tr in all_trace.items():
-        for r in tr:
-            r2 = dict(r); r2["trial"] = key; f.write(json.dumps(r2) + "\n")
+# full per-tick trace (one file per run, tagged with scenarios/seeds)
+tag = f"{''.join(_scen)}_{len(_seeds)}seeds"
+(OUT / f"step6b1_full_trace_{tag}.jsonl").write_text(
+    "".join(json.dumps({**r, "trial": key}) + "\n" for key, tr in all_trace.items() for r in tr),
+    encoding="utf-8")
 print(f"saved -> {OUT}")

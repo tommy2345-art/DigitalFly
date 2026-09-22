@@ -1,0 +1,69 @@
+{
+  "step": "6b1",
+  "scenario_status": "locked_for_step6b1",
+  "provenance": {
+    "description": "Target placements derived by a PREREGISTERED pose-corridor preflight (scripts/_preflight_6b1_corridor.py). No frozen parameter changed. The experiment is placed inside the validated V1 operating corridor ALONG A CORRECTIVE TRAJECTORY, not just at the initial pose.",
+    "source_commit": "df882c2",
+    "vision_encoder": "config/vision_encoder_v1.json (final_frozen)",
+    "vision_encoder_sha256_16": "a03ff5b6eae46912",
+    "preflight_log": "logs/step6b1/preflight_corridor.json",
+    "corridor_rule": "initial_nominal AND no_spillover_along_corrective_corridor AND no_direct_nominal_sign_flip AND loom<=slow_loom_max",
+    "slow_loom_max": 0.30,
+    "slow_loom_max_provenance": "6A2 slow_approach reference (logs/step6a2/step6a2b1_expansion_transfer.json): max loom_strength ~0.259; rapid_loom reaches ~1.0"
+  },
+  "envelope": {
+    "total_evidence_min": 0.7756405795613924,
+    "total_evidence_max": 1.047517788492971,
+    "min_abs_leftness": 0.8
+  },
+  "environment": {
+    "arena": "flat ground (FlatGroundWorld)",
+    "bodies": "one fly (locomotion body + eye vision, single sim) + one target geom",
+    "target_radius": 0.08,
+    "target_rgb": [0, 0, 0],
+    "eye_mid_after_settle": [0.8148, 0.0, 1.040114],
+    "note": "target placement uses world coordinates for SETUP ONLY; runtime control chain never reads target world position"
+  },
+  "placements": {
+    "left_target": {
+      "pos": [1.464291, 0.374966, 1.040114],
+      "preflight_total_evidence": 0.954645,
+      "preflight_leftness": 1.0,
+      "preflight_loom_max": 0.0,
+      "margin": 0.3416,
+      "distance_mm": 0.75,
+      "bearing_deg": 30,
+      "side": "LEFT"
+    },
+    "right_target": {
+      "pos": [1.464291, -0.375034, 1.040114],
+      "preflight_total_evidence": 0.951454,
+      "preflight_leftness": -1.0,
+      "preflight_loom_max": 0.0,
+      "margin": 0.3533,
+      "distance_mm": 0.75,
+      "bearing_deg": 30,
+      "side": "RIGHT"
+    }
+  },
+  "trial_duration_s": {
+    "settle": 5.0,
+    "baseline_calibration": 1.0,
+    "active_pre_target": 1.0,
+    "static_evaluation": 2.0,
+    "moving_evaluation": 4.0,
+    "note": "6B1 is a STEERING TRACKING assay, not a target-approach assay. Static trials are short so the fly cannot walk onto the target."
+  },
+  "scenarios": {
+    "A": {"name": "static_left", "initial": "left_target", "motion": null},
+    "B": {"name": "static_right", "initial": "right_target", "motion": null},
+    "C": {"name": "move_l2r", "initial": "left_target", "motion": "lateral_tangential_left_to_right",
+          "note": "large-radius lateral arc at roughly constant range; no radial approach; passes through the forward blind gap"},
+    "D": {"name": "move_r2l", "initial": "right_target", "motion": "lateral_tangential_right_to_left",
+          "note": "mirror of C"},
+    "E": {"name": "disappear", "initial": "left_target", "motion": "present_then_removed"}
+  },
+  "seeds": [1000, 1001, 1002],
+  "reserved": {"closed_loop_holdout": [3000, 3001, 3002, 3003, 3004], "note": "untouched; reserved for Step 6C"},
+  "frozen": ["vision_encoder_v1", "steering_decoder_v2", "behavior_runtime_v1.1", "motor_calibration"]
+}
