@@ -23,6 +23,9 @@
     "episode_semantics": "no-target -> capture current retinal background ONCE -> target assay -> no refresh while ACTIVE.",
     "forbidden": "Continuous background compensation (re-capturing the reference to follow the body during ACTIVE) would be a new adaptive vision algorithm and requires a future Vision/Sensory Runtime V2.",
     "frozen_numerics_changed": false,
+    "accounting": "Vision Encoder V1 numerical model FINAL FROZEN; sensory reference lifecycle in 6B = one-shot pre-stimulus initialization; ACTIVE continuous refresh FORBIDDEN.",
+    "not_a_new_vision_version": "No Vision Encoder V1.1 is created: the numerical model is unchanged. This is 6B orchestration/runtime semantics only.",
+    "step6a3_scope_note": "Step 6A3 validated the numerical model under its own reference lifecycle; it did NOT validate this new one-shot pre-stimulus lifecycle. 6C must use the one-shot semantic exactly and must not claim 6A3 validated it.",
     "reuse_in_step6c": "the same one-shot pre-stimulus reference semantic MUST be used by Step 6C"
   },
   "envelope": {

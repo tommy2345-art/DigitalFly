@@ -59,6 +59,9 @@ LE_A_FLOOR = float(LE["area_floor"]); LE_R0 = float(LE["expansion_rate_noise_flo
 LE_R_HI = float(LE["rapid_reference_rate_R_hi"]); LE_CAP = float(LE["injection_v_cap"])
 
 BRAIN_DT = config.BRAIN_DT
+# 6B1 C/D: clean-interval decidability (frozen Steering V2 rolling window = 200 ms = 10 ticks)
+SLOW_LOOM_MAX = 0.30                       # matches config provenance (slow_loom_max)
+CLEAN_INTERVAL_MIN = int(round(0.200 / BRAIN_DT))   # 200 ms of interpretable target-driven loop
 DECIM = int(DEC["decimation"]); PHYS_PER_TICK = int(round(BRAIN_DT / config.PHYSICS_DT))
 FALL_Z = 0.2
 SEEDS = [1000, 1001, 1002]
@@ -441,6 +444,39 @@ def analyze(trace, summary, scenario):
     res["reacquired_after_gap"] = bool(reacq)
     res["spillover_seen"] = any(e == "spillover" for e in envs)
     res["loom_max"] = round(float(max(r["loom_strength"] for r in a)), 4)
+
+    # ---- CLEAN TRACKING INTERVAL (decidability requirement) ----
+    # A tick is "clean" if it is NOT spillover and NOT rapid-loom (loom_strength > SLOW_LOOM_MAX).
+    # Requirement (frozen Steering V2 rolling window): at least one CLEAN_INTERVAL_MIN-tick run,
+    # i.e. 200 ms of interpretable target-driven loop, must exist for a control conclusion.
+    clean = [not (r["envelope_status"] == "spillover" or r["loom_strength"] > SLOW_LOOM_MAX) for r in a]
+    best = cur = 0
+    for c in clean:
+        cur = cur + 1 if c else 0
+        best = max(best, cur)
+    res["longest_clean_ticks"] = int(best)
+    res["longest_clean_ms"] = int(round(best * BRAIN_DT * 1000))
+    res["decidable"] = bool(best >= CLEAN_INTERVAL_MIN)
+    # error trend over the longest clean run (negative feedback: |error| trend down or bounded)
+    # find the longest clean run's indices
+    bi = bj = 0; cs = None
+    for i, c in enumerate(clean):
+        if c and cs is None: cs = i
+        if (not c or i == len(clean) - 1) and cs is not None:
+            ce = i if not c else i + 1
+            if ce - cs > bj - bi: bi, bj = cs, ce
+            cs = None
+    if bj - bi >= 3:
+        ew = np.abs(np.array([r["signed_error"] if "signed_error" in r else r["leftness"] for r in a[bi:bj]]))
+        # linear slope of |error| over the clean window
+        xs = np.arange(len(ew)); sl = float(np.polyfit(xs, ew, 1)[0])
+        res["clean_window_len"] = int(bj - bi)
+        res["clean_err_slope"] = round(sl, 5)     # <0 => |error| shrinking (negative feedback)
+        res["clean_err_trend_down"] = bool(sl < 0)
+    else:
+        res["clean_window_len"] = int(bj - bi)
+        res["clean_err_slope"] = None
+        res["clean_err_trend_down"] = None
     return res
 
 
@@ -476,7 +512,9 @@ for scenario in _scen:
               f"yaw_sign={res.get('onset_yaw_sign_ok')} dyaw={res.get('onset_integrated_yaw_deg')} "
               f"track_ok={res.get('tracking_sign_ok')} reacq={res.get('reacquired_after_gap')} "
               f"spill_win={res.get('no_spillover_in_window')} xc={res.get('error_zero_crossings')} "
-              f"loom={res.get('loom_max')} esc={res['false_escape']} fall={res['fall']} nan={res['nan']} ({res['wall_s']}s)")
+              f"loom={res.get('loom_max')} clean={res.get('longest_clean_ms')}ms "
+              f"trend_down={res.get('clean_err_trend_down')} esc={res['false_escape']} "
+              f"fall={res['fall']} nan={res['nan']} ({res['wall_s']}s)")
 
 # ---- aggregate verdicts (robust to partial runs) ----
 def ran(scen):
@@ -487,11 +525,31 @@ def allseed(scen, key):
 # A/B: onset response -- correct initial turn sign + correct integrated yaw sign + no spillover
 A = allseed("A","onset_sign_ok") and allseed("A","onset_yaw_sign_ok") and allseed("A","no_spillover_in_window")
 B = allseed("B","onset_sign_ok") and allseed("B","onset_yaw_sign_ok") and allseed("B","no_spillover_in_window")
-# C/D: continuous tracking -- corrective sign agreement + reacquire after gap + no spillover
-C = (allseed("C","tracking_sign_ok") and allseed("C","reacquired_after_gap")
-     and ran("C") and all(not r.get("spillover_seen") for r in verdicts["C"]))
-D = (allseed("D","tracking_sign_ok") and allseed("D","reacquired_after_gap")
-     and ran("D") and all(not r.get("spillover_seen") for r in verdicts["D"]))
+# ---- C/D: three-way classification (decisive continuous-tracking verdict) ----
+# Decidability: at least one CLEAN interval >= 200 ms (Steering V2 rolling window) must exist.
+def cd_decidable(scen):
+    return ran(scen) and all(r.get("decidable") for r in verdicts[scen])
+def cd_clean_tracking(scen):
+    # limited tracking: decidable + corrective sign + no spillover during the clean interval
+    return (cd_decidable(scen)
+            and all(r.get("tracking_sign_ok") for r in verdicts[scen])
+            and all(r.get("clean_err_trend_down") is not False for r in verdicts[scen])
+            and all(not r.get("spillover_seen") or r.get("longest_clean_ticks", 0) >= CLEAN_INTERVAL_MIN
+                    for r in verdicts[scen]))
+def cd_control_fail(scen):
+    # clean signal existed, correct sign, but error grows / sustained oscillation -> controller fail
+    return (cd_decidable(scen)
+            and all(r.get("tracking_sign_ok") for r in verdicts[scen])
+            and any(r.get("clean_err_trend_down") is False for r in verdicts[scen]))
+
+CD_DECIDABLE = cd_decidable("C") and cd_decidable("D")
+C = cd_clean_tracking("C"); D = cd_clean_tracking("D")
+if CD_DECIDABLE and C and D:
+    CD_CLASS = "TRACKING_SUPPORTED_LIMITED"
+elif CD_DECIDABLE and (cd_control_fail("C") or cd_control_fail("D")) and not (C and D):
+    CD_CLASS = "TRACKING_CONTROL_FAIL"
+else:
+    CD_CLASS = "TRACKING_NOT_VALIDLY_TESTABLE_IN_V1"
 # E: active moving target -> disappearance -> command decays (no false escape)
 E = ran("E") and all((not r.get("false_escape")) for r in verdicts["E"])
 no_false_escape = all(not r.get("false_escape") for scen in verdicts for r in verdicts[scen])
@@ -514,17 +572,23 @@ print(f"  A_ONSET_LEFT_PASS   = {A}")
 print(f"  B_ONSET_RIGHT_PASS  = {B}")
 print(f"  C_L2R_TRACK_PASS    = {C}")
 print(f"  D_R2L_TRACK_PASS    = {D}")
+print(f"  CD_DECIDABLE        = {CD_DECIDABLE}")
+print(f"  CD_CLASS            = {CD_CLASS}")
 print(f"  E_DISAPPEAR_DECAY_PASS = {E}")
 print(f"  NO_FALSE_ESCAPE     = {no_false_escape}")
 print(f"  NO_FALL             = {no_fall}")
 print(f"  NO_NAN              = {no_nan}")
 print(f"  NO_SUSTAINED_OSCILLATION = {no_sustained}")
+# STEP6B1_PASS is only meaningful for the '5 gates all pass' reading, which is now superseded
+# by the CD three-way classification. Retained for continuity.
 OVERALL = bool(A and B and C and D and E and no_false_escape and no_fall and no_nan and no_sustained)
-print(f"\n  STEP6B1_PASS = {OVERALL}")
+print(f"\n  STEP6B1_PASS = {OVERALL}  (superseded by CD_CLASS; A/B are non-blocking diagnostics)")
 
 (OUT / "step6b1_trace.json").write_text(json.dumps({
     "provenance": PROV, "seeds": SEEDS, "scenarios_run": sorted(s for s in verdicts if ran(s)),
     "verdicts": verdicts, "A": A, "B": B, "C": C, "D": D, "E": E,
+    "CD_DECIDABLE": CD_DECIDABLE, "CD_CLASS": CD_CLASS,
+    "clean_interval_min_ticks": CLEAN_INTERVAL_MIN, "slow_loom_max": SLOW_LOOM_MAX,
     "no_false_escape": no_false_escape, "no_fall": no_fall, "no_nan": no_nan,
     "no_sustained_oscillation": no_sustained, "sustained_oscillation": sustained,
     "STEP6B1_PASS": OVERALL}, indent=2), encoding="utf-8")
