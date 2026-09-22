@@ -1,0 +1,3289 @@
+{
+  "protocol": {
+    "frozen": {
+      "A_floor": 2.114999999999995,
+      "R0": 0.0,
+      "R_hi": 38.56209150326797,
+      "injection_cap": 0.8
+    },
+    "n_settle": 25,
+    "n_post": 40,
+    "populations": {
+      "LPLC2_L": 94,
+      "LPLC2_R": 91
+    },
+    "note": "LPLC2-only; calibration seeds 1000-1002; escape decoder unchanged"
+  },
+  "results": {
+    "static": {
+      "L": [
+        {
+          "seed": 1000,
+          "areas": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 4,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        }
+      ],
+      "R": [
+        {
+          "seed": 1000,
+          "areas": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 4,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        }
+      ]
+    },
+    "receding": {
+      "L": [
+        {
+          "seed": 1000,
+          "areas": [
+            25,
+            14,
+            9,
+            5,
+            4,
+            4,
+            4,
+            3
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            25,
+            14,
+            9,
+            5,
+            4,
+            4,
+            4,
+            3
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            25,
+            14,
+            9,
+            5,
+            4,
+            4,
+            4,
+            3
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 4,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        }
+      ],
+      "R": [
+        {
+          "seed": 1000,
+          "areas": [
+            24,
+            15,
+            10,
+            6,
+            4,
+            4,
+            3,
+            3
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            24,
+            15,
+            10,
+            6,
+            4,
+            4,
+            3,
+            3
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            24,
+            15,
+            10,
+            6,
+            4,
+            4,
+            3,
+            3
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 4,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        }
+      ]
+    },
+    "slow_approach": {
+      "L": [
+        {
+          "seed": 1000,
+          "areas": [
+            9,
+            9,
+            10,
+            12,
+            14,
+            14,
+            15,
+            15
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.1441,
+            0.2593,
+            0.2161,
+            0.0,
+            0.0926,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.1441,
+              "inj_v": 0.1153,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.2593,
+              "inj_v": 0.2075,
+              "LPLC2_L": 82,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.2161,
+              "inj_v": 0.1729,
+              "LPLC2_L": 13,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0926,
+              "inj_v": 0.0741,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            9,
+            9,
+            10,
+            12,
+            14,
+            14,
+            15,
+            15
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.1441,
+            0.2593,
+            0.2161,
+            0.0,
+            0.0926,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.1441,
+              "inj_v": 0.1153,
+              "LPLC2_L": 5,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.2593,
+              "inj_v": 0.2075,
+              "LPLC2_L": 70,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.2161,
+              "inj_v": 0.1729,
+              "LPLC2_L": 22,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0926,
+              "inj_v": 0.0741,
+              "LPLC2_L": 11,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 10,
+              "LPLC2_R": 1,
+              "escape_L": 1,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            9,
+            9,
+            10,
+            12,
+            14,
+            14,
+            15,
+            15
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.1441,
+            0.2593,
+            0.2161,
+            0.0,
+            0.0926,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.1441,
+              "inj_v": 0.1153,
+              "LPLC2_L": 7,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.2593,
+              "inj_v": 0.2075,
+              "LPLC2_L": 74,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.2161,
+              "inj_v": 0.1729,
+              "LPLC2_L": 18,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0926,
+              "inj_v": 0.0741,
+              "LPLC2_L": 4,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        }
+      ],
+      "R": [
+        {
+          "seed": 1000,
+          "areas": [
+            10,
+            10,
+            11,
+            12,
+            13,
+            15,
+            15,
+            16
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.1297,
+            0.1179,
+            0.1081,
+            0.1995,
+            0.0,
+            0.0864
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.1297,
+              "inj_v": 0.1037,
+              "LPLC2_L": 0,
+              "LPLC2_R": 7,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.1179,
+              "inj_v": 0.0943,
+              "LPLC2_L": 0,
+              "LPLC2_R": 24,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.1081,
+              "inj_v": 0.0864,
+              "LPLC2_L": 0,
+              "LPLC2_R": 48,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.1995,
+              "inj_v": 0.1596,
+              "LPLC2_L": 0,
+              "LPLC2_R": 12,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0864,
+              "inj_v": 0.0692,
+              "LPLC2_L": 3,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            10,
+            10,
+            11,
+            12,
+            13,
+            15,
+            15,
+            16
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.1297,
+            0.1179,
+            0.1081,
+            0.1995,
+            0.0,
+            0.0864
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.1297,
+              "inj_v": 0.1037,
+              "LPLC2_L": 2,
+              "LPLC2_R": 6,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.1179,
+              "inj_v": 0.0943,
+              "LPLC2_L": 0,
+              "LPLC2_R": 30,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.1081,
+              "inj_v": 0.0864,
+              "LPLC2_L": 1,
+              "LPLC2_R": 52,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.1995,
+              "inj_v": 0.1596,
+              "LPLC2_L": 1,
+              "LPLC2_R": 6,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0864,
+              "inj_v": 0.0692,
+              "LPLC2_L": 2,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            10,
+            10,
+            11,
+            12,
+            13,
+            15,
+            15,
+            16
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            0.1297,
+            0.1179,
+            0.1081,
+            0.1995,
+            0.0,
+            0.0864
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.1297,
+              "inj_v": 0.1037,
+              "LPLC2_L": 1,
+              "LPLC2_R": 4,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.1179,
+              "inj_v": 0.0943,
+              "LPLC2_L": 2,
+              "LPLC2_R": 25,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.1081,
+              "inj_v": 0.0864,
+              "LPLC2_L": 0,
+              "LPLC2_R": 58,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.1995,
+              "inj_v": 0.1596,
+              "LPLC2_L": 0,
+              "LPLC2_R": 6,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0864,
+              "inj_v": 0.0692,
+              "LPLC2_L": 2,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        }
+      ]
+    },
+    "rapid_loom": {
+      "L": [
+        {
+          "seed": 1000,
+          "areas": [
+            4,
+            5,
+            8,
+            14,
+            18,
+            32,
+            61,
+            132
+          ],
+          "looms": [
+            0.0,
+            0.3242,
+            0.778,
+            0.9725,
+            0.3705,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.3242,
+              "inj_v": 0.2593,
+              "LPLC2_L": 67,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.778,
+              "inj_v": 0.6224,
+              "LPLC2_L": 92,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.9725,
+              "inj_v": 0.778,
+              "LPLC2_L": 94,
+              "LPLC2_R": 0,
+              "escape_L": 1,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.3705,
+              "inj_v": 0.2964,
+              "LPLC2_L": 2,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 92,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 94,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 94,
+              "LPLC2_R": 2,
+              "escape_L": 1,
+              "escape_R": 0,
+              "escape_flag": true
+            }
+          ],
+          "escape_trigger_tick": 7,
+          "escape_any": true
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            4,
+            5,
+            8,
+            14,
+            18,
+            32,
+            61,
+            132
+          ],
+          "looms": [
+            0.0,
+            0.3242,
+            0.778,
+            0.9725,
+            0.3705,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.3242,
+              "inj_v": 0.2593,
+              "LPLC2_L": 65,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.778,
+              "inj_v": 0.6224,
+              "LPLC2_L": 92,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.9725,
+              "inj_v": 0.778,
+              "LPLC2_L": 94,
+              "LPLC2_R": 2,
+              "escape_L": 1,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.3705,
+              "inj_v": 0.2964,
+              "LPLC2_L": 14,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 84,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 94,
+              "LPLC2_R": 1,
+              "escape_L": 1,
+              "escape_R": 0,
+              "escape_flag": true
+            },
+            {
+              "tick": 7,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 94,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": true
+            }
+          ],
+          "escape_trigger_tick": 6,
+          "escape_any": true
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            4,
+            5,
+            8,
+            14,
+            18,
+            32,
+            61,
+            132
+          ],
+          "looms": [
+            0.0,
+            0.3242,
+            0.778,
+            0.9725,
+            0.3705,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.3242,
+              "inj_v": 0.2593,
+              "LPLC2_L": 72,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.778,
+              "inj_v": 0.6224,
+              "LPLC2_L": 94,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.9725,
+              "inj_v": 0.778,
+              "LPLC2_L": 94,
+              "LPLC2_R": 0,
+              "escape_L": 1,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.3705,
+              "inj_v": 0.2964,
+              "LPLC2_L": 3,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 93,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 94,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 94,
+              "LPLC2_R": 1,
+              "escape_L": 1,
+              "escape_R": 0,
+              "escape_flag": true
+            }
+          ],
+          "escape_trigger_tick": 7,
+          "escape_any": true
+        }
+      ],
+      "R": [
+        {
+          "seed": 1000,
+          "areas": [
+            4,
+            6,
+            8,
+            12,
+            17,
+            30,
+            61,
+            127
+          ],
+          "looms": [
+            0.0,
+            0.6483,
+            0.4322,
+            0.6483,
+            0.5403,
+            0.9915,
+            1.0,
+            1.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.6483,
+              "inj_v": 0.5186,
+              "LPLC2_L": 0,
+              "LPLC2_R": 81,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.4322,
+              "inj_v": 0.3458,
+              "LPLC2_L": 0,
+              "LPLC2_R": 11,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": true
+            },
+            {
+              "tick": 3,
+              "loom": 0.6483,
+              "inj_v": 0.5186,
+              "LPLC2_L": 0,
+              "LPLC2_R": 80,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.5403,
+              "inj_v": 0.4322,
+              "LPLC2_L": 0,
+              "LPLC2_R": 11,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.9915,
+              "inj_v": 0.7932,
+              "LPLC2_L": 0,
+              "LPLC2_R": 80,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 0,
+              "LPLC2_R": 91,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": true
+            },
+            {
+              "tick": 7,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 3,
+              "LPLC2_R": 91,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": 2,
+          "escape_any": true
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            4,
+            6,
+            8,
+            12,
+            17,
+            30,
+            61,
+            127
+          ],
+          "looms": [
+            0.0,
+            0.6483,
+            0.4322,
+            0.6483,
+            0.5403,
+            0.9915,
+            1.0,
+            1.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.6483,
+              "inj_v": 0.5186,
+              "LPLC2_L": 3,
+              "LPLC2_R": 90,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.4322,
+              "inj_v": 0.3458,
+              "LPLC2_L": 2,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": true
+            },
+            {
+              "tick": 3,
+              "loom": 0.6483,
+              "inj_v": 0.5186,
+              "LPLC2_L": 0,
+              "LPLC2_R": 88,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.5403,
+              "inj_v": 0.4322,
+              "LPLC2_L": 1,
+              "LPLC2_R": 10,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.9915,
+              "inj_v": 0.7932,
+              "LPLC2_L": 1,
+              "LPLC2_R": 83,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 1,
+              "LPLC2_R": 91,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": true
+            },
+            {
+              "tick": 7,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 2,
+              "LPLC2_R": 91,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": 2,
+          "escape_any": true
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            4,
+            6,
+            8,
+            12,
+            17,
+            30,
+            61,
+            127
+          ],
+          "looms": [
+            0.0,
+            0.6483,
+            0.4322,
+            0.6483,
+            0.5403,
+            0.9915,
+            1.0,
+            1.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.6483,
+              "inj_v": 0.5186,
+              "LPLC2_L": 0,
+              "LPLC2_R": 89,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 0.4322,
+              "inj_v": 0.3458,
+              "LPLC2_L": 1,
+              "LPLC2_R": 4,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": true
+            },
+            {
+              "tick": 3,
+              "loom": 0.6483,
+              "inj_v": 0.5186,
+              "LPLC2_L": 2,
+              "LPLC2_R": 87,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.5403,
+              "inj_v": 0.4322,
+              "LPLC2_L": 1,
+              "LPLC2_R": 9,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.9915,
+              "inj_v": 0.7932,
+              "LPLC2_L": 0,
+              "LPLC2_R": 82,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 3,
+              "LPLC2_R": 91,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": true
+            },
+            {
+              "tick": 7,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 2,
+              "LPLC2_R": 91,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": 2,
+          "escape_any": true
+        }
+      ]
+    },
+    "abrupt_appear": {
+      "L": [
+        {
+          "seed": 1000,
+          "areas": [
+            0,
+            0,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 94,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            0,
+            0,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 91,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            0,
+            0,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 94,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 3,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        }
+      ],
+      "R": [
+        {
+          "seed": 1000,
+          "areas": [
+            0,
+            0,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 0,
+              "LPLC2_R": 91,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1001,
+          "areas": [
+            0,
+            0,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 2,
+              "LPLC2_R": 89,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 2,
+              "escape_L": 0,
+              "escape_R": 1,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        },
+        {
+          "seed": 1002,
+          "areas": [
+            0,
+            0,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "looms": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "base_escape_rate": 0.0,
+          "ticks": [
+            {
+              "tick": 0,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 1,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 2,
+              "loom": 1.0,
+              "inj_v": 0.8,
+              "LPLC2_L": 1,
+              "LPLC2_R": 90,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 3,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 1,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 4,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 1,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 5,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 0,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 6,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 3,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            },
+            {
+              "tick": 7,
+              "loom": 0.0,
+              "inj_v": 0.0,
+              "LPLC2_L": 2,
+              "LPLC2_R": 0,
+              "escape_L": 0,
+              "escape_R": 0,
+              "escape_flag": false
+            }
+          ],
+          "escape_trigger_tick": null,
+          "escape_any": false
+        }
+      ]
+    }
+  }
+}
