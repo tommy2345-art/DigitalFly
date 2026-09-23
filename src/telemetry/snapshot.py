@@ -212,8 +212,8 @@ class RetinalState:
 
         total_evidence        target_encoder
         leftness              target_encoder
-        lateral_evidence      target_encoder  (S_L - S_R; + = left)
-        salience_L / _R       target_encoder
+        lateral_evidence      target_encoder
+        salience_L / _R       target_encoder   (per-eye salience, each in [0,1])
         stimulus_strength_L/R target_encoder
         expansion_rate_L/R    looming_encoder
         loom_strength_L/R     looming_encoder
@@ -225,11 +225,19 @@ class RetinalState:
     evidence[t] - evidence[t-1] would violate the no-recompute contract. If a
     future frozen encoder exposes such an intermediate as a real attribute, it
     may be added as a later schema extension.
+
+    REMOVED for exactly that reason: left_evidence / right_evidence. An earlier
+    draft carried them as a suggested split of total_evidence, but the encoder
+    does not publish them and they are not two halves of anything.
+    total_evidence and leftness are independent normalised quantities:
+    total = S_L + S_R and leftness = (S_L - S_R)/total, a RATIO in [-1,+1].
+    Inverting that gives left_evidence = 0.5*(total + leftness), which is
+    dimensionally meaningless and can go negative -- physically impossible
+    evidence. The real per-eye values are salience_L / salience_R, which is what
+    the encoder actually produces.
     """
 
     total_evidence: float
-    left_evidence: float
-    right_evidence: float
     leftness: float
     lateral_evidence: float
     salience_L: float

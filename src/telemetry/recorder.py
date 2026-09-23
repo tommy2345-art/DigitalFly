@@ -180,8 +180,6 @@ class TelemetryRecorder:
             "brain_tick": s.lifecycle.brain_tick,
             "sim_time": s.lifecycle.sim_time,
             "total_evidence": np.float64(r.total_evidence),
-            "left_evidence": np.float64(r.left_evidence),
-            "right_evidence": np.float64(r.right_evidence),
             "leftness": np.float64(r.leftness),
             "lateral_evidence": np.float64(r.lateral_evidence),
             "salience_L": np.float64(r.salience_L),
