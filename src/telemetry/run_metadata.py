@@ -111,7 +111,7 @@ class PopulationDefinition:
     def to_json(self) -> dict:
         d = asdict(self)
         d["member_indices"] = [int(i) for i in self.member_indices]
-        return d
+        return _json_safe(d)
 
 
 # ---------------------------------------------------------------------------
@@ -187,7 +187,7 @@ class RunMetadata:
         d["population_definitions"] = {
             k: (v.to_json() if isinstance(v, PopulationDefinition) else v)
             for k, v in self.population_definitions.items()}
-        return d
+        return _json_safe(d)
 
     def write(self, path: Path) -> None:
         """Atomically write manifest.json."""
@@ -197,6 +197,30 @@ class RunMetadata:
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, path)
+
+
+def _json_safe(obj):
+    """Recursively convert numpy scalars/arrays to JSON-native Python types.
+
+    A snapshot or metadata object may legitimately carry numpy scalars
+    (np.int64, np.float64, np.bool_) or ndarrays. json.dump cannot serialise
+    those and would otherwise leak an opaque TypeError from deep inside the
+    encoder. This makes the manifest writer robust to that, deterministically.
+    """
+    import numpy as _np
+    if isinstance(obj, dict):
+        return {str(k): _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    if isinstance(obj, _np.bool_):
+        return bool(obj)
+    if isinstance(obj, _np.integer):
+        return int(obj)
+    if isinstance(obj, _np.floating):
+        return float(obj)
+    if isinstance(obj, _np.ndarray):
+        return [_json_safe(v) for v in obj.tolist()]
+    return obj
 
 
 # ---------------------------------------------------------------------------

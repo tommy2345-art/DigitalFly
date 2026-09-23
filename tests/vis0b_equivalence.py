@@ -488,7 +488,7 @@ def evaluate(off, baseline, on):
         phys is not None and ctrl is not None
         and int(np.max(ctrl)) == len(range(0, int(np.max(phys)), 10)))
     checks["NO_RECOMPUTE_CONTRACT_PASS"] = bool(
-        on.get("no_recompute_assertions_ok", 0) == 1)
+        int(np.asarray(on.get("no_recompute_assertions_ok", 0)).reshape(-1)[0]) == 1)
 
     vis0 = all(v for k, v in checks.items())
     checks["VIS0_PASS"] = vis0

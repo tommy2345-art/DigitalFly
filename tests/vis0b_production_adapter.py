@@ -65,11 +65,14 @@ COLS = (
 )
 
 
-def run_for_telemetry_equivalence(seed: int, active_seconds: float, recorder=None):
+def run_for_telemetry_equivalence(seed: int, active_seconds: float, recorder=None,
+                                  snapshot_sink=None):
     """Run the production tick; return per-tick columns.
 
     If ``recorder`` is given, one immutable snapshot is appended per ACTIVE tick.
-    The recorder never receives a runtime object.
+    If ``snapshot_sink`` is a list, the same snapshot object is also collected
+    there so a test can serialise it independently. Both paths receive only
+    already-computed values; the recorder never receives a runtime object.
     """
     import telemetry as tel
 
@@ -212,12 +215,16 @@ def run_for_telemetry_equivalence(seed: int, active_seconds: float, recorder=Non
         cols["behavior_state"].append(behav)
         cols["envelope_status"].append(env)
 
-        if recorder is not None:
-            recorder.append(_snapshot(
+        if recorder is not None or snapshot_sink is not None:
+            snap = _snapshot(
                 tel, seed, tick, sim, rt, out, lo, gated, cmd, diag,
                 ja, jv, bp, brot, env, behav, set_baseline_calls,
                 brain_steps, vision_reads, ctrl_steps, phys_steps,
-                reference_init_tick))
+                reference_init_tick)
+            if recorder is not None:
+                recorder.append(snap)
+            if snapshot_sink is not None:
+                snapshot_sink.append(snap)
 
         active_ticks += 1
 

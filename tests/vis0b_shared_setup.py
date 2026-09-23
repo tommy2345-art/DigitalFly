@@ -148,3 +148,28 @@ def assert_frozen_assets():
     if bad:
         raise RuntimeError("FROZEN_ASSET_INTEGRITY_FAIL: " + "; ".join(bad))
     return True
+
+
+def capture_snapshots(seed: int, active_seconds: float):
+    """Run the production tick with the recorder OFF and return the snapshot list.
+
+    Each element is the same immutable TelemetrySnapshot object a live ON run
+    would hand to the recorder. Used by G1 to serialise independently.
+    """
+    import vis0b_production_adapter as adapter
+    sink = []
+    adapter.run_for_telemetry_equivalence(
+        seed=seed, active_seconds=active_seconds,
+        recorder=None, snapshot_sink=sink)
+    return sink
+
+
+def build_test_metadata(run_id: str, scenario: str, mode: str = "FULL_BRAIN",
+                        chunk_brain_ticks: int = 1000):
+    """Build RunMetadata with real frozen-config provenance for a test run."""
+    import telemetry as tel
+    return tel.build_run_metadata(
+        run_id=run_id, scenario=scenario, seed=1000, mode=mode,
+        data_dir=ROOT / "data" / "flybrain",
+        config_dir=ROOT / "config", repo_root=ROOT,
+        chunk_brain_ticks=chunk_brain_ticks)

@@ -245,14 +245,19 @@ class TelemetryRecorder:
         """Events are derived from OBSERVED state, never re-simulated."""
         rows = []
         lc = s.lifecycle
+        # Coerce scalars: a snapshot may legitimately carry numpy scalars, and
+        # json.dumps cannot serialise np.int64/np.float64. Without this the
+        # recorder leaks an opaque TypeError from deep inside json.dumps.
+        tick = int(lc.brain_tick)
+        sim_time = float(lc.sim_time)
         if lc.behavior_armed:
-            rows.append({"tick": lc.brain_tick, "sim_time": lc.sim_time,
+            rows.append({"tick": tick, "sim_time": sim_time,
                          "type": "BEHAVIOR_ARMED"})
         if s.decoder.escape_cmd:
-            rows.append({"tick": lc.brain_tick, "sim_time": lc.sim_time,
+            rows.append({"tick": tick, "sim_time": sim_time,
                          "type": "ESCAPE_TRIGGER"})
         if lc.runtime_phase != "ACTIVE":
-            rows.append({"tick": lc.brain_tick, "sim_time": lc.sim_time,
+            rows.append({"tick": tick, "sim_time": sim_time,
                          "type": "PHASE", "value": lc.runtime_phase})
         # OOE interval boundaries: emit ENTER/EXIT on change, and ENTER at tick 0
         # if already outside (addendum section 7). EXIT is never fabricated.
