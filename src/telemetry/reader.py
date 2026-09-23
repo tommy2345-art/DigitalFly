@@ -29,6 +29,7 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
+from . import ragged
 from .recorder import STREAMS
 
 
@@ -152,7 +153,51 @@ class RecordedRun:
 
         keys = per_chunk[0].keys()
         cols = {}
+        # Ragged columns (storage 1.1) are stored as <key>_flat + <key>_offsets
+        # per chunk and reassembled into a per-tick object-free representation.
+        ragged_bases = sorted({k[: -len(ragged.SUFFIX_FLAT)]
+                               for k in keys if k.endswith(ragged.SUFFIX_FLAT)})
+        ragged_bases += sorted({k[: -len(ragged.SUFFIX_OFFSETS)]
+                                for k in keys
+                                if k.endswith(ragged.SUFFIX_OFFSETS)})
+        ragged_bases = sorted(set(ragged_bases))
+        skip = set()
+        for base in ragged_bases:
+            fk = base + ragged.SUFFIX_FLAT
+            ok = base + ragged.SUFFIX_OFFSETS
+            if fk not in keys or ok not in keys:
+                raise RecordingFormatError(
+                    f"stream {name!r} ragged column {base!r}: missing flat/offsets "
+                    f"partner (flat={fk in keys}, offsets={ok in keys})")
+            if not ragged.is_ragged_field(name, base):
+                raise RecordingFormatError(
+                    f"stream {name!r} column {base!r} stored as ragged but is not "
+                    f"declared in telemetry.ragged.RAGGED_FIELDS")
+            skip.add(fk)
+            skip.add(ok)
+            # stitch per-chunk flat/offsets, then decode to a list of arrays
+            flat = np.concatenate([c[fk] for c in per_chunk]) if per_chunk else \
+                np.array([], dtype=np.int64)
+            # offsets: concatenate with the previous chunk's last offset re-based
+            offs_parts = []
+            base_off = 0
+            n_per_chunk = []
+            for c, e in zip(per_chunk, entries):
+                o = np.asarray(c[ok], dtype=np.int64)
+                n_per_chunk.append(int(e["n_ticks"]))
+                offs_parts.append(o[:-1] + base_off)  # drop the trailing dup;
+                base_off += int(o[-1])                # rebase to global flat
+            all_off = np.concatenate(offs_parts + [np.array([base_off], dtype=np.int64)])
+            n_total = sum(n_per_chunk)
+            try:
+                cols[base] = ragged.decode_ragged(flat, all_off, n_total)
+            except ragged.TelemetrySerializationError as ex:
+                raise RecordingFormatError(
+                    f"stream {name!r} ragged column {base!r} malformed: {ex}")
+
         for k in keys:
+            if k in skip:
+                continue
             try:
                 cols[k] = np.concatenate([c[k] for c in per_chunk])
             except ValueError as ex:

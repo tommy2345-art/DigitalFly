@@ -40,11 +40,29 @@ from typing import Optional
 
 import numpy as np
 
+from . import ragged
 from .run_metadata import DEFAULT_CHUNK_BRAIN_TICKS
 from .snapshot import TelemetrySnapshot, assert_all_arrays_readonly
 
 #: Streams written as separate chunk series.
 STREAMS = ("body", "vision", "neural", "decoder")
+
+
+def _stack_column(stream: str, key: str, vals: list) -> np.ndarray:
+    """Stack a homogeneous per-tick column, failing loudly if it is not.
+
+    A non-homogeneous column that is NOT a schema-declared ragged field is a
+    schema error, not something to paper over with an object array.
+    """
+    try:
+        return np.array(vals)
+    except ValueError as ex:
+        non_none = [v for v in vals if v is not None]
+        shapes = {np.asarray(v).shape for v in non_none}
+        raise ragged.TelemetrySerializationError(
+            f"stream {stream!r} column {key!r} is not homogeneous "
+            f"(shapes={sorted(shapes)}); if variable length is intended, declare "
+            f"it in telemetry.ragged.RAGGED_FIELDS. Original error: {ex}") from ex
 
 
 class RecorderError(RuntimeError):
@@ -287,11 +305,15 @@ class TelemetryRecorder:
             keys.update(r.keys())
         for k in sorted(keys):
             vals = [r.get(k) for r in rows]
-            if any(isinstance(v, (np.ndarray, np.generic)) for v in vals if v is not None):
-                arr = np.array(vals)
-                cols[k] = arr
-            else:
-                cols[k] = np.array(vals)
+            if ragged.is_ragged_field(stream, k):
+                # Schema-declared variable-length column (FULL_BRAIN fired
+                # events). Stored as flat + offsets; see telemetry/ragged.py.
+                enc = ragged.encode_ragged(vals)
+                cols[k + ragged.SUFFIX_FLAT] = enc["flat"]
+                cols[k + ragged.SUFFIX_OFFSETS] = enc["offsets"]
+                continue
+            arr = _stack_column(stream, k, vals)
+            cols[k] = arr
 
         # Durability: np.savez closes the handle itself, so fsync the directory
         # entry after the rename instead of trying to fsync a closed file.

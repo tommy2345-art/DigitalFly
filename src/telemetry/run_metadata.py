@@ -172,6 +172,11 @@ class RunMetadata:
     # Policy and format.
     state_source_policy: str = ""
     schema_version: str = SCHEMA_VERSION
+    #: Physical on-disk encoding version, versioned INDEPENDENTLY of the logical
+    #: schema. "1.0" = homogeneous NPZ columns only (d416abe). "1.1" adds
+    #: explicit flat/offset encoding for schema-declared ragged fields
+    #: (FULL_BRAIN fired events). A reader must branch on this.
+    storage_format_version: str = "1.1"
     chunk_brain_ticks: int = DEFAULT_CHUNK_BRAIN_TICKS
 
     # Populated at finalise.
