@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from telemetry.schema import (  # noqa: E402
     SnapshotMode, FIRED_EVENT_ID_SPACE, ARRAY_ROW_INDEX_RANGE,
     POPULATION_NAMES, NEURAL_POPULATION_NAMES, POPULATION_PROVENANCE,
+    PopulationSpec,
 )
 from telemetry.snapshot import (  # noqa: E402
     TelemetrySnapshot, TickLifecycle, BodyState, RetinalState, SensoryDrive,
@@ -55,7 +56,9 @@ def build(source_qpos, source_qvel):
         ),
         retinal=RetinalState(
             total_evidence=0.0, left_evidence=0.0, right_evidence=0.0,
-            leftness=0.0, lateral_evidence=0.0, appearance_change_score=0.0,
+            leftness=0.0, lateral_evidence=0.0,
+            salience_L=0.0, salience_R=0.0,
+            stimulus_strength_L=0.0, stimulus_strength_R=0.0,
             loom_strength_L=0.0, loom_strength_R=0.0,
             expansion_rate_L=0.0, expansion_rate_R=0.0,
             envelope_status="IN_ENVELOPE",
@@ -210,6 +213,34 @@ def main():
     check("DNg100 records excluded_from steering cohort",
           POPULATION_PROVENANCE["DNg100_forward_L"].excluded_from
           == ("steering_population_L", "steering_population_R"))
+    check("steering cohorts resolved to 6/6",
+          POPULATION_PROVENANCE["steering_population_L"].member_count == 6
+          and POPULATION_PROVENANCE["steering_population_R"].member_count == 6)
+    check("every population has a resolved member_count > 0",
+          all(sp.member_count > 0 for sp in POPULATION_PROVENANCE.values()))
+    check("every population carries a member_indices_sha256",
+          all(len(sp.member_indices_sha256) == 64 for sp in POPULATION_PROVENANCE.values()))
+    check("steering L/R cohorts are matched in size",
+          POPULATION_PROVENANCE["steering_population_L"].member_count
+          == POPULATION_PROVENANCE["steering_population_R"].member_count)
+
+    print("\n[9b] placeholder member_count cannot reach a recording")
+    try:
+        PopulationSpec(name="x", source_role="r", cell_type="c", side="L",
+                       selection_source="s", member_id_space=FIRED_EVENT_ID_SPACE,
+                       member_count=-1, member_indices_sha256="0" * 64)
+        placeholder_ok = True
+    except ValueError:
+        placeholder_ok = False
+    check("member_count=-1 is refused", not placeholder_ok)
+    try:
+        PopulationSpec(name="x", source_role="r", cell_type="c", side="L",
+                       selection_source="s", member_id_space=FIRED_EVENT_ID_SPACE,
+                       member_count=6, member_indices_sha256="")
+        unhashed_ok = True
+    except ValueError:
+        unhashed_ok = False
+    check("missing member_indices_sha256 is refused", not unhashed_ok)
 
     print("\n[10] raw population activity separated from decoder rolling rate")
     check("snapshot has no mixed rate field",
@@ -217,8 +248,20 @@ def main():
     check("decoder owns the 200 ms rolling rate",
           hasattr(snap.decoder, "steering_population_rate_L_200ms"))
 
-    print("\n[11] canonical timing key present")
-    check("key() returns (brain_tick, sim_time)", snap.key() == (7, 0.14), str(snap.key()))
+    print("\n[11] canonical join key is the integer brain_tick")
+    check("key() returns brain_tick (int)", snap.key() == 7 and isinstance(snap.key(), int),
+          f"{snap.key()!r}")
+    check("time_key() keeps sim_time for display",
+          snap.time_key() == (7, 0.14), str(snap.time_key()))
+
+    print("\n[11b] no field without a production source")
+    check("appearance_change_score removed",
+          not hasattr(snap.retinal, "appearance_change_score"))
+    check("salience_L/R present (target_encoder source)",
+          hasattr(snap.retinal, "salience_L") and hasattr(snap.retinal, "salience_R"))
+    check("stimulus_strength_L/R present (target_encoder source)",
+          hasattr(snap.retinal, "stimulus_strength_L")
+          and hasattr(snap.retinal, "stimulus_strength_R"))
 
     print("\n[12] no runtime import leaked into the telemetry package")
     import telemetry

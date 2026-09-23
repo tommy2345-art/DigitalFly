@@ -161,6 +161,25 @@ class RetinalState:
     Kept strictly separate from :class:`SensoryDrive` so a viewer can show
     "retinal measurement -> encoder -> neural injection" as distinct stages
     instead of collapsing them into one "vision" blob.
+
+    Every field here has an identified production source in the frozen
+    encoders:
+
+        total_evidence        target_encoder
+        leftness              target_encoder
+        lateral_evidence      target_encoder  (S_L - S_R; + = left)
+        salience_L / _R       target_encoder
+        stimulus_strength_L/R target_encoder
+        expansion_rate_L/R    looming_encoder
+        loom_strength_L/R     looming_encoder
+        envelope_status       behaviour_runtime (per-tick membership)
+
+    RULE: no field is recorded here unless the production pipeline already
+    produced it. A concept that merely appears in design discussion -- e.g.
+    "appearance_change_score" -- is NOT added, because deriving it here as
+    evidence[t] - evidence[t-1] would violate the no-recompute contract. If a
+    future frozen encoder exposes such an intermediate as a real attribute, it
+    may be added as a later schema extension.
     """
 
     total_evidence: float
@@ -168,7 +187,10 @@ class RetinalState:
     right_evidence: float
     leftness: float
     lateral_evidence: float
-    appearance_change_score: float
+    salience_L: float
+    salience_R: float
+    stimulus_strength_L: float
+    stimulus_strength_R: float
     loom_strength_L: float
     loom_strength_R: float
     expansion_rate_L: float
@@ -364,8 +386,21 @@ class TelemetrySnapshot:
     populations: NeuralPopulations
     decoder: DecoderBehavior
 
-    def key(self) -> Tuple[int, float]:
-        """(brain_tick, sim_time) -- the join key for multi-stream alignment."""
+    def key(self) -> int:
+        """CANONICAL primary key: ``brain_tick``.
+
+        An integer, therefore exact. Every stream (body, vision, neural,
+        decoder, events) joins on this, and the reader indexes by it.
+
+        ``sim_time`` is deliberately NOT part of the key: it is a floating-point
+        observation, and float equality is the wrong basis for relational
+        joins, chunk stitching, or viewer seek. It remains available as an
+        observed field, to be validated for monotonicity and cadence.
+        """
+        return self.lifecycle.brain_tick
+
+    def time_key(self) -> Tuple[int, float]:
+        """Convenience (brain_tick, sim_time) for debugging and display only."""
         return (self.lifecycle.brain_tick, self.lifecycle.sim_time)
 
 
