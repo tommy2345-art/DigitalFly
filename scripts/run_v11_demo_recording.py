@@ -347,7 +347,8 @@ def run_candidate(seed: int, run_dir: Path, active_ticks: int, mode="FULL_BRAIN"
         "whole_brain_fired_event_total": fired_total,
         "max_fired_count_per_tick": max_fired,
         "active_first_tick": active_first_tick,
-        "active_last_tick": int(rt.tick()),
+        "active_last_tick": int(active_first_tick) + int(rec.ticks_recorded) - 1,
+        "active_last_tick_exclusive": int(active_first_tick) + int(rec.ticks_recorded),
         "recorded_tick_count": int(rec.ticks_recorded),
         "nan_count": nan_count,
         "behavior_states": sorted(behavior_states),
@@ -485,6 +486,7 @@ def main():
                             if t["seed"] != chosen],
         "ACTIVE_first_tick": chosen_summary["active_first_tick"],
         "ACTIVE_last_tick": chosen_summary["active_last_tick"],
+        "ACTIVE_last_tick_exclusive": chosen_summary["active_last_tick_exclusive"],
         "recorded_tick_count": chosen_summary["recorded_tick_count"],
         "recorded_sim_duration_s": round(
             chosen_summary["recorded_tick_count"] * config.BRAIN_DT, 6),
