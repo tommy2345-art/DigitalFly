@@ -8,6 +8,48 @@ A long-running embodied digital fruit fly:
 Brain runs on the **RTX 3060 (6 GB) via CuPy/CUDA**.
 Physics runs on the **i7-11800H (CPU) via MuJoCo**.
 
+## Quick start (one command)
+
+```powershell
+cd D:\DigitalFly
+.\scripts\run.ps1
+```
+
+This opens an interactive menu:
+
+```
+   1  Run a simulation        (sim + record)  [.venv]
+   2  Open replay cockpit     (watch a recording)  [.venv-vis]
+   3  Analyze a recording     (numbers + plots)  [.venv-vis]
+   4  Verify environment      (CUDA / data / brain / body)
+   5  Export the demo video   (1500 frames, 30.000 s)  [.venv-vis]
+   6  List recordings
+   q  Quit
+```
+
+Non-interactive use is supported: `.\scripts\run.ps1 2` (open cockpit),
+`.\scripts\run.ps1 6` (list recordings), etc. The launcher sets `FLY_DATA`,
+selects the correct virtualenv per task, and — for runs — defaults the output to
+a timestamped `recordings\experiments\` folder so the canonical demo recording is
+never touched.
+
+### Two virtualenvs (on purpose)
+
+| venv | stack | used by |
+|---|---|---|
+| `.venv` | simulation (CuPy / CUDA / MuJoCo) | option 1 (run) |
+| `.venv-vis` | visualization (Qt / VisPy / pyqtgraph) | options 2, 3, 5 |
+
+### What the release is
+
+This is the **V1.1.1 release line (CLOSED)**. It is a *read-only replay and
+analysis system* over already-recorded runs, plus a production simulation stack
+that can record new runs. It **never re-simulates during replay** — the data
+contract is `recorded state -> visualization`, never `seed -> re-run -> hope it
+matches`. See `docs/release/v1.1.1_release_closure.md` for the full inventory,
+`docs/USER_GUIDE_VISUALIZATION.md` for the replay manual, and
+`docs/KNOWN_LIMITATIONS.md` for the capability boundaries.
+
 ## Architecture
 
 ```
