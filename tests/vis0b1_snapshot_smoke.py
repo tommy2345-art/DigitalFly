@@ -57,7 +57,7 @@ def build(source_qpos, source_qvel):
             yaw=0.1, yaw_rate=0.0, forward_speed=0.5,
         ),
         retinal=RetinalState(
-            total_evidence=0.0, left_evidence=0.0, right_evidence=0.0,
+            total_evidence=0.0,
             leftness=0.0, lateral_evidence=0.0,
             salience_L=0.0, salience_R=0.0,
             stimulus_strength_L=0.0, stimulus_strength_R=0.0,

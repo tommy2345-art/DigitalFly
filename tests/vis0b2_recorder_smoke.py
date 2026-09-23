@@ -78,7 +78,7 @@ def make_snapshot(tick, mode=SnapshotMode.FULL_BRAIN, ooe=False):
             thorax_quaternion=np.array([1.0, 0.0, 0.0, 0.0]),
             yaw=0.01 * tick, yaw_rate=0.0, forward_speed=1.0),
         retinal=RetinalState(
-            total_evidence=0.5, left_evidence=0.25, right_evidence=0.25,
+            total_evidence=0.5,
             leftness=0.0, lateral_evidence=0.0,
             salience_L=0.0, salience_R=0.0,
             stimulus_strength_L=0.0, stimulus_strength_R=0.0,

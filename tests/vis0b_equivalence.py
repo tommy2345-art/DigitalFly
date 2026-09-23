@@ -181,36 +181,105 @@ def main():
 # Baseline (computed from OFF runs only, before ON)
 # ---------------------------------------------------------------------------
 
-def _stack(runs, field):
+class AlignmentError(RuntimeError):
+    """Raised when runs cannot be compared because their tick axes disagree.
+
+    A comparison that silently proceeds on mis-aligned rows is worse than a
+    crash: it manufactures a small apparent "numerical difference" out of an
+    indexing bug. This is exactly the failure mode that invalidated the first
+    VIS-0b.3 envelope. Every comparison therefore validates its tick axis first.
+    """
+
+
+def _check_tick_axis(runs, field):
+    """Validate that every run has a usable, identical, monotonic tick axis.
+
+    Canonical alignment key is brain_tick. Requirements, all enforced:
+      * brain_tick is present and 1-D
+      * brain_tick is integer-valued
+      * strictly increasing (implies no duplicates)
+      * identical across all runs
+    """
+    axes = []
+    for idx, r in enumerate(runs):
+        bt = r.get("brain_tick")
+        if bt is None:
+            raise AlignmentError(f"run {idx}: brain_tick missing")
+        bt = np.asarray(bt)
+        if bt.ndim != 1:
+            raise AlignmentError(f"run {idx}: brain_tick is not 1-D")
+        if bt.size == 0:
+            raise AlignmentError(f"run {idx}: brain_tick is empty")
+        if bt.dtype.kind not in ("i", "u"):
+            if not np.allclose(bt, np.round(bt)):
+                raise AlignmentError(f"run {idx}: brain_tick is not integer-valued")
+            bt = np.round(bt).astype(np.int64)
+        d = np.diff(bt)
+        if np.any(d <= 0):
+            bad = int(np.flatnonzero(d <= 0)[0])
+            raise AlignmentError(
+                f"run {idx}: brain_tick not strictly increasing at position {bad} "
+                f"({bt[bad]} -> {bt[bad + 1]})")
+        axes.append(bt)
+    first = axes[0]
+    for idx, bt in enumerate(axes[1:], start=1):
+        if bt.shape != first.shape or not np.array_equal(bt, first):
+            raise AlignmentError(
+                f"run {idx}: brain_tick axis differs from run 0 "
+                f"(len {bt.shape} vs {first.shape})")
+    return first
+
+
+def _stack(runs, field, *, categorical: bool = False):
     """Stack one field across runs as shape (n_runs, n_ticks). None if absent.
 
-    Categorical fields (behavior_state, envelope_status) are stored as fixed-width
-    unicode arrays. np.array on those can silently reshape or re-encode, and
-    comparisons then mis-order rows. Normalising every run to a 1-D object array
-    of Python values makes elementwise comparison exact and dtype-independent.
+    Preconditions enforced before any value is stacked:
+      * brain_tick is present, integer, strictly increasing, and identical
+        across all runs;
+      * the field is present in every run and has the same length as brain_tick.
+    Violations raise AlignmentError rather than silently comparing wrong rows.
+
+    categorical=True marks string / state fields. Those are compared EXACTLY and
+    are never coerced to float. They are normalised to a 1-D object array of
+    Python values so that comparisons are dtype-independent (fixed-width unicode
+    arrays can otherwise be reshaped or re-encoded by np.array).
     """
+    _check_tick_axis(runs, field)
+    n_ticks = np.asarray(runs[0]["brain_tick"]).shape[0]
     vals = []
-    for r in runs:
+    for idx, r in enumerate(runs):
         v = r.get(field)
         if v is None:
             return None
         a = np.asarray(v)
         if a.ndim != 1:
             a = a.reshape(-1)
-        if a.dtype.kind in ("U", "S"):
-            a = np.array([str(x) for x in a.tolist()], dtype=object)
-        vals.append(a)
-    n = {len(v) for v in vals}
-    if len(n) != 1:
-        raise RuntimeError(
-            f"field {field!r} has inconsistent lengths across runs: {sorted(n)}")
+        if a.shape[0] != n_ticks:
+            raise AlignmentError(
+                f"field {field!r} in run {idx}: length {a.shape[0]} != "
+                f"brain_tick length {n_ticks}")
+        if categorical or a.dtype.kind in ("U", "S", "O", "b"):
+            vals.append(np.array([x for x in a.tolist()], dtype=object))
+        else:
+            vals.append(a)
     return np.stack(vals, axis=0)
+
+
+def _stack_numeric(runs, field):
+    """Stack a numeric continuous field, refusing categorical or non-finite data."""
+    arr = _stack(runs, field)
+    if arr is None:
+        return None
+    if arr.dtype.kind in ("U", "S", "O", "b"):
+        raise AlignmentError(
+            f"field {field!r} is non-numeric but was requested as numeric")
+    return arr.astype(np.float64)
 
 
 def build_baseline(off):
     tier1b = {}
     for f in TIER1B_FIELDS:
-        arr = _stack(off, f)
+        arr = _stack(off, f, categorical=(f in ("behavior_state", "envelope_status")))
         if arr is None:
             tier1b[f] = {"eligible_exact": False, "reason": "field absent"}
             continue
@@ -223,10 +292,9 @@ def build_baseline(off):
 
     tier2b = {}
     for f in TIER2B_FIELDS:
-        arr = _stack(off, f)
+        arr = _stack_numeric(off, f)
         if arr is None:
             continue
-        arr = arr.astype(np.float64)
         if not np.isfinite(arr).all():
             tier2b[f] = {"max_off_pairwise": float("inf"),
                          "envelope_sha256": "non-finite", "n_ticks": int(arr.shape[1])}
@@ -241,9 +309,16 @@ def build_baseline(off):
             "n_ticks": int(arr.shape[1]),
         }
     return {
+        "harness_commit": _harness_commit(),
+        "harness_sha256": _file_sha256(Path(__file__)),
         "seed": SEED,
         "active_seconds": ACTIVE_SECONDS,
         "n_off_runs": len(off),
+        "off_run_ids": [f"off{i+1}" for i in range(len(off))],
+        "tick_range": [int(np.asarray(off[0]["brain_tick"])[0]),
+                       int(np.asarray(off[0]["brain_tick"])[-1])],
+        "n_ticks": int(np.asarray(off[0]["brain_tick"]).shape[0]),
+        "alignment_key": "brain_tick",
         "interpretation_note": (
             "The preregistered 5 s equivalence duration is interpreted as 5 s of "
             "ACTIVE comparison following the frozen startup lifecycle "
@@ -254,6 +329,21 @@ def build_baseline(off):
         "tier1b": tier1b,
         "tier2b": tier2b,
     }
+
+
+def _file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _harness_commit() -> str:
+    import subprocess
+    try:
+        repo = Path(__file__).resolve().parent.parent
+        out = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                             capture_output=True, text=True, timeout=10)
+        return out.stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
 
 
 # ---------------------------------------------------------------------------
@@ -301,8 +391,8 @@ def evaluate(off, baseline, on):
         if not meta["eligible_exact"]:
             t1b_report[f] = "FIELD_NOT_ELIGIBLE_FOR_EXACT_EQUIVALENCE"
             continue
-        a = _stack(off, f)
-        b = _stack([on], f)
+        a = _stack(off, f, categorical=(f in ("behavior_state", "envelope_status")))
+        b = _stack([on], f, categorical=(f in ("behavior_state", "envelope_status")))
         same = a is not None and b is not None and np.array_equal(a[0], b[0])
         t1b_report[f] = "exact_match" if same else "MISMATCH"
         if not same:
@@ -333,11 +423,11 @@ def evaluate(off, baseline, on):
                   "loom_strength_L", "loom_strength_R",
                   "expansion_rate_L", "expansion_rate_R")
     for f in smooth_raw:
-        a = _stack(off, f)
-        b = _stack([on], f)
+        a = _stack_numeric(off, f)
+        b = _stack_numeric([on], f)
         if a is None or b is None:
             continue
-        d = float(np.max(np.abs(a[0].astype(np.float64) - b[0].astype(np.float64))))
+        d = float(np.max(np.abs(a[0] - b[0])))
         if d > TIER2A_TOL:
             t2a_over.append(f"{f}={d:.3e}")
     detail["tier2a_tol"] = TIER2A_TOL
@@ -348,12 +438,12 @@ def evaluate(off, baseline, on):
     # Gated/discontinuous fields are REPORTED, never gated by epsilon.
     gate_report = {}
     for f in ("salience_L", "salience_R"):
-        a = _stack(off, f)
-        b = _stack([on], f)
+        a = _stack_numeric(off, f)
+        b = _stack_numeric([on], f)
         if a is None or b is None:
             continue
-        av = a[0].astype(np.float64)
-        bv = b[0].astype(np.float64)
+        av = a[0]
+        bv = b[0]
         gate_report[f] = {
             "max_abs_diff": float(np.max(np.abs(av - bv))),
             "off_zeros": int((av == 0).sum()),
@@ -365,14 +455,14 @@ def evaluate(off, baseline, on):
     # --- Tier 2B: OFF envelope ------------------------------------------
     t2b_over = []
     for f, meta in baseline["tier2b"].items():
-        a = _stack(off, f)
-        b = _stack([on], f)
+        a = _stack_numeric(off, f)
+        b = _stack_numeric([on], f)
         if a is None or b is None:
             continue
-        env = np.array([np.abs(a[i].astype(np.float64) - a[j].astype(np.float64))
+        env = np.array([np.abs(a[i] - a[j])
                         for i in range(len(a)) for j in range(i + 1, len(a))])
         env = np.maximum.reduce(env) if env.size else np.zeros_like(a[0])
-        dev = np.abs(a[0].astype(np.float64) - b[0].astype(np.float64))
+        dev = np.abs(a[0] - b[0])
         # Small floor so a zero-width envelope (bit-identical OFF) does not
         # require bit-identical ON, which the retinal jitter makes unrealistic.
         floor = 1e-12
