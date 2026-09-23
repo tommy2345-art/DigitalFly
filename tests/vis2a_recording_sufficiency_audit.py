@@ -220,13 +220,22 @@ def main():
     # 1 spike -> 1/(6*0.02)=8.333 ; rolling 1 spike -> 1/(6*0.2)=0.8333.
     print(f"      raw 20ms single-spike scale = 1/(6*0.02) = {1/(6*0.02):.4f} Hz/neuron")
     print(f"      rolling 200ms single-spike scale = 1/(6*0.2) = {1/(6*0.2):.4f} Hz/neuron")
-    if float(np.abs(rl).max()) > 0:
-        maxr = float(np.abs(rl).max())
-        near_raw = abs(maxr - 1/(6*0.02)) < 1e-6 or (maxr / (1/(6*0.02))).is_integer()
-        print(f"      observed decoder L max = {maxr:.4f} Hz/neuron "
-              f"(matches 20ms quantisation: {near_raw})")
-        m_check("decoder rate values are multiples of a single-spike quantum",
-                near_raw, f"max={maxr} not an obvious quantum multiple")
+    # The decoder's 200 ms rolling rate must be an integer number of its own
+    # single-spike quantum q200 = 1/(n_side * 0.2). Check the QUANTA of the whole
+    # series, not the max (the max is just count*q200 for the busiest window).
+    if float(np.abs(rl).max()) > 0 or float(np.abs(rr).max()) > 0:
+        vals = np.concatenate([rl, rr])
+        nz = vals[np.abs(vals) > 1e-12]
+        q200 = 1.0 / (6 * 0.200)
+        ratios = np.abs(nz) / q200
+        near_int = np.allclose(ratios, np.round(ratios), atol=1e-6)
+        m_check("decoder rate values are integer multiples of the 200ms quantum",
+                near_int,
+                f"max deviation from nearest integer multiple: "
+                f"{np.max(np.abs(ratios - np.round(ratios))):.3e}")
+        print(f"      decoder value range: [{nz.min():.4f}, {nz.max():.4f}] "
+              f"Hz/neuron = {int(round(abs(nz.min())/q200))}.."
+              f"{int(round(abs(nz.max())/q200))} x q200")
 
     # behavior columns carry real gated states
     bs = dec.column("behavior_state")
