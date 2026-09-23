@@ -388,9 +388,14 @@ class PopulationSeriesModel:
         """All recorded quantities at one tick, exactly as stored."""
         i = self._index_at(tick)
         di = self._dec_index_at(tick)
+        # sim_time is a DISPLAY field only. The neural stream may not carry it
+        # (then it is NaN); fall back to the decoder/body sim_time for display.
+        st = float(self._sim_time[i])
+        if not np.isfinite(st) and self._dec_sim_time is not None:
+            st = float(self._dec_sim_time[di])
         out = {
             "brain_tick": int(tick),
-            "sim_time": float(self._sim_time[i]),
+            "sim_time": st,
             "fired_record_state": (RecordState.RECORDED
                                    if bool(self._fired_recorded[i])
                                    else RecordState.NOT_RECORDED),

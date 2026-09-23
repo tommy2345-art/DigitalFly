@@ -1,0 +1,383 @@
+"""VIS-4B -- passive cockpit panels.
+
+Each panel is a plain QWidget that renders exactly ONE recorded tick and exposes
+``set_tick(k)``. Panels hold NO timer and NO current-tick state of their own:
+the shared :class:`ReplayClock` (VIS-4A) is the only time authority and pushes
+``set_tick`` on every change.
+
+Three panels, one per PASSED viewer:
+
+  BodyPanel       -- VIS-1 3D body replay (MuJoCo offscreen -> QImage).
+                     Pose comes from ReplayModel.pose_at(k) which is
+                     mj_forward() ONLY (never mj_step / brain / controller).
+  PopulationPanel -- VIS-2 population dashboard (pyqtgraph), cursor moved to k.
+  BrainPanel      -- VIS-3 whole-brain map (VisPy), active cloud for tick k.
+
+Science discipline preserved end to end:
+  * ``brain_tick`` is the only key; ``sim_time`` is display only.
+  * "0 fired" (RECORDED) and "NOT_RECORDED" stay explicitly distinct.
+  * unlocated active neurons are DISCLOSED, never plotted at the origin.
+  * no smoothing, no interpolation, no data mutation.
+
+This module imports telemetry + the three viewer models, but NO simulation
+stepping: MuJoCo here is used for mj_forward() rendering of recorded state only.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+_HERE = Path(__file__).resolve()
+REPO = _HERE.parent.parent.parent            # <repo>
+SRC = _HERE.parent.parent                    # <repo>/src
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from visualization.population_series_model import (  # noqa: E402
+    PopulationSeriesModel, RecordState)
+from visualization.whole_brain_model import WholeBrainActivityModel  # noqa: E402
+
+from PyQt6 import QtCore, QtGui, QtWidgets  # noqa: E402
+
+
+# ===========================================================================
+# VIS-1 -- body replay panel (MuJoCo offscreen -> QImage)
+# ===========================================================================
+
+class BodyPanel(QtWidgets.QWidget):
+    """Passive 3D body-replay panel. ``set_tick(k)`` shows the recorded pose.
+
+    Uses an offscreen MuJoCo renderer and displays the frame in a QLabel. No
+    interactive GL context is created here, which keeps the cockpit integration
+    risk low (per the VIS-4 plan). ReplayModel.pose_at does mj_forward() ONLY.
+    """
+
+    def __init__(self, replay_model, width: int = 480, height: int = 360,
+                 parent=None):
+        super().__init__(parent)
+        from visualization.mujoco_replay import (make_renderer,
+                                                 make_follow_camera,
+                                                 aim_camera_at_fly)
+        self.rm = replay_model
+        self._w, self._h = int(width), int(height)
+        self._renderer = make_renderer(self.rm.sim, self._w, self._h)
+        self._camera = make_follow_camera(self.rm.model)
+        self._aim = aim_camera_at_fly
+        # thorax body id (same convention as the VIS-1 player / mp4 export)
+        import mujoco
+        self._thorax_id = 0
+        m = self.rm.model
+        for i in range(m.nbody):
+            nm = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_BODY, i)
+            if nm and nm.endswith("c_thorax"):
+                self._thorax_id = i
+                break
+
+        self._label = QtWidgets.QLabel()
+        self._label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self._label.setMinimumSize(self._w, self._h)
+        self._info = QtWidgets.QLabel("--")
+        self._info.setStyleSheet("font-family:Consolas,monospace; font-size:10pt;")
+
+        lay = QtWidgets.QVBoxLayout(self)
+        title = QtWidgets.QLabel("VIS-1  body replay (canonical arena)")
+        title.setStyleSheet("font-weight:600;")
+        lay.addWidget(title)
+        lay.addWidget(self._label, stretch=1)
+        lay.addWidget(self._info)
+
+        self.last_tick = None
+        self.last_frame_sha = None
+
+    def set_tick(self, tick: int):
+        tick = int(tick)
+        if tick == self.last_tick:
+            return
+        pose = self.rm.pose_at(tick)  # mj_forward ONLY
+        self._aim(self._camera, self.rm.data, self._thorax_id)
+        frame = self.rm.render_at(tick, self._renderer, self._camera)
+        h, w = frame.shape[:2]
+        img = QtGui.QImage(frame.data, w, h, 3 * w,
+                           QtGui.QImage.Format.Format_RGB888)
+        # copy: QImage does not own the numpy buffer
+        self._label.setPixmap(QtGui.QPixmap.fromImage(img.copy()))
+        self.last_tick = tick
+        import hashlib
+        self.last_frame_sha = hashlib.sha256(
+            np.ascontiguousarray(frame).tobytes()).hexdigest()[:16]
+        self._info.setText(
+            f"tick={tick}  t={pose['sim_time']:.3f}s  "
+            f"state={pose['behavior_state']}")
+
+    def close(self):
+        try:
+            self._renderer.close()
+        except Exception:
+            pass
+
+
+# ===========================================================================
+# VIS-2 -- population dashboard panel (pyqtgraph)
+# ===========================================================================
+
+class PopulationPanel(QtWidgets.QWidget):
+    """Passive population dashboard. ``set_tick(k)`` moves the shared cursor.
+
+    Reuses the VIS-2C construction (all curves drawn once from recorded data),
+    but strips the panel's own slider/seek/timer: the shared clock owns time.
+    """
+
+    def __init__(self, model: PopulationSeriesModel, parent=None):
+        super().__init__(parent)
+        import pyqtgraph as pg
+        from visualization.dashboard import (_VISUAL, _DESCENDING, _COL_L,
+                                             _COL_R, _series_xy)
+        self.model = model
+        self._pg = pg
+        pg.setConfigOptions(antialias=True)
+
+        t0, t1 = model.tick_range
+        self._t0, self._t1 = t0, t1
+
+        lay = QtWidgets.QVBoxLayout(self)
+        title = QtWidgets.QLabel("VIS-2  recorded population dashboard")
+        title.setStyleSheet("font-weight:600;")
+        lay.addWidget(title)
+
+        self._plot = pg.GraphicsLayoutWidget()
+        lay.addWidget(self._plot, stretch=1)
+
+        self._row = 0
+        self._pA = self._add_panel("A. visual populations",
+                                   "mean_rate_hz_per_neuron  (Hz/neuron, 20-ms bin)")
+        for lp, rp in _VISUAL:
+            self._rate(self._pA, lp, _COL_L)
+            self._rate(self._pA, rp, _COL_R)
+
+        self._pB = self._add_panel("B. descending neurons (impulse / raster)",
+                                   "spike = impulse, 20-ms bin")
+        for lp, rp in _DESCENDING:
+            self._impulse(self._pB, lp, _COL_L, +1)
+            self._impulse(self._pB, rp, _COL_R, -1)
+
+        self._pC = self._add_panel("C. Steering V2 decoder -- 200 ms rolling",
+                                   "Hz/neuron (frozen decoder; NOT raw 20-ms)")
+        self._rate(self._pC, "steering_rate_L_200ms", _COL_L, decoder=True)
+        self._rate(self._pC, "steering_rate_R_200ms", _COL_R, decoder=True)
+
+        self._pD = self._add_panel("D. behavior timeline", "state / flags")
+        self._behavior(self._pD)
+
+        for p in (self._pB, self._pC, self._pD):
+            p.setXLink(self._pA)
+
+        self._cursors = []
+        for p in (self._pA, self._pB, self._pC, self._pD):
+            line = pg.InfiniteLine(angle=90, movable=False,
+                                   pen=pg.mkPen((0, 0, 0), width=1,
+                                                style=QtCore.Qt.PenStyle.DashLine))
+            p.addItem(line)
+            self._cursors.append(line)
+
+        self._readout = QtWidgets.QLabel()
+        self._readout.setStyleSheet("font-family:Consolas,monospace; font-size:9pt;")
+        lay.addWidget(self._readout)
+
+        self.last_tick = None
+        self.set_tick(t0)
+
+    # -- construction helpers ------------------------------------------------
+
+    def _add_panel(self, title, ylabel):
+        p = self._plot.addPlot(row=self._row, col=0)
+        self._row += 1
+        p.setTitle(title, size="9pt")
+        p.setLabel("left", ylabel, size="7pt")
+        p.setLabel("bottom", "brain_tick", size="7pt")
+        p.showGrid(x=True, y=True, alpha=0.2)
+        return p
+
+    def _rate(self, plot, name, color, decoder=False):
+        from visualization.dashboard import _series_xy
+        if decoder:
+            ticks = self.model.decoder.brain_tick
+            vals = getattr(self.model.decoder, name)()
+        else:
+            s = self.model.population(name)
+            ticks = s.brain_tick
+            vals = s.mean_rate_hz_per_neuron()
+        x, y = _series_xy(ticks, vals)
+        plot.plot(x, y, pen=self._pg.mkPen(color, width=1.5), name=name)
+
+    def _impulse(self, plot, name, color, side):
+        s = self.model.population(name)
+        ticks = np.asarray(s.brain_tick, dtype=float)
+        spike = np.asarray(s.spike_count_tick(), dtype=float)
+        rate = np.asarray(s.mean_rate_hz_per_neuron(), dtype=float)
+        nz = spike > 0
+        if not nz.any():
+            return
+        xs = np.repeat(ticks[nz], 3)
+        v = rate[nz] * side
+        base = np.zeros((nz.sum(), 3))
+        base[:, 1] = v
+        plot.plot(xs, base.reshape(-1), pen=self._pg.mkPen(color, width=1.2),
+                  connect="pairs", name=name)
+        plot.plot(ticks[nz], v, pen=None,
+                  symbol="t" if side > 0 else "t1", symbolSize=7,
+                  symbolBrush=self._pg.mkBrush(color))
+
+    def _behavior(self, plot):
+        plot.setYRange(-0.5, 1.5)
+        ticks = self.model.decoder.brain_tick
+        states = self.model.behavior.behavior_state()
+        self._state_names = sorted({str(x) for x in states})
+        ymap = {n: float(i) for i, n in enumerate(self._state_names)}
+        yv = np.array([ymap[str(s)] for s in states])
+        plot.plot(np.asarray(ticks, float), yv,
+                  pen=self._pg.mkPen((40, 40, 40), width=1.3))
+        esc = np.asarray(self.model.behavior.escape_cmd(), dtype=bool)
+        if esc.any():
+            plot.plot(np.asarray(ticks, float)[esc], yv[esc], pen=None,
+                      symbol="o", symbolSize=6,
+                      symbolBrush=self._pg.mkBrush((200, 40, 40)))
+
+    # -- passive update ------------------------------------------------------
+
+    def set_tick(self, tick: int):
+        tick = min(max(int(tick), self._t0), self._t1)
+        if tick == self.last_tick:
+            return
+        for line in self._cursors:
+            line.setPos(tick)
+        s = self.model.sample_at(tick)
+        vis = self.model.visual_populations
+        desc = self.model.descending_populations
+        rs = s["fired_record_state"].value
+        lines = [
+            f"tick={tick}  t={s['sim_time']:.3f}s  fired={rs}  "
+            f"state={s['behavior']['behavior_state']}",
+            "  " + "  ".join(
+                f"{n}={s['populations'][n]['mean_rate_hz_per_neuron']:6.2f}"
+                for n in vis),
+            "  " + "  ".join(
+                f"{n}={s['populations'][n]['mean_rate_hz_per_neuron']:6.2f}"
+                for n in desc),
+            f"  dec L={s['decoder']['steering_rate_L_200ms']:6.2f} "
+            f"R={s['decoder']['steering_rate_R_200ms']:6.2f} "
+            f"turn={s['decoder']['turn_cmd']:+.3f} "
+            f"esc={s['decoder']['escape_cmd']}",
+        ]
+        self._readout.setText("\n".join(lines))
+        self.last_tick = tick
+
+    def cursor_text(self) -> str:
+        return self._readout.text()
+
+
+# ===========================================================================
+# VIS-3 -- whole-brain map panel (VisPy)
+# ===========================================================================
+
+class BrainPanel(QtWidgets.QWidget):
+    """Passive whole-brain map. ``set_tick(k)`` updates the active cloud.
+
+    Wraps a VisPy SceneCanvas. The backend MUST already be initialised by the
+    shell (``vispy.use('pyqt6')``) BEFORE this is constructed.
+    """
+
+    def __init__(self, model: WholeBrainActivityModel, parent=None):
+        super().__init__(parent)
+        from vispy import scene
+        from vispy.scene.visuals import Markers
+        from visualization.whole_brain_viewer import (
+            _BG_COLOR, _ACTIVE_COLOR, _BG_SIZE, _ACTIVE_SIZE, _auto_distance)
+
+        self.model = model
+        self._scene = scene
+        self._Markers = Markers
+        self._BG_COLOR, self._ACTIVE_COLOR = _BG_COLOR, _ACTIVE_COLOR
+        self._BG_SIZE, self._ACTIVE_SIZE = _BG_SIZE, _ACTIVE_SIZE
+
+        lay = QtWidgets.QVBoxLayout(self)
+        title = QtWidgets.QLabel("VIS-3  whole-brain activity map")
+        title.setStyleSheet("font-weight:600;")
+        lay.addWidget(title)
+
+        self.canvas = scene.SceneCanvas(keys=None, show=False, bgcolor="white",
+                                        size=(640, 480))
+        lay.addWidget(self.canvas.native, stretch=1)
+        self.view = self.canvas.central_widget.add_view()
+        self.view.camera = "turntable"
+        self.view.camera.fov = 0
+
+        bg = model.background_positions()
+        self.background_count = int(bg.shape[0])
+        self._bg = Markers(parent=self.view.scene)
+        self._bg.set_data(bg, face_color=_BG_COLOR, edge_color=None,
+                          size=_BG_SIZE, symbol="o")
+        self._active = Markers(parent=self.view.scene)
+        self._dummy = (np.asarray(bg[:1], np.float32) if bg.size
+                       else np.zeros((1, 3), np.float32))
+        self._set_active(np.empty((0, 3), np.float32))
+        try:
+            self.view.camera.set_range()   # no-ARG form (see VIS-3C notes)
+        except Exception:
+            self.view.camera.center = tuple(float(x) for x in bg.mean(axis=0))
+            self.view.camera.distance = _auto_distance(bg)
+
+        self._hud = QtWidgets.QLabel()
+        self._hud.setStyleSheet("font-family:Consolas,monospace; font-size:9pt;")
+        lay.addWidget(self._hud)
+
+        self.active_count = 0
+        self.active_unlocated = 0
+        self.last_tick = None
+        self.set_tick(model.tick_range[0])
+
+    def _set_active(self, pts: np.ndarray):
+        if pts.shape[0]:
+            self._active.set_data(np.ascontiguousarray(pts, np.float32),
+                                  face_color=self._ACTIVE_COLOR,
+                                  edge_color=None, size=self._ACTIVE_SIZE,
+                                  symbol="o")
+        else:
+            self._active.set_data(self._dummy.copy(),
+                                  face_color=(0, 0, 0, 0), edge_color=None,
+                                  size=0.5, symbol="o")
+
+    def set_tick(self, tick: int):
+        tick = int(tick)
+        if tick == self.last_tick:
+            return
+        info = self.model.fired_positions(tick)
+        n_total = self.model.n_located + self.model.n_unlocated
+        if not info["recorded"]:
+            self.active_count = 0
+            self.active_unlocated = 0
+            self._set_active(np.empty((0, 3), np.float32))
+            self._hud.setText(
+                "FULL-BRAIN FIRING NOT RECORDED\n"
+                f"Anatomy: {self.model.n_located:,} located / {n_total:,} total"
+                f"   ({self.model.n_unlocated:,} unlocated)")
+            self.last_tick = tick
+            return
+        pts = np.ascontiguousarray(info["positions"], np.float32)
+        self.active_count = int(pts.shape[0])
+        self.active_unlocated = int(info["n_unlocated_active"])
+        self._set_active(pts)
+        self._hud.setText(
+            f"tick={tick}   Fired: {info['n_fired']:,} total  |  "
+            f"{pts.shape[0]:,} located/rendered  |  "
+            f"{self.active_unlocated:,} unlocated\n"
+            f"Anatomy: {self.model.n_located:,} located / {n_total:,} total"
+            f"   ({self.model.n_unlocated:,} unlocated)")
+        self.last_tick = tick
+
+    def render_frame(self):
+        self.canvas.app.process_events()
+        self.canvas.update()
+        self.canvas.app.process_events()
+        return self.canvas.render()
