@@ -1,0 +1,17 @@
+# Normalize line endings so frozen-asset integrity hashes are reproducible.
+#
+# Root cause (found by the Closure-3 fresh-checkout recovery test): the frozen
+# config files under config/ are hashed as RAW BYTES by
+# tests/vis0b_shared_setup.py::assert_frozen_assets (via sha16()). With
+# core.autocrlf=true on Windows and no .gitattributes, a fresh checkout rewrites
+# LF -> CRLF, changing the bytes and failing FROZEN_ASSET_INTEGRITY_FAIL even
+# though nothing about the science changed.
+#
+# Pin these files to LF in the repository and in the working tree so every
+# checkout is byte-identical to the frozen hashes.
+config/calibration/*.json  text eol=lf
+config/*.json              text eol=lf
+
+# Everything else: normalize to LF in the repo (working tree may still be CRLF
+# on Windows; that is fine because nothing byte-hashes general source files).
+* text=auto
