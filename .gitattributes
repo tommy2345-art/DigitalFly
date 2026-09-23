@@ -1,17 +1,23 @@
-# Normalize line endings so frozen-asset integrity hashes are reproducible.
+# Pin frozen-asset line endings so raw-byte integrity hashes are reproducible.
 #
-# Root cause (found by the Closure-3 fresh-checkout recovery test): the frozen
-# config files under config/ are hashed as RAW BYTES by
-# tests/vis0b_shared_setup.py::assert_frozen_assets (via sha16()). With
-# core.autocrlf=true on Windows and no .gitattributes, a fresh checkout rewrites
-# LF -> CRLF, changing the bytes and failing FROZEN_ASSET_INTEGRITY_FAIL even
-# though nothing about the science changed.
+# Context (found by the Closure-3 fresh-checkout recovery test):
+# tests/vis0b_shared_setup.py::assert_frozen_assets hashes the config files as
+# RAW BYTES (sha16). With core.autocrlf=true on Windows and no .gitattributes, a
+# fresh checkout rewrites line endings, changing the bytes and failing
+# FROZEN_ASSET_INTEGRITY_FAIL. The original working tree passed only because it
+# had never been re-checked-out.
 #
-# Pin these files to LF in the repository and in the working tree so every
-# checkout is byte-identical to the frozen hashes.
-config/calibration/*.json  text eol=lf
-config/*.json              text eol=lf
+# The four frozen files were authored with INCONSISTENT line endings, and the
+# frozen hashes bake that in. So we pin each to the exact form its hash expects.
+# (Verified against the canonical working tree on 2026-09-23.)
 
-# Everything else: normalize to LF in the repo (working tree may still be CRLF
-# on Windows; that is fine because nothing byte-hashes general source files).
-* text=auto
+# CRLF on disk (frozen hashes ccf56fac / 0826c75e / 60ebbecf)
+config/vision_encoder_v1.json       -text
+config/steering_decoder_v2.json     -text
+config/behavior_runtime_v1.1.json   -text
+
+# LF on disk (frozen hash 87623ce2)
+config/calibration/motor_calibration.json  -text
+
+# Do not let git touch any other config JSON (keep bytes stable).
+config/**  -text
