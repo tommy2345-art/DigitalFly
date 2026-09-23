@@ -42,6 +42,18 @@ from .snapshot import (
     DecoderBehavior,
     freeze_array,
 )
+from .run_metadata import (
+    RunMetadata,
+    PopulationDefinition,
+    SCHEMA_VERSION,
+    DEFAULT_CHUNK_BRAIN_TICKS,
+    build_run_metadata,
+    resolve_populations_from_connectome,
+    sha256_file,
+    sha256_rows,
+)
+from .recorder import TelemetryRecorder, RecorderError, STREAMS
+from .reader import RecordedRun, RecordedStream, read_run, IncompleteRunError, RecordingFormatError
 
 __all__ = [
     "STATE_SOURCE_POLICY",
@@ -65,4 +77,20 @@ __all__ = [
     "NeuralPopulations",
     "DecoderBehavior",
     "freeze_array",
+    "RunMetadata",
+    "PopulationDefinition",
+    "SCHEMA_VERSION",
+    "DEFAULT_CHUNK_BRAIN_TICKS",
+    "build_run_metadata",
+    "resolve_populations_from_connectome",
+    "sha256_file",
+    "sha256_rows",
+    "TelemetryRecorder",
+    "RecorderError",
+    "STREAMS",
+    "RecordedRun",
+    "RecordedStream",
+    "read_run",
+    "IncompleteRunError",
+    "RecordingFormatError",
 ]

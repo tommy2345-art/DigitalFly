@@ -49,7 +49,9 @@ def build(source_qpos, source_qvel):
             controller_step_count=160, physics_step_count=1600,
         ),
         body=BodyState(
-            qpos=source_qpos, qvel=source_qvel,
+            joint_angles=source_qpos, joint_velocities=source_qvel,
+            body_positions=np.zeros((3, 3)), body_rotations=np.tile(
+                np.array([1.0, 0.0, 0.0, 0.0]), (3, 1)),
             thorax_position=np.array([1.0, 2.0, 3.0]),
             thorax_quaternion=np.array([1.0, 0.0, 0.0, 0.0]),
             yaw=0.1, yaw_rate=0.0, forward_speed=0.5,
@@ -92,23 +94,23 @@ def main():
     print("=" * 74)
 
     print("\n[1] copy semantics: snapshot decoupled from source buffer")
-    src_qpos = np.arange(7, dtype=np.float64)
-    src_qvel = np.arange(7, dtype=np.float64) * 0.5
+    src_qpos = np.arange(66, dtype=np.float64)
+    src_qvel = np.arange(66, dtype=np.float64) * 0.5
     snap = build(src_qpos, src_qvel)
 
     src_qpos[0] = 999.0
     src_qvel[0] = 999.0
     check("source mutation does NOT leak into snapshot",
-          snap.body.qpos[0] != 999.0 and snap.body.qvel[0] != 999.0,
-          f"qpos[0]={snap.body.qpos[0]}")
+          snap.body.joint_angles[0] != 999.0 and snap.body.joint_velocities[0] != 999.0,
+          f"joint_angles[0]={snap.body.joint_angles[0]}")
 
     print("\n[2] immutability: snapshot arrays cannot be written")
     try:
-        snap.body.qpos[0] = 123.0
+        snap.body.joint_angles[0] = 123.0
         raised = False
     except ValueError:
         raised = True
-    check("writing snapshot.body.qpos raises", raised)
+    check("writing snapshot.body.joint_angles raises", raised)
 
     # HONEST ASSERTION. flags.writeable is REVERSIBLE in NumPy for arrays that
     # own their data, so "cannot re-enable writes" is NOT a property we can
@@ -116,17 +118,17 @@ def main():
     # re-enabling writes only ever touches the snapshot's OWN memory -- the
     # simulation buffer is severed by the copy. So: (a) forcing writes works,
     # (b) but it does not alias the source, and (c) tampering is detectable.
-    alias_qpos = np.arange(7, dtype=np.float64)
-    probe = build(alias_qpos, np.zeros(7))
-    probe.body.qpos.flags.writeable = True
-    probe.body.qpos[0] = 123.0
+    alias_qpos = np.arange(66, dtype=np.float64)
+    probe = build(alias_qpos, np.zeros(66))
+    probe.body.joint_angles.flags.writeable = True
+    probe.body.joint_angles[0] = 123.0
     check("forcible tamper affects ONLY the snapshot copy",
-          probe.body.qpos[0] == 123.0 and alias_qpos[0] == 0.0,
-          f"snapshot={probe.body.qpos[0]} source={alias_qpos[0]}")
+          probe.body.joint_angles[0] == 123.0 and alias_qpos[0] == 0.0,
+          f"snapshot={probe.body.joint_angles[0]} source={alias_qpos[0]}")
 
     detected = find_writeable_arrays(probe)
     check("tampering is detectable via find_writeable_arrays",
-          "TelemetrySnapshot.body.qpos" in detected, str(detected))
+          "TelemetrySnapshot.body.joint_angles" in detected, str(detected))
 
     print("\n[3] deep-freeze audit walks every field")
     try:

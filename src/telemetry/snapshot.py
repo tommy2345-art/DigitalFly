@@ -116,23 +116,46 @@ class TickLifecycle:
 
 @dataclass(frozen=True)
 class BodyState:
-    """Body pose/velocity for this tick.
+    """Body kinematics for this tick, as the frozen runtime exposes them.
 
     CANONICAL TIMING SEMANTICS (addendum section 3):
 
-        body[k] is the pose that PRODUCED vision[k].
+        body[k] is the state that PRODUCED vision[k].
 
     It is the state BEFORE this tick's command is applied, NOT the state after.
-    The command at tick k is applied over [t_k, t_(k+1)); the resulting pose
-    appears as body[k+1]. Exactly one body pose is stored per row.
+    The command at tick k is applied over [t_k, t_(k+1)); the resulting state
+    appears as body[k+1]. Exactly one body state is stored per row.
 
-    qpos/qvel are the replay source of truth. thorax_* and yaw/yaw_rate are
-    convenience projections for dashboards -- the dependency runs
-    qpos -> yaw, never the reverse; a viewer must not rebuild the body from yaw.
+    SOURCE OF TRUTH -- corrected against the real FlyGym API
+    -------------------------------------------------------
+    An earlier draft of this schema used ``qpos``/``qvel``, copied from the
+    underlying MuJoCo model. That was wrong: FlyGym's ``Simulation`` exposes NO
+    public qpos/qvel accessor. The internals (``_intern_qposadrs_by_fly``) are
+    private and are not a stable interface. Recording qpos would have meant
+    reaching into FlyGym internals, which the observer boundary forbids.
+
+    The frozen runtime's actual, public, per-tick-usable kinematics are:
+
+        get_joint_angles(fly)      -> (n_jointdofs,)        66 for this model
+        get_joint_velocities(fly)  -> (n_jointdofs,)        66
+        get_body_positions(fly)    -> (n_bodies, 3)         69 x 3
+        get_body_rotations(fly)    -> (n_bodies, 4) wxyz    69 x 4
+
+    ``joint_angles`` + ``joint_velocities`` + ``body_positions`` +
+    ``body_rotations`` are therefore the replay source of truth: together they
+    fully determine the rendered pose, and all four are cheap array reads with
+    no side effects. ``thorax_*`` and ``yaw``/``yaw_rate`` are convenience
+    projections for dashboards -- the dependency runs kinematics -> yaw, never
+    the reverse; a viewer must not rebuild the body from yaw alone.
+
+    Sizes are NOT asserted here (they are model properties recorded in the
+    manifest); only structural shape rules are enforced.
     """
 
-    qpos: np.ndarray
-    qvel: np.ndarray
+    joint_angles: np.ndarray             # (n_jointdofs,)
+    joint_velocities: np.ndarray         # (n_jointdofs,)
+    body_positions: np.ndarray           # (n_bodies, 3)
+    body_rotations: np.ndarray           # (n_bodies, 4) wxyz
 
     thorax_position: np.ndarray          # (3,)
     thorax_quaternion: np.ndarray        # (4,) wxyz
@@ -141,13 +164,35 @@ class BodyState:
     forward_speed: float
 
     def __post_init__(self):
-        object.__setattr__(self, "qpos", _frozen(self.qpos))
-        object.__setattr__(self, "qvel", _frozen(self.qvel))
+        object.__setattr__(self, "joint_angles", _frozen(self.joint_angles))
+        object.__setattr__(self, "joint_velocities", _frozen(self.joint_velocities))
+        object.__setattr__(self, "body_positions", _frozen(self.body_positions))
+        object.__setattr__(self, "body_rotations", _frozen(self.body_rotations))
         object.__setattr__(self, "thorax_position", _frozen(self.thorax_position))
         object.__setattr__(self, "thorax_quaternion", _frozen(self.thorax_quaternion))
-        if self.qpos.shape != self.qvel.shape:
+
+        if self.joint_angles.ndim != 1:
+            raise ValueError(f"joint_angles must be 1-D; got {self.joint_angles.shape}")
+        if self.joint_velocities.ndim != 1:
+            raise ValueError(f"joint_velocities must be 1-D; got {self.joint_velocities.shape}")
+        if self.joint_angles.size != self.joint_velocities.size:
             raise ValueError(
-                f"qpos/qvel shape mismatch: {self.qpos.shape} vs {self.qvel.shape}")
+                f"joint_angles/joint_velocities size mismatch: "
+                f"{self.joint_angles.size} vs {self.joint_velocities.size}")
+        if self.body_positions.ndim != 2 or self.body_positions.shape[1] != 3:
+            raise ValueError(
+                f"body_positions must be (n_bodies, 3); got {self.body_positions.shape}")
+        if (self.body_rotations.ndim != 2 or self.body_rotations.shape[1] != 4
+                or self.body_rotations.shape[0] != self.body_positions.shape[0]):
+            raise ValueError(
+                f"body_rotations must be (n_bodies, 4) matching body_positions; "
+                f"got {self.body_rotations.shape} vs {self.body_positions.shape}")
+        if self.thorax_position.shape != (3,):
+            raise ValueError(
+                f"thorax_position must be (3,); got {self.thorax_position.shape}")
+        if self.thorax_quaternion.shape != (4,):
+            raise ValueError(
+                f"thorax_quaternion must be (4,); got {self.thorax_quaternion.shape}")
 
 
 # ---------------------------------------------------------------------------
