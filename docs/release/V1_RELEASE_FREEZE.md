@@ -55,8 +55,17 @@ $env:STEP7B_MINUTES="10"; .\.venv\Scripts\python.exe tests\step7b_soak.py
 6C   Final unseen system-integrity hold-out:          PASS (seeds 3000-3004 burned/sealed)
 7A   Full-system performance profile:                 PERFORMANCE LIMITATION (~0.25x)
 7B   10 min soak:                                      PASS
-7B   1 h soak:                                         (pending)
+7B   1 h soak:                                         PASS
 7C   Restart / state recovery:                         PASS
+```
+
+## Deployment acceptance (all PASS)
+
+```
+7A performance profile    PERFORMANCE LIMITATION (~0.25x realtime; documented, non-blocking)
+7B 10-min soak            PASS (nan=0; RAM/VRAM bounded; RTF ratio 0.867)
+7B 1-hour soak            PASS (nan=0; RAM/VRAM flat; RTF ratio 0.95; no leak/accumulation)
+7C restart/recovery       PASS (recoverable restart; not bit-exact continuation)
 ```
 
 ## Positioning (see KNOWN_LIMITATIONS.md)
