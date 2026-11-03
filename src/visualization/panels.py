@@ -286,25 +286,44 @@ class BrainPanel(QtWidgets.QWidget):
 
     Wraps a VisPy SceneCanvas. The backend MUST already be initialised by the
     shell (``vispy.use('pyqt6')``) BEFORE this is constructed.
+
+    A1 (V1.2): optional anatomical presentation. Default OFF leaves the VIS-3
+    behaviour byte-identical (grey cloud, red active). Turning it on only
+    re-styles / filters the STATIC background; the active (fired) set and the
+    reported tick never change.
     """
 
-    def __init__(self, model: WholeBrainActivityModel, parent=None):
+    def __init__(self, model: WholeBrainActivityModel, parent=None,
+                 anatomy: bool = False):
         super().__init__(parent)
         from vispy import scene
         from vispy.scene.visuals import Markers
         from visualization.whole_brain_viewer import (
-            _BG_COLOR, _ACTIVE_COLOR, _BG_SIZE, _ACTIVE_SIZE, _auto_distance)
+            _BG_COLOR, _ACTIVE_COLOR, _BG_SIZE, _ACTIVE_SIZE, _auto_distance,
+            _HIGHLIGHT_COLOR)
+        from visualization.anatomy import AnatomyModel
 
         self.model = model
         self._scene = scene
         self._Markers = Markers
         self._BG_COLOR, self._ACTIVE_COLOR = _BG_COLOR, _ACTIVE_COLOR
         self._BG_SIZE, self._ACTIVE_SIZE = _BG_SIZE, _ACTIVE_SIZE
+        self._HIGHLIGHT_COLOR = _HIGHLIGHT_COLOR
+        self._auto_distance = _auto_distance
+
+        self.anatomy = AnatomyModel(model, level="compartment")
+        self.anatomy_on = False
+        self._visible = None
+        self._side = "ALL"
+        self._highlight_rows = None
+        self.region_activity = {}
+        self._baseline = None
 
         lay = QtWidgets.QVBoxLayout(self)
         title = QtWidgets.QLabel("VIS-3  whole-brain activity map")
         title.setStyleSheet("font-weight:600;")
         lay.addWidget(title)
+        lay.addWidget(self._build_experimental_controls())
 
         self.canvas = scene.SceneCanvas(keys=None, show=False, bgcolor="white",
                                         size=(640, 480))
@@ -315,6 +334,7 @@ class BrainPanel(QtWidgets.QWidget):
 
         bg = model.background_positions()
         self.background_count = int(bg.shape[0])
+        self._bg_rows = np.asarray(model.background_row_indices(), dtype=np.int64)
         self._bg = Markers(parent=self.view.scene)
         self._bg.set_data(bg, face_color=_BG_COLOR, edge_color=None,
                           size=_BG_SIZE, symbol="o")
@@ -328,6 +348,11 @@ class BrainPanel(QtWidgets.QWidget):
             self.view.camera.center = tuple(float(x) for x in bg.mean(axis=0))
             self.view.camera.distance = _auto_distance(bg)
 
+        self.legend = QtWidgets.QLabel()
+        self.legend.setStyleSheet("font-size:8pt;")
+        self.legend.setVisible(False)
+        lay.addWidget(self.legend)
+
         self._hud = QtWidgets.QLabel()
         self._hud.setStyleSheet("font-family:Consolas,monospace; font-size:9pt;")
         lay.addWidget(self._hud)
@@ -336,6 +361,125 @@ class BrainPanel(QtWidgets.QWidget):
         self.active_unlocated = 0
         self.last_tick = None
         self.set_tick(model.tick_range[0])
+        if anatomy:
+            self.set_anatomy(True)
+
+    # -- A1 controls ---------------------------------------------------------
+
+    def _build_experimental_controls(self) -> QtWidgets.QWidget:
+        from visualization.anatomy import COMPARTMENT_GROUPS
+        box = QtWidgets.QWidget()
+        row = QtWidgets.QHBoxLayout(box)
+        row.setContentsMargins(0, 0, 0, 0)
+
+        self.chk_anatomy = QtWidgets.QCheckBox("anatomy colours")
+        self.chk_anatomy.stateChanged.connect(
+            lambda _s: self.set_anatomy(self.chk_anatomy.isChecked()))
+        row.addWidget(self.chk_anatomy)
+
+        self.cmb_layer = QtWidgets.QComboBox()
+        self.cmb_layer.addItem("all layers", None)
+        for key, label, *_ in COMPARTMENT_GROUPS:
+            self.cmb_layer.addItem(label, [key])
+        self.cmb_layer.addItem("descending + ascending",
+                               ["DESCENDING", "ASCENDING"])
+        self.cmb_layer.currentIndexChanged.connect(lambda _i: self._apply_filters())
+        row.addWidget(self.cmb_layer)
+
+        self.cmb_side = QtWidgets.QComboBox()
+        for lab, val in (("L+R", "ALL"), ("L", "L"), ("R", "R")):
+            self.cmb_side.addItem(lab, val)
+        self.cmb_side.currentIndexChanged.connect(lambda _i: self._apply_filters())
+        row.addWidget(self.cmb_side)
+
+        self.cmb_view = QtWidgets.QComboBox()
+        self.cmb_view.addItem("view: whole", None)
+        for name, lab in (("BRAIN", "brain"), ("OPTIC_LOBE", "optic lobe"),
+                          ("CENTRAL_BRAIN", "central brain"), ("VNC", "VNC"),
+                          ("DESCENDING", "descending"), ("HIGHWAY", "highway")):
+            self.cmb_view.addItem(lab, name)
+        self.cmb_view.currentIndexChanged.connect(lambda _i: self._apply_preset())
+        row.addWidget(self.cmb_view)
+        row.addStretch(1)
+        return box
+
+    def set_anatomy(self, on: bool):
+        keep = self.last_tick if self.last_tick is not None else self.model.tick_range[0]
+        self.anatomy_on = bool(on)
+        self.legend.setVisible(self.anatomy_on)
+        self._refresh_background()
+        self._refresh_legend()
+        self.last_tick = None
+        self.set_tick(keep)
+
+    def _apply_filters(self):
+        if not self.anatomy_on:
+            return
+        keep = self.last_tick if self.last_tick is not None else self.model.tick_range[0]
+        self._visible = self.cmb_layer.currentData()
+        self._side = self.cmb_side.currentData()
+        self._refresh_background()
+        self._refresh_legend()
+        self.last_tick = None
+        self.set_tick(keep)
+
+    def _apply_preset(self):
+        name = self.cmb_view.currentData()
+        presets = self.anatomy.camera_presets()
+        if name is None:
+            try:
+                self.view.camera.set_range()
+            except Exception:
+                pass
+            return
+        p = presets.get(name)
+        if p is None:
+            return
+        self.view.camera.center = tuple(float(v) for v in p["center"])
+        self.view.camera.distance = float(p["distance"])
+        self.view.camera.fov = 0
+
+    def _refresh_background(self):
+        if not self.anatomy_on:
+            pos = self.model.background_positions()
+            self._bg.set_data(pos, face_color=self._BG_COLOR, edge_color=None,
+                              size=self._BG_SIZE, symbol="o")
+            self._bg_rows = np.asarray(self.model.background_row_indices(),
+                                       dtype=np.int64)
+            self.background_count = int(pos.shape[0])
+            return
+        bg = self.anatomy.background(visible_regions=self._visible,
+                                     side=self._side,
+                                     highlight_rows=self._highlight_rows,
+                                     highlight_color=self._HIGHLIGHT_COLOR)
+        if bg["positions"].shape[0]:
+            self._bg.set_data(bg["positions"], face_color=bg["colors"],
+                              edge_color=None, size=self._BG_SIZE, symbol="o")
+        else:
+            self._bg.set_data(self._dummy.copy(), face_color=(0, 0, 0, 0),
+                              edge_color=None, size=0.5, symbol="o")
+        self._bg_rows = np.asarray(bg["row_indices"], dtype=np.int64)
+        self.background_count = int(bg["n_visible"])
+
+    def _refresh_legend(self):
+        if not self.anatomy_on:
+            return
+        parts = []
+        for key, label, n_total, rgba, _derived in [
+                (r.key, r.label, r.n_total, r.color, r.derived)
+                for r in self.anatomy.region_table()]:
+            if self._visible is not None and key not in self._visible:
+                continue
+            r, g, b = (int(round(255 * c)) for c in rgba[:3])
+            shown = self.anatomy.region_table()
+            n_loc = next(x.n_located for x in shown if x.key == key)
+            parts.append(
+                f'<span style="background-color:rgb({r},{g},{b});">'
+                f'&nbsp;&nbsp;&nbsp;</span>&nbsp;{label} '
+                f'<span style="color:#666;">{n_total:,} ({n_loc:,} loc)</span>')
+        parts.append("<i>compartments DERIVED from superclass "
+                     "&mdash; not a neuropil annotation</i>")
+        self.legend.setText("&nbsp;&nbsp;".join(parts))
 
     def _set_active(self, pts: np.ndarray):
         if pts.shape[0]:
@@ -354,6 +498,8 @@ class BrainPanel(QtWidgets.QWidget):
             return
         info = self.model.fired_positions(tick)
         n_total = self.model.n_located + self.model.n_unlocated
+        self.region_activity = (self.anatomy.region_activity(tick, side=self._side)
+                                if (self.anatomy_on and info["recorded"]) else {})
         if not info["recorded"]:
             self.active_count = 0
             self.active_unlocated = 0
@@ -368,13 +514,24 @@ class BrainPanel(QtWidgets.QWidget):
         self.active_count = int(pts.shape[0])
         self.active_unlocated = int(info["n_unlocated_active"])
         self._set_active(pts)
-        self._hud.setText(
-            f"tick={tick}   Fired: {info['n_fired']:,} total  |  "
-            f"{pts.shape[0]:,} located/rendered  |  "
-            f"{self.active_unlocated:,} unlocated\n"
-            f"Anatomy: {self.model.n_located:,} located / {n_total:,} total"
-            f"   ({self.model.n_unlocated:,} unlocated)")
+        text = (f"tick={tick}   Fired: {info['n_fired']:,} total  |  "
+                f"{pts.shape[0]:,} located/rendered  |  "
+                f"{self.active_unlocated:,} unlocated\n"
+                f"Anatomy: {self.model.n_located:,} located / {n_total:,} total"
+                f"   ({self.model.n_unlocated:,} unlocated)")
+        if self.anatomy_on and self.region_activity:
+            text += "\n" + self._region_line()
+        self._hud.setText(text)
         self.last_tick = tick
+
+    def _region_line(self) -> str:
+        """One line: per-region fired count / located fraction, this tick."""
+        labels = {r.key: r.label for r in self.anatomy.region_table()}
+        items = [(labels.get(k, k), v["fired"], v["fraction"], v["fired_unlocated"])
+                 for k, v in self.region_activity.items()]
+        items.sort(key=lambda x: x[2], reverse=True)
+        return "  ".join(f"{lab}={fired:,}({frac*100:.1f}%)"
+                         for lab, fired, frac, _u in items)
 
     def render_frame(self):
         self.canvas.app.process_events()

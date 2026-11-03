@@ -190,6 +190,49 @@ LC10a-R yaw (rad/s): +0.146 +0.292 +0.644 +0.912 +0.860   (v = 0.1..0.8)
 - After final freeze, a Step 6 closed-loop problem must be traced to the sensory
   encoder / environment mapping FIRST, not back into this decoder.
 
+## Anatomical presentation (V1.2 A1)
+
+An optional, read-only anatomy layer over the whole-brain map. Default OFF keeps
+VIS-3 behaviour identical (grey cloud, red active).
+
+Derived from fields already in `brain.npz`:
+
+| compartment (DERIVED from `superclass`) | neurons | located |
+|---|---:|---:|
+| Optic lobe | 105,267 | 91,457 |
+| Central brain | 37,229 | 32,249 |
+| Ventral nerve cord | 20,429 | 13,772 |
+| Ascending | 2,393 | 1,847 |
+| Descending | 1,332 | 1,312 |
+| Other / ENS | 50 | 1 |
+
+Compartments are a **label organisation, not a neuropil annotation**. No EM
+volume, mesh or region atlas is used. 26,062 neurons have no coordinate and are
+never plotted.
+
+Interactive:
+
+```powershell
+$env:FLY_DATA="D:\DigitalFly\data\flybrain"
+.\.venv-vis\Scripts\python.exe -X utf8 src\visualization\whole_brain_viewer.py `
+    recordings\demo\v1.1_canonical_full --anatomy --preset BRAIN
+# flags: --anatomy --anatomy-level compartment|superclass
+#        --regions DESCENDING,ASCENDING --side L|R|ALL --preset <name>
+```
+
+In the cockpit: option 2, then tick `anatomy colours`.
+
+Analysis report (region table + per-tick activity):
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts\a1_anatomy_report.py `
+    recordings\demo\v1.1_canonical_full
+```
+
+Gate: `.venv-vis\Scripts\python.exe -X utf8 tests\a1_anatomy_gate.py`
+(`A1_ANATOMY_PASS`, 58/58). Docs: `docs/release/v1.2_a1_anatomy_scope.md`,
+`docs/release/v1.2_a1_anatomy_result.md`.
+
 ## Roadmap (implementation order)
 
 Revised after review (Step 2.5 inserted; Step 3 split into 3A/3B).
@@ -217,6 +260,10 @@ Revised after review (Step 2.5 inserted; Step 3 split into 3A/3B).
 6. Vision/touch -> brain -> body closed loop.
 7. Looming assay (control / LC4 silence / LPLC2 silence / DNp01 silence).
 8. 10-min / 1-hour stability.
+
+V1.2 A1: anatomical presentation (compartments / layer+side filters / camera
+presets / per-region activity) - done, `A1_ANATOMY_PASS` 58/58, additive and
+read-only; no frozen artefact touched.
 
 **First milestone (reached 2026-09-21):** identical stimuli reproducibly produce
 distinguishable, lateralised MaleCNS descending activity that the calibrated

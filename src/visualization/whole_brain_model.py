@@ -167,6 +167,29 @@ class WholeBrainActivityModel:
     def background_row_indices(self) -> np.ndarray:
         return self._bg_indices
 
+    # -- raw per-neuron metadata (read-only pass-through) -------------------
+
+    def positions(self) -> np.ndarray:
+        """Full (N, 3) position array, NaN where a neuron has no coordinate."""
+        return self._positions
+
+    def ids(self) -> np.ndarray:
+        """MaleCNS neuron IDs, row-aligned with the fired id space."""
+        return self._ids
+
+    def cell_types(self) -> np.ndarray:
+        return self._cell_type
+
+    def sides(self) -> np.ndarray:
+        return self._side
+
+    def superclasses(self) -> np.ndarray:
+        return self._superclass
+
+    def located_mask(self) -> np.ndarray:
+        """Boolean (N,): True iff all three coordinates are finite."""
+        return self._located
+
     # -- activity per tick --------------------------------------------------
 
     def tick(self, k: int) -> int:
