@@ -144,12 +144,17 @@ python tests\ci_static_checks.py
 .\scripts\run.ps1 4
 ```
 
-The A1 anatomy gate needs the data and a FULL_BRAIN recording:
+The A1 anatomy gate needs the data and a FULL_BRAIN recording. After downloading the
+canonical demo assets, pass that recording explicitly:
 
 ```powershell
 $env:FLY_DATA = "$PWD\data\flybrain"
-.\.venv-vis\Scripts\python.exe -X utf8 tests\a1_anatomy_gate.py
+.\scripts\fetch_demo_assets.ps1
+.\.venv-vis\Scripts\python.exe -X utf8 tests\a1_anatomy_gate.py recordings\demo\v1.1_canonical_full
 ```
+
+The original audit recording `recordings\vis2a1\run_full` is the default if no path is
+given, but it is not distributed with the repository.
 
 Most other tests are standalone gate scripts under `tests\`. Many require a GPU,
 the connectome data, and/or a recording. They are not all run by `run.ps1 4`.

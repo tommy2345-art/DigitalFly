@@ -24,7 +24,14 @@ A1-13  no unlocated neuron is ever given a plotted position
 A1-14  real GL frame renders region colours (isolated subprocess, best-effort)
 
 Usage:
-    .venv-vis\\Scripts\\python.exe -X utf8 tests\\a1_anatomy_gate.py
+    .venv-vis\\Scripts\\python.exe -X utf8 tests\\a1_anatomy_gate.py [recording]
+
+The recording defaults to recordings\\vis2a1\\run_full (the original audit
+recording). The canonical demo recording also works after fetching the demo
+assets:
+
+    .venv-vis\\Scripts\\python.exe -X utf8 tests\\a1_anatomy_gate.py ^
+        recordings\\demo\\v1.1_canonical_full
 """
 from __future__ import annotations
 
@@ -59,11 +66,20 @@ def _dir_hash(root: Path) -> str:
 
 
 def main():
-    rec = REPO / "recordings" / "vis2a1" / "run_full"
+    rec = (Path(sys.argv[1]).expanduser().resolve() if len(sys.argv) > 1
+           else REPO / "recordings" / "vis2a1" / "run_full")
     print("=" * 72)
     print("V1.2 A1 -- ANATOMICAL PRESENTATION GATE")
     print(f"  recording: {rec}")
     print("=" * 72)
+    if not rec.is_dir():
+        print("  A1_ANATOMY_FAIL: recording directory not found.")
+        print("  Fetch the canonical demo first with "
+              ".\\scripts\\fetch_demo_assets.ps1, then run:")
+        print("    .venv-vis\\Scripts\\python.exe -X utf8 "
+              "tests\\a1_anatomy_gate.py recordings\\demo\\v1.1_canonical_full")
+        print("=" * 72)
+        return 1
 
     import telemetry as tel
     from visualization.whole_brain_model import WholeBrainActivityModel
@@ -345,13 +361,15 @@ def main():
     # ---- A1-14 GL frame ---------------------------------------------------
     print("\n[A1-14] real GL frame with anatomy colours (isolated subprocess)")
     import subprocess
+    out_dir = REPO / "recordings" / "a1_gate"
+    out_dir.mkdir(parents=True, exist_ok=True)
     probe = (
         "import sys; sys.path.insert(0,'src')\n"
         "import vispy; vispy.use('glfw')\n"
         "import telemetry as tel, numpy as np, imageio.v3 as iio\n"
         "from visualization.whole_brain_model import WholeBrainActivityModel\n"
         "from visualization.whole_brain_viewer import WholeBrainViewer\n"
-        "run=tel.read_run('recordings/vis2a1/run_full')\n"
+        "run=tel.read_run(sys.argv[1])\n"
         "m=WholeBrainActivityModel(run)\n"
         "v=WholeBrainViewer(m,persistence=0,anatomy=True)\n"
         "v.set_camera_preset('WHOLE')\n"
@@ -363,24 +381,25 @@ def main():
         "orange=int(((r>180)&(gg>100)&(b<90)).sum())\n"
         "red=int(((r>150)&(r-gg>60)&(r-b>60)).sum())\n"
         "nw=int((g.mean(axis=2)<250).sum())\n"
-        "iio.imwrite('recordings/vis2a1/a1_anatomy_frame.png', img)\n"
+        "iio.imwrite(sys.argv[2]+'/a1_anatomy_frame.png', img)\n"
         "v.set_visible_regions(['OPTIC_LOBE','CENTRAL_BRAIN'])\n"
         "v.set_camera_preset('BRAIN')\n"
         "f=v.render_frame(); fg=f[...,:3].astype(int)\n"
         "fr,fgc,fb=fg[...,0],fg[...,1],fg[...,2]\n"
         "fred=int(((fr>150)&(fr-fgc>60)&(fr-fb>60)).sum())\n"
-        "iio.imwrite('recordings/vis2a1/a1_brain.png', f)\n"
+        "iio.imwrite(sys.argv[2]+'/a1_brain.png', f)\n"
         "v.set_visible_regions(['DESCENDING','ASCENDING'])\n"
         "v.set_camera_preset('HIGHWAY')\n"
         "h=v.render_frame(); hg=h[...,:3].astype(int)\n"
         "hr,hgc,hb=hg[...,0],hg[...,1],hg[...,2]\n"
         "hred=int(((hr>150)&(hr-hgc>60)&(hr-hb>60)).sum())\n"
-        "iio.imwrite('recordings/vis2a1/a1_highway.png', h)\n"
+        "iio.imwrite(sys.argv[2]+'/a1_highway.png', h)\n"
         "print('A1FOCUS', hred, fred, v.active_count, v.active_hidden_by_focus)\n"
         "print('A1FRAME', nw, blue, green, orange, red)\n"
     )
     try:
-        out = subprocess.run([sys.executable, "-X", "utf8", "-c", probe],
+        out = subprocess.run([sys.executable, "-X", "utf8", "-c", probe,
+                              str(rec), str(out_dir)],
                              capture_output=True, text=True, cwd=str(REPO),
                              timeout=240)
         focus_line = [l for l in out.stdout.splitlines()
@@ -406,7 +425,7 @@ def main():
                       f"red={hred}")
                 check("focused view discloses the out-of-focus fired count",
                       act > 0 and hid >= 0, f"shown={act} hidden={hid}")
-            print(f"      wrote recordings/vis2a1/a1_anatomy_frame.png "
+            print(f"      wrote {out_dir / 'a1_anatomy_frame.png'} "
                   f"(nw={nw} blue={blue} green={green} orange={orange} red={red})")
         else:
             print("      GL subprocess produced no frame (non-fatal): "

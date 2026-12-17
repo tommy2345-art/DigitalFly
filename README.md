@@ -189,8 +189,9 @@ python tests\ci_static_checks.py
 # Environment check: CUDA, version pins, data files, brain and body
 .\scripts\run.ps1 4
 
-# V1.2 A1 anatomical presentation gate (requires data + a recording)
-.\.venv-vis\Scripts\python.exe -X utf8 tests\a1_anatomy_gate.py
+# V1.2 A1 anatomical presentation gate (requires data + a recording).
+# Fetch the canonical demo assets first if you have not already done so.
+.\.venv-vis\Scripts\python.exe -X utf8 tests\a1_anatomy_gate.py recordings\demo\v1.1_canonical_full
 ```
 
 The A1 gate currently reports `A1_ANATOMY_PASS` (65/65). The V1.1.1 release closure
