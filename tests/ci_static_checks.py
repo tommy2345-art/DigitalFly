@@ -32,6 +32,8 @@ FROZEN_ASSETS = {
     "config/steering_decoder_v2.json": "ccf56fac1798fa8b",
     "config/behavior_runtime_v1.1.json": "60ebbecfeab23b04",
     "config/calibration/motor_calibration.json": "87623ce2a7e70132",
+    # Required simulation input (eye layout), not an experiment output.
+    "logs/step6a0/ommatidia_centroids.npy": "66c7b2361fcd8a4c",
 }
 
 REQUIRED_FILES = [
@@ -53,6 +55,7 @@ REQUIRED_FILES = [
     "scripts/fetch_demo_assets.ps1",
     "docs/KNOWN_LIMITATIONS.md",
     "docs/assets/demo_preview.gif",
+    "logs/step6a0/ommatidia_centroids.npy",
 ]
 
 # Files that are part of the public interface and must stay portable.

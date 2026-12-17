@@ -27,6 +27,8 @@ recordings/
 # --- raw experiment payloads (keep .json/.csv summaries, drop heavy binaries) ---
 logs/**/*.npz
 logs/**/*.npy
+# The step-6A0 ommatidia layout is a required simulation input, not a run log.
+!logs/step6a0/ommatidia_centroids.npy
 
 # --- mutable runtime state (per-instance, NOT source truth) ---
 state/

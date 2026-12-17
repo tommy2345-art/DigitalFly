@@ -167,6 +167,8 @@ tests/               standalone verification gates and materialized checks
 config/              frozen parameters, calibration, seed registry
 docs/                release notes, pre-registered gates, limitations, user guide
 docs/assets/         screenshots used by this README
+logs/                tracked summaries; logs/step6a0/ommatidia_centroids.npy is a
+                     required simulation input; heavy .npy/.npz payloads are ignored
 data/                downloaded connectome data (ignored by Git)
 recordings/          recordings and demo media (ignored by Git)
 state/               disposable runtime state (ignored by Git)
