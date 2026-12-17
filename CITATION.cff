@@ -4,7 +4,7 @@ message: >-
   upstream connectome, brain runtime, and body-model resources listed in
   THIRD_PARTY_NOTICES.md.
 title: DigitalFly
-version: 1.2.0-a1
+version: 1.2.0-a1-r1
 date-released: 2026-12-17
 license: Apache-2.0
 repository-code: https://github.com/tommy2345-art/DigitalFly

@@ -33,6 +33,9 @@ distributed as GitHub Release assets; download them with
 - **V1.1.1 release line:** closed and tagged (`digitalfly-v1.1.1-visualization`).
   The release closures, reconstruction test, canonical recording, and video are
   documented under [`docs/release/`](docs/release/).
+- **Repository snapshot:** `digitalfly-v1.2-a1-r1` marks the clean-clone-ready
+  snapshot (portable data fallback and the tracked eye-layout input). The original
+  `digitalfly-v1.2-a1` tag is the initial A1 code snapshot.
 - **Evidence:** the scientific claims are self-validated by pre-registered gates,
   fresh-seed hold-outs, and frozen parameter hashes. They are **not peer-reviewed**
   results. Capability boundaries are part of the claim and are documented in
