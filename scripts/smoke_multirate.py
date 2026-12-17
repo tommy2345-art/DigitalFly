@@ -1,5 +1,8 @@
 import sys
-sys.path.insert(0, r'D:\DigitalFly\src')
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src'))
 import numpy as np
 import time
 from body_multirate import MultiRateBody

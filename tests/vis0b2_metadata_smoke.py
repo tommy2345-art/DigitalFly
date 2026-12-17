@@ -7,6 +7,7 @@ drifted cohort must fail as TELEMETRY_SETUP_FAIL rather than record.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -32,9 +33,9 @@ def main():
     print("VIS-0b.2 metadata smoke (reads brain.npz read-only)")
     print("=" * 74)
 
-    data_dir = Path(r"D:\DigitalFly\data\flybrain")
-    config_dir = Path(r"D:\DigitalFly\config")
-    repo = Path(r"D:\DigitalFly")
+    repo = Path(__file__).resolve().parents[1]
+    data_dir = Path(os.environ.get("FLY_DATA", repo / "data" / "flybrain"))
+    config_dir = repo / "config"
 
     md = build_run_metadata(
         run_id="vis0b2_meta_smoke", scenario="none",

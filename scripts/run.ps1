@@ -20,8 +20,8 @@
 
 $ErrorActionPreference = "Stop"
 
-$root = "D:\DigitalFly"
-$env:FLY_DATA = "$root\data\flybrain"
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+if (-not $env:FLY_DATA) { $env:FLY_DATA = Join-Path $root 'data\flybrain' }
 
 $pySim = "$root\.venv\Scripts\python.exe"
 $pyVis = "$root\.venv-vis\Scripts\python.exe"
@@ -32,7 +32,7 @@ function Show-Banner {
     Write-Host ""
     Write-Host "  DigitalFly" -ForegroundColor Cyan
     Write-Host "  MaleCNS connectome + NeuroMechFly body" -ForegroundColor DarkGray
-    Write-Host "  (V1.1.1 release line - CLOSED; replay & analysis are read-only)" -ForegroundColor DarkGray
+    Write-Host "  (V1.2 A1 anatomy layer over the V1.1.1 replay line; replay is read-only)" -ForegroundColor DarkGray
     Write-Host ""
 }
 
@@ -128,7 +128,13 @@ function Do-Cockpit {
     } elseif (-not [System.IO.Path]::IsPathRooted($rec)) {
         $rec = Join-Path "$root\recordings" $rec
     }
-    if (-not (Test-Path $rec)) { Write-Host "  Not found: $rec" -ForegroundColor Red; return }
+    if (-not (Test-Path $rec)) {
+        Write-Host "  Not found: $rec" -ForegroundColor Red
+        if ($rec -eq $canonical) {
+            Write-Host "  The canonical demo is a Release asset. Run: .\scripts\fetch_demo_assets.ps1" -ForegroundColor Yellow
+        }
+        return
+    }
     Write-Host "  [cockpit] opening $rec" -ForegroundColor Cyan
     & $pyVis -X utf8 "$root\src\visualization\cockpit.py" $rec
 }
@@ -136,8 +142,7 @@ function Do-Cockpit {
 function Do-Analyze {
     $script = "$root\scripts\analyze_recording.py"
     if (-not (Test-Path $script)) {
-        Write-Host "  analyze_recording.py not found yet." -ForegroundColor Yellow
-        Write-Host "  (ask the assistant to create it)" -ForegroundColor DarkGray
+        Write-Host "  analyze_recording.py not found in this checkout." -ForegroundColor Red
         return
     }
     Write-Host ""
@@ -157,6 +162,11 @@ function Do-Verify {
 }
 
 function Do-ExportVideo {
+    if (-not (Test-Path $canonical)) {
+        Write-Host "  Canonical demo recording not found: $canonical" -ForegroundColor Red
+        Write-Host "  Run .\scripts\fetch_demo_assets.ps1 first." -ForegroundColor Yellow
+        return
+    }
     Write-Host ""
     Write-Host "  Export needs a REAL desktop (not offscreen) and takes several minutes." -ForegroundColor Yellow
     $go = Read-Host "  Continue? (y/N)"

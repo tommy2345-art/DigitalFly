@@ -14,7 +14,7 @@ black 0.506 (max) / gray25 0.340 / gray50 0.222 / gray75 0.126 / white 0.041.
 "2x contrast" condition; we swept **apparent SIZE** instead (one physical
 variable only).
 
-## Size levels (locked, from `scripts/_probe_size_sweep.py`)
+## Size levels (locked, from `scripts/archive/_probe_size_sweep.py`)
 - S0 = 0.05 (current; low evidence, unilateral)
 - S1 = 0.08 (max evidence while still cleanly unilateral)
 - S2 = 0.10 (max evidence, beginning contralateral spill; still << gate full_hi=40)
@@ -83,4 +83,4 @@ fresh, disjoint set.
 ## Artifacts
 - `tests/step6a1a2_evidence_diagnostic.py`
 - `logs/step6a1/step6a1a2_evidence_diagnostic.json`
-- `scripts/_probe_contrast_headroom.py`, `scripts/_probe_size_sweep.py`
+- `scripts/archive/_probe_contrast_headroom.py`, `scripts/archive/_probe_size_sweep.py`

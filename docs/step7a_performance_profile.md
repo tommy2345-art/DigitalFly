@@ -21,7 +21,7 @@ Two measurements were made:
    `brain.step`. Reported RTF ≈ **0.12×**. This fragments measured regions (8 timer boundaries
    per 20 ms tick) so work overlaps across boundaries and stages get mis-attributed
    (`decoder_runtime` inflated to ~45 ms, `controller` to ~62 ms).
-2. **`scripts/_bench_stages.py`** — a single flat per-tick pass with coarse stage timers
+2. **`scripts/archive/_bench_stages.py`** — a single flat per-tick pass with coarse stage timers
    (authoritative). Reported RTF ≈ **0.25×**; stable across repeats.
 
 The clean measurement is authoritative: **`decoder` is 5.6 ms, not 45 ms**

@@ -2,8 +2,8 @@
 # Run with:  powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1
 
 $ErrorActionPreference = "Continue"
-$root = "D:\DigitalFly"
-$env:FLY_DATA = "$root\data\flybrain"
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+if (-not $env:FLY_DATA) { $env:FLY_DATA = Join-Path $root 'data\flybrain' }
 $py = "$root\.venv\Scripts\python.exe"
 
 Write-Host "=== Python / packages ===" -ForegroundColor Cyan

@@ -8,7 +8,7 @@ or (b) an intrinsic lateralization instability of the frozen MaleCNS->V2 readout
 Design:
   - vary ONLY the physical target SIZE (contrast has NO headroom: current target
     is already pure black = max renderable contrast; verified).
-  - size levels (locked from scripts/_probe_size_sweep.py):
+  - size levels (locked from scripts/archive/_probe_size_sweep.py):
       S0 = 0.05  current (low evidence, unilateral)
       S1 = 0.08  max evidence while STILL cleanly unilateral
       S2 = 0.10  max evidence, beginning contralateral spill (still < gate full_hi)

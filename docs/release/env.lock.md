@@ -36,5 +36,5 @@ motor_calibration.json       87623ce2a7e70132
 ## Environment variable
 
 ```
-FLY_DATA = D:\DigitalFly\data\flybrain
+FLY_DATA = <repo-root>\data\flybrain
 ```

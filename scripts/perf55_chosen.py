@@ -3,7 +3,9 @@ with the component breakdown, for the 5.5C freeze record.
 """
 import sys, time, json
 from pathlib import Path
-sys.path.insert(0, r"D:\DigitalFly\src")
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 import numpy as np
 import config
 from body_multirate import MultiRateBody
@@ -34,7 +36,6 @@ for k, v in timing.items():
     print(f"  {k:14s} mean {a.mean():7.1f}us p95 {np.percentile(a,95):7.1f}us "
           f"p99 {np.percentile(a,99):7.1f}us  n={a.size}")
 # brain tick of the brain itself
-sys.path.insert(0, r"D:\DigitalFly\src")
 out = {
     "decimation": DEC, "control_dt_ms": body.control_dt*1000, "control_hz": 1/body.control_dt,
     "realtime": sim/wall, "ms_per_brain_tick": per_tick,
@@ -42,5 +43,6 @@ out = {
                          "p95": float(np.percentile(v,95)),
                          "p99": float(np.percentile(v,99))} for k,v in timing.items()},
 }
-Path(r"D:\DigitalFly\logs\perf55_chosen.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
-print("saved -> D:\\DigitalFly\\logs\\perf55_chosen.json")
+out_path = ROOT / "logs" / "perf55_chosen.json"
+out_path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+print(f"saved -> {out_path}")

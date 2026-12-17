@@ -31,7 +31,7 @@ motor_calibration.json       87623ce2a7e70132
 ## Reproduction commands
 
 ```powershell
-$env:FLY_DATA="D:\DigitalFly\data\flybrain"
+$env:FLY_DATA="$PWD\data\flybrain"
 
 # system-integrity hold-out (seeds 3000-3004; already consumed) — reproduce only
 .\.venv\Scripts\python.exe tests\step6c_final_holdout.py

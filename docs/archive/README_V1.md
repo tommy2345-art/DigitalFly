@@ -1,5 +1,9 @@
 # DigitalFly V1.0
 
+> **Archived.** This is the V1.0 README, retained for history. The current project
+> overview is [`../../README.md`](../../README.md), and the full release record is
+> under [`../release/`](../release/).
+
 **MaleCNS-connectome-constrained embodied sensorimotor simulation platform with validated
 controlled visual pathways and explicit natural-locomotion visual limitations.**
 

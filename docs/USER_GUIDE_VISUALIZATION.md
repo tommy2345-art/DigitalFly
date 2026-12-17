@@ -14,11 +14,11 @@ recorded decoder / behaviour state — all at the same instant.
 
 ## 1. Quick start (the common case)
 
-PowerShell, from the repo root `D:\DigitalFly`:
+PowerShell, from the repository root:
 
 ```powershell
-cd D:\DigitalFly
-$env:FLY_DATA = "D:\DigitalFly\data\flybrain"
+cd <repo-root>
+$env:FLY_DATA = "$PWD\data\flybrain"
 .\.venv-vis\Scripts\python.exe -X utf8 src\visualization\cockpit.py recordings\vis2a1\run_full
 ```
 
@@ -119,9 +119,9 @@ different units — a population spike aggregate is not a whole-brain event coun
 ## 6. Headless verification (no GUI)
 
 ```powershell
-cd D:\DigitalFly
+cd <repo-root>
 $env:QT_QPA_PLATFORM = "offscreen"
-$env:FLY_DATA = "D:\DigitalFly\data\flybrain"
+$env:FLY_DATA = "$PWD\data\flybrain"
 
 # synchronisation / fidelity gate
 .\.venv-vis\Scripts\python.exe -X utf8 tests\vis4c_cockpit_gate.py     # -> VIS4_PASS
@@ -142,9 +142,9 @@ RecordedRunReader  ->  PopulationSeriesModel   (VIS-2)
 
 | Symptom | Cause / fix |
 |---|---|
-| `ModuleNotFoundError: telemetry` | Run from `D:\DigitalFly` (or ensure `src` is on `sys.path`) |
+| `ModuleNotFoundError: telemetry` | Run from `<repo-root>` (or ensure `src` is on `sys.path`) |
 | Encoding errors | Missing `-X utf8` |
-| `FLY_DATA` errors / `brain.npz` not found | Set `$env:FLY_DATA="D:\DigitalFly\data\flybrain"` |
+| `FLY_DATA` errors / `brain.npz` not found | Set `$env:FLY_DATA="$PWD\data\flybrain"` |
 | Wrong interpreter | Use `.venv-vis` (`.venv` has no Qt) |
 | `QOpenGLWidget: Failed to create context` | Harmless on headless paths; ignore |
 | Whole-brain panel blank / `FULL-BRAIN FIRING NOT RECORDED` | You opened an OVERVIEW recording (`run_over`) — use `run_full` |

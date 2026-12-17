@@ -3,12 +3,19 @@
 All timings and paths are defined here so the rest of the code stays clean.
 """
 from __future__ import annotations
+import os
 from pathlib import Path
 
 # ---------------------------------------------------------------- paths
-PROJECT_ROOT = Path(r"D:\DigitalFly")
+# The repository root is derived from this file so a clone can live anywhere.
+# DIGITALFLY_ROOT overrides the repository root; FLY_DATA overrides the
+# connectome data directory (the same variable the flybrain package uses).
+PROJECT_ROOT = Path(
+    os.environ.get("DIGITALFLY_ROOT", Path(__file__).resolve().parents[1])
+)
 DATA_DIR = PROJECT_ROOT / "data"
-FLYBRAIN_DATA = DATA_DIR / "flybrain"
+_fly_data = os.environ.get("FLY_DATA")
+FLYBRAIN_DATA = Path(_fly_data) if _fly_data else DATA_DIR / "flybrain"
 FLYGYM_DATA = DATA_DIR / "flygym"
 LOGS_DIR = PROJECT_ROOT / "logs"
 RECORDINGS_DIR = PROJECT_ROOT / "recordings"

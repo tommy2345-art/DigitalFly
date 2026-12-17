@@ -6,7 +6,7 @@ fits nothing. It emits three verdicts:
     TARGET_ENVELOPE_CLASSIFICATION_PASS
     LOOMING_PASS
 and OVERALL_PASS = all three. Any FAIL => v1 is NOT final-frozen; 2000-2004 are
-downgraded to diagnostic (handled by scripts/_mark_6a3.py).
+downgraded to diagnostic (handled by scripts/archive/_mark_6a3.py).
 
 Self-checks at startup:
     cfg.status == "frozen_for_holdout" and cfg.final_frozen is False

@@ -4,7 +4,7 @@ Values transcribed from the actual run output (session kind-forest).
 import json
 from pathlib import Path
 
-OUT = Path(r"D:\DigitalFly\logs\sweep55")
+OUT = Path(__file__).resolve().parents[1] / "logs" / "sweep55"
 OUT.mkdir(parents=True, exist_ok=True)
 
 sweep = {

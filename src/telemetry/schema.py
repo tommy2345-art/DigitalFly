@@ -5,7 +5,7 @@ population provenance block. It performs no I/O, imports no runtime type, and
 computes nothing about per-tick state.
 
 All identity/provenance facts below were established empirically by
-scripts/_probe_idspace.py (commit 3c329bd). Do not "correct" them by intuition.
+scripts/archive/_probe_idspace.py (commit 3c329bd). Do not "correct" them by intuition.
 """
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ class SnapshotMode(str, Enum):
 
 #: Index space in which ``brain.step()`` reports fired neurons.
 #:
-#: ESTABLISHED EMPIRICALLY (scripts/_probe_idspace.py, 40 steps / 331,906
+#: ESTABLISHED EMPIRICALLY (scripts/archive/_probe_idspace.py, 40 steps / 331,906
 #: events): observed fired min/max = 5/166697; all values fall in 0..166699;
 #: NONE of them appear in brain.npz["ids"]. Verdict: array_row_index.
 #:
@@ -169,7 +169,7 @@ class PopulationSpec:
 
 
 #: Measured cohorts (exact cell_type + exact side). Counts and index hashes come
-#: from scripts/_probe_idspace.py; the full 64-hex hashes are computed at
+#: from scripts/archive/_probe_idspace.py; the full 64-hex hashes are computed at
 #: setup time and written to the manifest. Values here are the authoritative
 #: expected counts used by the equivalence gate.
 POPULATION_PROVENANCE = {
