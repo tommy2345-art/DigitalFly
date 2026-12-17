@@ -63,7 +63,14 @@ from vispy.scene.visuals import Markers  # noqa: E402
 _BG_COLOR = (0.45, 0.52, 0.62, 0.55)     # cool slate, semi-transparent
 _ACTIVE_COLOR = (0.98, 0.10, 0.05, 1.0)  # vivid red, opaque
 _BG_SIZE = 2.5
+#: Anatomy mode needs a heavier marker: at 2.5 px the per-point region colour is
+#: almost entirely antialiased edge and the cloud reads as grey.
+_BG_SIZE_ANATOMY = 5.0
 _ACTIVE_SIZE = 9.0
+#: With depth testing off (fired draws on top) a 9 px marker across ~10k fired
+#: points buries the anatomy underneath. In anatomy mode the fired layer is a
+#: finer, still-saturated overlay so both readings survive.
+_ACTIVE_SIZE_ANATOMY = 4.0
 
 #: Highlight colour for an inspected cell type (must read against every region
 #: colour, including near-black DESCENDING).
@@ -120,6 +127,12 @@ class WholeBrainViewer:
         # point so the visual always has bounds (an empty Markers has none, which
         # would break a scene-level set_range).
         self._active = Markers(parent=self.view.scene)
+        # The active layer must read as "on top": with depth testing on, fired
+        # points embedded inside the dense background cloud are occluded by it
+        # and the map can show zero red pixels while 9k neurons are firing.
+        self._active.set_gl_state(depth_test=False, blend=True,
+                                  blend_func=("src_alpha",
+                                              "one_minus_src_alpha"))
         self._dummy = np.asarray(bg[:1], dtype=np.float32) if bg.size else \
             np.zeros((1, 3), np.float32)
         self._set_active_points(np.empty((0, 3), np.float32))
@@ -131,6 +144,7 @@ class WholeBrainViewer:
         # source of truth for the smoke/gate tests).
         self.active_count = 0
         self.active_unlocated = 0
+        self.active_hidden_by_focus = 0
         self.last_info = None
 
         # Overlay text (NOT_RECORDED gate + tick readout).
@@ -182,27 +196,41 @@ class WholeBrainViewer:
         if not info["recorded"]:
             self.active_count = 0
             self.active_unlocated = 0
+            self.active_hidden_by_focus = 0
             self._set_active_points(np.empty((0, 3), np.float32))
             self._hud.text = ("FULL-BRAIN FIRING NOT RECORDED  (anatomy shown; "
                               "no activity overlay)   tick=%d" % tick)
             return info
 
+        # The active overlay follows the SAME display selection as the
+        # background, so a focused view never shows fired points that belong to
+        # structures that were filtered out. The recorded fired set is
+        # untouched: neurons left outside the selection are counted and
+        # disclosed, exactly like hidden background points.
+        rows = np.asarray(self.model.fired_indices(tick), dtype=np.int64)
+        split = self.anatomy_model.split_active_rows(
+            rows, self._visible_regions, self._side)
+        self.active_hidden_by_focus = int(split["n_hidden"])
+
         if self.persistence > 0:
-            self._trail.append(info["positions"])
+            self._trail.append(self.model.positions()[split["shown"]])
             pts = np.concatenate(list(self._trail)) if self._trail else \
                 np.empty((0, 3), np.float32)
         else:
-            pts = info["positions"]
+            pts = self.model.positions()[split["shown"]] if split["shown"].size \
+                else np.empty((0, 3), np.float32)
         pts = np.ascontiguousarray(pts, dtype=np.float32)
         self.active_count = int(pts.shape[0])
         self.active_unlocated = int(info["n_unlocated_active"])
         self._set_active_points(pts)
 
         unloc = info["n_unlocated_active"]
-        unloc_s = f"  active unlocated (no coords): {unloc}" if unloc else ""
-        pers = f"  [DISPLAY PERSISTENCE {self.persistence} ticks]" if self.persistence else ""
-        self._hud.text = (f"tick={tick}  fired={info['n_fired']}  "
-                          f"shown={pts.shape[0]}{unloc_s}{pers}")
+        hid = self.active_hidden_by_focus
+        self._hud.text = (f"tick={tick}  fired={info['n_fired']:,}  "
+                          f"shown={pts.shape[0]:,}\n"
+                          f"outside focus={hid:,}  unlocated (no coords)={unloc:,}"
+                          + (f"  [DISPLAY PERSISTENCE {self.persistence} ticks]"
+                             if self.persistence else ""))
         return info
 
     def step(self, n: int = 1) -> dict:
@@ -214,9 +242,10 @@ class WholeBrainViewer:
         set_range / animation valid). ``active_count`` reflects the REAL count,
         not the placeholder."""
         if pts.shape[0]:
+            size = _ACTIVE_SIZE_ANATOMY if self.anatomy_on else _ACTIVE_SIZE
             self._active.set_data(np.ascontiguousarray(pts, dtype=np.float32),
                                   face_color=_ACTIVE_COLOR, edge_color=None,
-                                  size=_ACTIVE_SIZE, symbol="o")
+                                  size=size, symbol="o")
         else:
             self._active.set_data(self._dummy.copy(),
                                   face_color=(0, 0, 0, 0), edge_color=None,
@@ -235,6 +264,7 @@ class WholeBrainViewer:
         """Turn anatomical colouring on/off. Default OFF == VIS-3 behaviour."""
         self.anatomy_on = bool(on)
         bg = self._refresh_background()
+        self.seek(self._tick)          # overlay follows the current focus
         return bg
 
     def set_visible_regions(self, keys=None) -> dict:
@@ -251,7 +281,10 @@ class WholeBrainViewer:
             if len(keys) == len(known):
                 keys = None
         self._visible_regions = keys
-        return self._refresh_background()
+        bg = self._refresh_background()
+        if self.anatomy_on:
+            self.seek(self._tick)     # overlay follows the same focus
+        return bg
 
     def set_side(self, side: str = "ALL") -> dict:
         """Display-only side filter: ALL / L / R."""
@@ -301,10 +334,11 @@ class WholeBrainViewer:
 
     def _set_bg_points(self, pos: np.ndarray, colors) -> None:
         """Upload background points; keep bounds valid when the selection is empty."""
+        size = _BG_SIZE_ANATOMY if self.anatomy_on else _BG_SIZE
         if pos.shape[0]:
             self._bg.set_data(np.ascontiguousarray(pos, dtype=np.float32),
                               face_color=colors, edge_color=None,
-                              size=_BG_SIZE, symbol="o")
+                              size=size, symbol="o")
         else:
             self._bg.set_data(self._dummy.copy(),
                               face_color=(0, 0, 0, 0), edge_color=None,

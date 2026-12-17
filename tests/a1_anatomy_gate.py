@@ -184,17 +184,37 @@ def main():
     v.seek(mid)
     base_active = v.active_count
     base_tick = v._tick
+    check("no focus: every located fired neuron is drawn",
+          base_active == info_ref["positions"].shape[0],
+          f"{base_active} vs {info_ref['positions'].shape[0]}")
+    check("no focus: nothing is hidden by focus",
+          v.active_hidden_by_focus == 0)
+
     v.set_visible_regions(["VNC"])
     v.set_side("L")
     v.seek(mid)
     check("fired count unchanged by layer/side filters",
           v.last_info["n_fired"] == fired_ref,
           f"{v.last_info['n_fired']} vs {fired_ref}")
-    check("active cloud unchanged by display filters",
-          v.active_count == base_active)
     check("reported tick unchanged", v._tick == base_tick)
+    check("shown + outside-focus == located fired (nothing vanishes)",
+          v.active_count + v.active_hidden_by_focus
+          == info_ref["positions"].shape[0],
+          f"{v.active_count}+{v.active_hidden_by_focus} vs "
+          f"{info_ref['positions'].shape[0]}")
+    # every drawn active point must belong to the focused region AND side
+    shown_rows = np.asarray(model.fired_indices(mid), dtype=np.int64)
+    loc_rows = shown_rows[model.located_mask()[shown_rows]]
+    vnc_i = ana.region_keys().index("VNC")
+    want = int(np.sum((ana.region_index_of_row()[loc_rows] == vnc_i)
+                      & (sd[loc_rows] == "L")))
+    check("focused active cloud contains only in-focus neurons",
+          v.active_count == want, f"{v.active_count} vs {want}")
     v.set_visible_regions(None)
     v.set_side("ALL")
+    v.seek(mid)
+    check("clearing focus restores the full active cloud",
+          v.active_count == base_active and v.active_hidden_by_focus == 0)
 
     # ---- A1-7 inspector ---------------------------------------------------
     print("\n[A1-7] inspector payload")
@@ -220,7 +240,8 @@ def main():
     # ---- A1-8 camera presets ---------------------------------------------
     print("\n[A1-8] camera presets")
     presets = ana.camera_presets()
-    required = {"WHOLE", "OPTIC_LOBE", "CENTRAL_BRAIN", "VNC", "HIGHWAY"}
+    required = {"WHOLE", "OPTIC_LOBE", "CENTRAL_BRAIN", "VNC", "ASCENDING",
+                "DESCENDING", "HIGHWAY"}
     check("required presets exist", required <= set(presets), str(sorted(presets)))
     finite = all(np.all(np.isfinite(p["center"])) and np.isfinite(p["distance"])
                  and p["distance"] > 0 for p in presets.values())
@@ -343,12 +364,27 @@ def main():
         "red=int(((r>150)&(r-gg>60)&(r-b>60)).sum())\n"
         "nw=int((g.mean(axis=2)<250).sum())\n"
         "iio.imwrite('recordings/vis2a1/a1_anatomy_frame.png', img)\n"
+        "v.set_visible_regions(['OPTIC_LOBE','CENTRAL_BRAIN'])\n"
+        "v.set_camera_preset('BRAIN')\n"
+        "f=v.render_frame(); fg=f[...,:3].astype(int)\n"
+        "fr,fgc,fb=fg[...,0],fg[...,1],fg[...,2]\n"
+        "fred=int(((fr>150)&(fr-fgc>60)&(fr-fb>60)).sum())\n"
+        "iio.imwrite('recordings/vis2a1/a1_brain.png', f)\n"
+        "v.set_visible_regions(['DESCENDING','ASCENDING'])\n"
+        "v.set_camera_preset('HIGHWAY')\n"
+        "h=v.render_frame(); hg=h[...,:3].astype(int)\n"
+        "hr,hgc,hb=hg[...,0],hg[...,1],hg[...,2]\n"
+        "hred=int(((hr>150)&(hr-hgc>60)&(hr-hb>60)).sum())\n"
+        "iio.imwrite('recordings/vis2a1/a1_highway.png', h)\n"
+        "print('A1FOCUS', hred, fred, v.active_count, v.active_hidden_by_focus)\n"
         "print('A1FRAME', nw, blue, green, orange, red)\n"
     )
     try:
         out = subprocess.run([sys.executable, "-X", "utf8", "-c", probe],
                              capture_output=True, text=True, cwd=str(REPO),
                              timeout=240)
+        focus_line = [l for l in out.stdout.splitlines()
+                      if l.startswith("A1FOCUS")]
         line = [l for l in out.stdout.splitlines() if l.startswith("A1FRAME")]
         if line:
             nw, blue, green, orange, red = map(int, line[0].split()[1:])
@@ -360,6 +396,16 @@ def main():
             check("GL frame shows VNC (orange) points", orange > 20,
                   f"orange={orange}")
             check("GL frame shows fired (red) points", red > 10, f"red={red}")
+            if focus_line:
+                hred, fred, act, hid = map(int, focus_line[0].split()[1:])
+                # Regression for the depth-occlusion defect: a focused view must
+                # still draw the fired overlay ON TOP of the background cloud.
+                check("focused BRAIN view draws fired points", fred > 100,
+                      f"red={fred}")
+                check("focused HIGHWAY view draws fired points", hred > 10,
+                      f"red={hred}")
+                check("focused view discloses the out-of-focus fired count",
+                      act > 0 and hid >= 0, f"shown={act} hidden={hid}")
             print(f"      wrote recordings/vis2a1/a1_anatomy_frame.png "
                   f"(nw={nw} blue={blue} green={green} orange={orange} red={red})")
         else:

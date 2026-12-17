@@ -209,6 +209,30 @@ class AnatomyModel:
 
     # -- background cloud ---------------------------------------------------
 
+    def selection_mask(self, visible_regions: Optional[Iterable[str]] = None,
+                       side: str = "ALL") -> np.ndarray:
+        """Boolean (N,) over ALL neurons: is this neuron in the current display
+        selection? Independent of whether it has a coordinate.
+
+        Used by both the background cloud and the active overlay so a focused
+        view can never show a point outside the selected region.
+        """
+        sel = np.ones(self.n_neurons, dtype=bool)
+
+        if visible_regions is not None:
+            allowed = set(visible_regions)
+            unknown = allowed - set(self._keys)
+            if unknown:
+                raise KeyError(f"unknown regions: {sorted(unknown)}")
+            sel &= np.isin(self._region_of_row, [self._keys.index(k)
+                                                for k in allowed])
+
+        if side in ("L", "R"):
+            sel &= (self._side == side)
+        elif side != "ALL":
+            raise ValueError(f"side must be ALL/L/R, got {side!r}")
+        return sel
+
     def background(
         self,
         visible_regions: Optional[Iterable[str]] = None,
@@ -228,21 +252,7 @@ class AnatomyModel:
             n_hidden_located            -- located but filtered out (disclosed)
             n_unlocated_visible         -- in a visible region but no coords
         """
-        sel = np.ones(self.n_neurons, dtype=bool)
-
-        if visible_regions is not None:
-            allowed = set(visible_regions)
-            unknown = allowed - set(self._keys)
-            if unknown:
-                raise KeyError(f"unknown regions: {sorted(unknown)}")
-            sel &= np.isin(self._region_of_row, [self._keys.index(k)
-                                                for k in allowed])
-
-        if side in ("L", "R"):
-            sel &= (self._side == side)
-        elif side != "ALL":
-            raise ValueError(f"side must be ALL/L/R, got {side!r}")
-
+        sel = self.selection_mask(visible_regions, side)
         mask = sel & self._located
         rows = np.nonzero(mask)[0]
         pos = np.ascontiguousarray(self._positions[rows], dtype=np.float32)
@@ -273,6 +283,25 @@ class AnatomyModel:
             "n_hidden_located": int(n_located_total - rows.size),
             "n_unlocated_visible": n_unlocated_visible,
         }
+
+    def split_active_rows(self, rows: np.ndarray,
+                          visible_regions: Optional[Iterable[str]] = None,
+                          side: str = "ALL") -> dict:
+        """Split a tick's fired rows into shown / hidden-by-focus.
+
+        ``hidden`` counts located fired neurons outside the current display
+        selection. They are still part of the recorded fired set -- the viewer
+        must disclose them, never silently drop them.
+        """
+        rows = np.asarray(rows, dtype=np.int64)
+        sel = self.selection_mask(visible_regions, side)
+        located = self._located[rows]
+        shown = rows[located & sel[rows]]
+        n_located_active = int(located.sum())
+        return {"shown": shown,
+                "n_located_active": n_located_active,
+                "n_shown": int(shown.size),
+                "n_hidden": n_located_active - int(shown.size)}
 
     # -- per-tick region activity -------------------------------------------
 
@@ -405,13 +434,21 @@ class AnatomyModel:
         return out
 
     def _frame(self, mask: np.ndarray) -> dict:
+        """Centre + distance that fit a point set.
+
+        Distance is a fixed multiple of the bounding-box DIAGONAL. Using the
+        diagonal rather than the longest single axis keeps elongated subsets
+        (ascending / highway) from being framed *further away* than the whole
+        brain, which would make a subview smaller on screen than the overview.
+        """
         sel = np.asarray(mask, dtype=bool) & self._located
         pts = self._positions[sel]
         if pts.size == 0:
             return {"center": (0.0, 0.0, 0.0), "distance": 100.0, "n": 0}
-        center = pts.mean(axis=0)
+        center = (pts.min(axis=0) + pts.max(axis=0)) * 0.5   # bbox centre
         span = np.ptp(pts, axis=0)
-        dist = float(2.2 * max(float(np.max(span)), 1.0))
+        diag = float(np.linalg.norm(span))
+        dist = float(1.5 * max(diag, 1.0))
         return {"center": tuple(float(v) for v in center),
                 "distance": dist,
                 "n": int(pts.shape[0])}

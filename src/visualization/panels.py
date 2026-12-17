@@ -299,8 +299,8 @@ class BrainPanel(QtWidgets.QWidget):
         from vispy import scene
         from vispy.scene.visuals import Markers
         from visualization.whole_brain_viewer import (
-            _BG_COLOR, _ACTIVE_COLOR, _BG_SIZE, _ACTIVE_SIZE, _auto_distance,
-            _HIGHLIGHT_COLOR)
+            _BG_COLOR, _ACTIVE_COLOR, _BG_SIZE, _BG_SIZE_ANATOMY, _ACTIVE_SIZE,
+            _ACTIVE_SIZE_ANATOMY, _auto_distance, _HIGHLIGHT_COLOR)
         from visualization.anatomy import AnatomyModel
 
         self.model = model
@@ -308,6 +308,8 @@ class BrainPanel(QtWidgets.QWidget):
         self._Markers = Markers
         self._BG_COLOR, self._ACTIVE_COLOR = _BG_COLOR, _ACTIVE_COLOR
         self._BG_SIZE, self._ACTIVE_SIZE = _BG_SIZE, _ACTIVE_SIZE
+        self._BG_SIZE_ANATOMY = _BG_SIZE_ANATOMY
+        self._ACTIVE_SIZE_ANATOMY = _ACTIVE_SIZE_ANATOMY
         self._HIGHLIGHT_COLOR = _HIGHLIGHT_COLOR
         self._auto_distance = _auto_distance
 
@@ -339,6 +341,11 @@ class BrainPanel(QtWidgets.QWidget):
         self._bg.set_data(bg, face_color=_BG_COLOR, edge_color=None,
                           size=_BG_SIZE, symbol="o")
         self._active = Markers(parent=self.view.scene)
+        # Fired points draw on top of the background cloud (see VIS-3C note:
+        # depth testing would hide them inside the dense cloud).
+        self._active.set_gl_state(depth_test=False, blend=True,
+                                  blend_func=("src_alpha",
+                                              "one_minus_src_alpha"))
         self._dummy = (np.asarray(bg[:1], np.float32) if bg.size
                        else np.zeros((1, 3), np.float32))
         self._set_active(np.empty((0, 3), np.float32))
@@ -359,6 +366,7 @@ class BrainPanel(QtWidgets.QWidget):
 
         self.active_count = 0
         self.active_unlocated = 0
+        self.active_hidden_by_focus = 0
         self.last_tick = None
         self.set_tick(model.tick_range[0])
         if anatomy:
@@ -367,7 +375,6 @@ class BrainPanel(QtWidgets.QWidget):
     # -- A1 controls ---------------------------------------------------------
 
     def _build_experimental_controls(self) -> QtWidgets.QWidget:
-        from visualization.anatomy import COMPARTMENT_GROUPS
         box = QtWidgets.QWidget()
         row = QtWidgets.QHBoxLayout(box)
         row.setContentsMargins(0, 0, 0, 0)
@@ -377,38 +384,54 @@ class BrainPanel(QtWidgets.QWidget):
             lambda _s: self.set_anatomy(self.chk_anatomy.isChecked()))
         row.addWidget(self.chk_anatomy)
 
-        self.cmb_layer = QtWidgets.QComboBox()
-        self.cmb_layer.addItem("all layers", None)
-        for key, label, *_ in COMPARTMENT_GROUPS:
-            self.cmb_layer.addItem(label, [key])
-        self.cmb_layer.addItem("descending + ascending",
-                               ["DESCENDING", "ASCENDING"])
-        self.cmb_layer.currentIndexChanged.connect(lambda _i: self._apply_filters())
-        row.addWidget(self.cmb_layer)
+        # One "focus" control drives BOTH the visible layer and the camera, so
+        # what you select is what you see framed. No hidden second state.
+        self.cmb_focus = QtWidgets.QComboBox()
+        for label, regions in self.FOCUS_ITEMS:
+            self.cmb_focus.addItem(label, regions)
+        self.cmb_focus.currentIndexChanged.connect(lambda _i: self._apply_focus())
+        row.addWidget(self.cmb_focus)
 
         self.cmb_side = QtWidgets.QComboBox()
         for lab, val in (("L+R", "ALL"), ("L", "L"), ("R", "R")):
             self.cmb_side.addItem(lab, val)
         self.cmb_side.currentIndexChanged.connect(lambda _i: self._apply_filters())
         row.addWidget(self.cmb_side)
-
-        self.cmb_view = QtWidgets.QComboBox()
-        self.cmb_view.addItem("view: whole", None)
-        for name, lab in (("BRAIN", "brain"), ("OPTIC_LOBE", "optic lobe"),
-                          ("CENTRAL_BRAIN", "central brain"), ("VNC", "VNC"),
-                          ("DESCENDING", "descending"), ("HIGHWAY", "highway")):
-            self.cmb_view.addItem(lab, name)
-        self.cmb_view.currentIndexChanged.connect(lambda _i: self._apply_preset())
-        row.addWidget(self.cmb_view)
         row.addStretch(1)
         return box
+
+    #: focus label -> visible regions (None = all). Camera follows the same key.
+    FOCUS_ITEMS = (
+        ("all layers", None),
+        ("brain (optic + central)", ["OPTIC_LOBE", "CENTRAL_BRAIN"]),
+        ("optic lobe", ["OPTIC_LOBE"]),
+        ("central brain", ["CENTRAL_BRAIN"]),
+        ("VNC", ["VNC"]),
+        ("ascending", ["ASCENDING"]),
+        ("descending", ["DESCENDING"]),
+        ("descending + ascending", ["DESCENDING", "ASCENDING"]),
+    )
+
+    #: focus regions -> camera preset key
+    _FOCUS_PRESET = {
+        None: "WHOLE",
+        "OPTIC_LOBE,CENTRAL_BRAIN": "BRAIN",
+        "OPTIC_LOBE": "OPTIC_LOBE",
+        "CENTRAL_BRAIN": "CENTRAL_BRAIN",
+        "VNC": "VNC",
+        "ASCENDING": "ASCENDING",
+        "DESCENDING": "DESCENDING",
+        "DESCENDING,ASCENDING": "HIGHWAY",
+    }
 
     def set_anatomy(self, on: bool):
         keep = self.last_tick if self.last_tick is not None else self.model.tick_range[0]
         self.anatomy_on = bool(on)
         self.legend.setVisible(self.anatomy_on)
+        self._visible = self.cmb_focus.currentData()
         self._refresh_background()
         self._refresh_legend()
+        self._apply_preset(self._visible)
         self.last_tick = None
         self.set_tick(keep)
 
@@ -416,22 +439,27 @@ class BrainPanel(QtWidgets.QWidget):
         if not self.anatomy_on:
             return
         keep = self.last_tick if self.last_tick is not None else self.model.tick_range[0]
-        self._visible = self.cmb_layer.currentData()
         self._side = self.cmb_side.currentData()
         self._refresh_background()
         self._refresh_legend()
         self.last_tick = None
         self.set_tick(keep)
 
-    def _apply_preset(self):
-        name = self.cmb_view.currentData()
-        presets = self.anatomy.camera_presets()
-        if name is None:
-            try:
-                self.view.camera.set_range()
-            except Exception:
-                pass
+    def _apply_focus(self):
+        if not self.anatomy_on:
             return
+        keep = self.last_tick if self.last_tick is not None else self.model.tick_range[0]
+        self._visible = self.cmb_focus.currentData()
+        self._refresh_background()
+        self._refresh_legend()
+        self._apply_preset(self._visible)
+        self.last_tick = None
+        self.set_tick(keep)
+
+    def _apply_preset(self, regions):
+        key = "ALL" if regions is None else ",".join(regions)
+        name = self._FOCUS_PRESET.get(key, "WHOLE")
+        presets = self.anatomy.camera_presets()
         p = presets.get(name)
         if p is None:
             return
@@ -454,7 +482,8 @@ class BrainPanel(QtWidgets.QWidget):
                                      highlight_color=self._HIGHLIGHT_COLOR)
         if bg["positions"].shape[0]:
             self._bg.set_data(bg["positions"], face_color=bg["colors"],
-                              edge_color=None, size=self._BG_SIZE, symbol="o")
+                              edge_color=None, size=self._BG_SIZE_ANATOMY,
+                              symbol="o")
         else:
             self._bg.set_data(self._dummy.copy(), face_color=(0, 0, 0, 0),
                               edge_color=None, size=0.5, symbol="o")
@@ -483,9 +512,11 @@ class BrainPanel(QtWidgets.QWidget):
 
     def _set_active(self, pts: np.ndarray):
         if pts.shape[0]:
+            size = (self._ACTIVE_SIZE_ANATOMY if self.anatomy_on
+                    else self._ACTIVE_SIZE)
             self._active.set_data(np.ascontiguousarray(pts, np.float32),
                                   face_color=self._ACTIVE_COLOR,
-                                  edge_color=None, size=self._ACTIVE_SIZE,
+                                  edge_color=None, size=size,
                                   symbol="o")
         else:
             self._active.set_data(self._dummy.copy(),
@@ -503,6 +534,7 @@ class BrainPanel(QtWidgets.QWidget):
         if not info["recorded"]:
             self.active_count = 0
             self.active_unlocated = 0
+            self.active_hidden_by_focus = 0
             self._set_active(np.empty((0, 3), np.float32))
             self._hud.setText(
                 "FULL-BRAIN FIRING NOT RECORDED\n"
@@ -510,13 +542,21 @@ class BrainPanel(QtWidgets.QWidget):
                 f"   ({self.model.n_unlocated:,} unlocated)")
             self.last_tick = tick
             return
-        pts = np.ascontiguousarray(info["positions"], np.float32)
+        # The fired overlay follows the same focus as the background cloud;
+        # anything left outside the focus is counted and disclosed.
+        rows = np.asarray(self.model.fired_indices(tick), dtype=np.int64)
+        split = self.anatomy.split_active_rows(rows, self._visible, self._side)
+        self.active_hidden_by_focus = int(split["n_hidden"])
+        pts = (np.ascontiguousarray(self.model.positions()[split["shown"]], np.float32)
+               if split["shown"].size else np.empty((0, 3), np.float32))
         self.active_count = int(pts.shape[0])
         self.active_unlocated = int(info["n_unlocated_active"])
         self._set_active(pts)
+        hid = self.active_hidden_by_focus
+        hid_s = f"  |  {hid:,} outside focus (not drawn)" if hid else ""
         text = (f"tick={tick}   Fired: {info['n_fired']:,} total  |  "
                 f"{pts.shape[0]:,} located/rendered  |  "
-                f"{self.active_unlocated:,} unlocated\n"
+                f"{self.active_unlocated:,} unlocated{hid_s}\n"
                 f"Anatomy: {self.model.n_located:,} located / {n_total:,} total"
                 f"   ({self.model.n_unlocated:,} unlocated)")
         if self.anatomy_on and self.region_activity:
