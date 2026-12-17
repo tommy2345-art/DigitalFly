@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: >-
+  If you use DigitalFly in academic work, please cite this repository and the
+  upstream connectome, brain runtime, and body-model resources listed in
+  THIRD_PARTY_NOTICES.md.
+title: DigitalFly
+version: 1.2.0-a1
+date-released: 2026-12-17
+license: Apache-2.0
+repository-code: https://github.com/tommy2345-art/DigitalFly
+url: https://github.com/tommy2345-art/DigitalFly
+abstract: >-
+  A connectome-constrained embodied fruit-fly simulation platform that closes
+  the loop between a MaleCNS v1.0 connectome (166,700 neurons), a
+  NeuroMechFly body in MuJoCo, frozen sensory encoders and steering/escape
+  decoders, and read-only telemetry replay.
+keywords:
+  - drosophila
+  - connectome
+  - neuroscience
+  - spiking neural network
+  - embodied AI
+  - NeuromechFly
+  - MuJoCo
+authors:
+  - name: tommy2345-art
+    alias: BlueStyle
+references:
+  - type: software
+    title: flybrain
+    authors:
+      - name: alextitonis
+    version: 0.1.0
+    url: https://github.com/alextitonis/fly.ai
+  - type: software
+    title: FlyGym
+    authors:
+      - name: NeLy-EPFL
+    version: 2.1.0
+    url: https://github.com/NeLy-EPFL/flygym
+  - type: data
+    title: MaleCNS v1.0 connectome
+    authors:
+      - name: FlyWire / MaleCNS consortium
+    url: https://male-cns.janelia.org

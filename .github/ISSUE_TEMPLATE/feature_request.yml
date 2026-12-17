@@ -1,0 +1,33 @@
+name: Feature or research proposal
+description: Propose a change, a new experiment, or a documentation improvement.
+title: "[proposal] "
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: What is missing or what capability boundary does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What would you change, and how would it be validated?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or references
+      description: Relevant docs, gates, papers, or reproduction steps.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: I have read the known limitations and understand that this is a research prototype.
+          required: true
+        - label: This proposal does not retune the frozen steering/escape system on hold-out seeds.
+          required: true

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Known limitations
+    url: https://github.com/tommy2345-art/DigitalFly/blob/main/docs/KNOWN_LIMITATIONS.md
+    about: Read the validated capability boundaries before filing a scientific issue.
+  - name: Installation and verification
+    url: https://github.com/tommy2345-art/DigitalFly/blob/main/INSTALL.md
+    about: Setup, data download, demo assets, and troubleshooting.
+  - name: Security report
+    url: https://github.com/tommy2345-art/DigitalFly/security/advisories/new
+    about: Report a vulnerability privately.

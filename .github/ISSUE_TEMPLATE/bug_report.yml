@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible problem with setup, simulation, recording, or replay.
+title: "[bug] "
+labels: []
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include the exact command(s) and the smallest reproducible case.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, GPU/CUDA, venv, and package versions.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      description: Gate output, traceback, or logs. Do not attach connectome data or large recordings.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and the known limitations.
+          required: true
+        - label: I removed secrets and personal paths from the attached output.
+          required: true

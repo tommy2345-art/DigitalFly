@@ -1,0 +1,15 @@
+# Visualization / replay environment (top-level requirements).
+# For the exact validated environment use requirements-vis-lock.txt.
+flybrain==0.1.0
+flygym==2.1.0
+numpy==2.5.3
+scipy==1.18.1
+numba==0.67.0
+psutil==7.2.2
+PyQt6==6.11.0
+vispy==0.17.0
+pyqtgraph==0.13.7
+imageio==2.37.4
+imageio-ffmpeg==0.6.0
+matplotlib==3.11.2
+pillow==12.3.0

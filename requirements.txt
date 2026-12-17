@@ -1,7 +1,9 @@
+# Simulation environment (top-level requirements).
+# For the exact validated environment use requirements-lock.txt.
 flybrain[gpu]==0.1.0
 flygym==2.1.0
-numpy
-scipy
-numba
+numpy==2.5.3
+scipy==1.18.1
+numba==0.67.0
 cupy-cuda12x[ctk]>=13
-psutil
+psutil==7.2.2
