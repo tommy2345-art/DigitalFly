@@ -33,7 +33,7 @@ MOTOR_GROUPS = {
 class Brain:
     def __init__(self, device: str = None, seed: int | None = None):
         self.device = device or config.BRAIN_DEVICE
-        self.brain = FlyBrain(device=self.device)
+        self.brain = FlyBrain(device=self.device, data=config.FLYBRAIN_DATA)
         self.dt = self.brain.dt  # 0.020 s
         self.n = self.brain.n
         if seed is not None:

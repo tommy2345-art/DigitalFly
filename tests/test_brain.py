@@ -1,7 +1,12 @@
-from flybrain import FlyBrain
+import sys
 import time
+from pathlib import Path
 
-brain = FlyBrain(device="cuda")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+import config
+from flybrain import FlyBrain
+
+brain = FlyBrain(device="cuda", data=config.FLYBRAIN_DATA)
 
 loom = brain.cells(["LC4", "LPLC2"], side="L")
 escape = brain.cells(["DNp01"], side="L")

@@ -85,11 +85,18 @@ live anywhere. Two environment variables override paths:
 | `FLY_DATA` | connectome data directory (default `<repo>\data\flybrain`) |
 
 `run.ps1` and `verify.ps1` derive the root from their own location and set `FLY_DATA`
-if it is not already set. For direct Python commands, set it yourself:
+if it is not already set. If `FLY_DATA` is set but points to a directory without
+`brain.npz`, they fall back to this checkout's `data\flybrain` when it exists, so a
+stale user-level variable does not hide a valid local data directory. For direct
+Python commands, set it yourself:
 
 ```powershell
 $env:FLY_DATA = "$PWD\data\flybrain"
 ```
+
+The same fallback is applied by `src/config.py` and by `Brain`; the visualization
+model reads `config.FLYBRAIN_DATA`. If you move or delete an old checkout, update or
+remove a user-level `FLY_DATA` value for tools that bypass this project's launcher.
 
 ## Data files
 

@@ -15,7 +15,18 @@ PROJECT_ROOT = Path(
 )
 DATA_DIR = PROJECT_ROOT / "data"
 _fly_data = os.environ.get("FLY_DATA")
-FLYBRAIN_DATA = Path(_fly_data) if _fly_data else DATA_DIR / "flybrain"
+_local_flybrain = DATA_DIR / "flybrain"
+if _fly_data:
+    _env_flybrain = Path(_fly_data)
+    # Honour a valid custom FLY_DATA, but do not let a stale user-level
+    # variable (for example after moving/deleting the original checkout) hide
+    # usable data inside this checkout.
+    if (_env_flybrain / "brain.npz").exists() or not (_local_flybrain / "brain.npz").exists():
+        FLYBRAIN_DATA = _env_flybrain
+    else:
+        FLYBRAIN_DATA = _local_flybrain
+else:
+    FLYBRAIN_DATA = _local_flybrain
 FLYGYM_DATA = DATA_DIR / "flygym"
 LOGS_DIR = PROJECT_ROOT / "logs"
 RECORDINGS_DIR = PROJECT_ROOT / "recordings"

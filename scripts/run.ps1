@@ -21,7 +21,14 @@
 $ErrorActionPreference = "Stop"
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-if (-not $env:FLY_DATA) { $env:FLY_DATA = Join-Path $root 'data\flybrain' }
+$localData = Join-Path $root 'data\flybrain'
+if (-not $env:FLY_DATA) {
+    $env:FLY_DATA = $localData
+} elseif (-not (Test-Path -LiteralPath (Join-Path $env:FLY_DATA 'brain.npz')) -and
+          (Test-Path -LiteralPath (Join-Path $localData 'brain.npz'))) {
+    Write-Host "  FLY_DATA points to a directory without brain.npz; using $localData" -ForegroundColor Yellow
+    $env:FLY_DATA = $localData
+}
 
 $pySim = "$root\.venv\Scripts\python.exe"
 $pyVis = "$root\.venv-vis\Scripts\python.exe"

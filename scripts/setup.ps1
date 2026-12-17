@@ -101,6 +101,13 @@ if (-not $SkipData) {
     }
 }
 
+$resolvedData = Join-Path $root "data\flybrain"
+if ($env:FLY_DATA -and (($env:FLY_DATA.TrimEnd("\")) -ne ($resolvedData.TrimEnd("\")))) {
+    Write-Host ""
+    Write-Host "Note: FLY_DATA is set to $env:FLY_DATA" -ForegroundColor Yellow
+    Write-Host "      The launcher falls back to $resolvedData if that path is missing." -ForegroundColor DarkGray
+}
+
 Write-Host ""
 Write-Host "Setup complete." -ForegroundColor Green
 Write-Host "Next steps:" -ForegroundColor Cyan

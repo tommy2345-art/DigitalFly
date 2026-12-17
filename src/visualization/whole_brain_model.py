@@ -28,7 +28,6 @@ Coordinate honesty:
 from __future__ import annotations
 
 import hashlib
-import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -36,11 +35,13 @@ from typing import Optional
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parent.parent
+REPO = Path(__file__).resolve().parents[2]
 if str(REPO / "src") not in sys.path:
     sys.path.insert(0, str(REPO / "src"))
 
 from visualization.population_series_model import RecordState  # noqa: E402
+
+import config  # noqa: E402
 
 #: Declared neuron ID space of fired events (row index into brain.npz).
 FIRED_EVENT_ID_SPACE = "array_row_index"
@@ -76,8 +77,7 @@ class WholeBrainActivityModel:
     def __init__(self, run, brain_npz: Optional[Path] = None):
         self.run = run
         if brain_npz is None:
-            data = Path(os.environ.get("FLY_DATA", str(REPO / "data" / "flybrain")))
-            brain_npz = data / "brain.npz"
+            brain_npz = Path(config.FLYBRAIN_DATA) / "brain.npz"
         self.brain_npz = Path(brain_npz)
         if not self.brain_npz.is_file():
             raise WholeBrainError(f"brain.npz not found: {self.brain_npz}")

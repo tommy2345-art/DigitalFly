@@ -241,6 +241,11 @@ The data come from the **MaleCNS v1.0** connectome release
 (<https://github.com/alextitonis/fly.ai>). See
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for provenance.
 
+If an older shell or user-level environment still sets `FLY_DATA` to a directory that
+no longer contains `brain.npz`, the launcher and `src/config.py` fall back to this
+checkout's `data\flybrain` when it exists. For direct use of the `flybrain` CLI or
+other tools, update or remove the stale `FLY_DATA` variable after moving a checkout.
+
 ## License and citation
 
 The project code, configuration, and documentation are released under the
